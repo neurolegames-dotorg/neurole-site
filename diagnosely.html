@@ -1214,9 +1214,16 @@ html,body{overflow-x:clip;}
   display:inline-block;min-width:2em;margin-right:6px;vertical-align:0;
 }
 /* Menu button sits further left */
-.dx2-toolbar .dx2-menu{margin-left:-18px;}
+.dx2-toolbar .dx2-menu{margin-left:calc((100% - 100vw) / 2 + 8px);}
+@supports not (margin-left:calc((100% - 100vw) / 2)){.dx2-toolbar .dx2-menu{margin-left:-18px;}}
 /* Menu drawer opens below the line under the title */
-.mobile-nav-overlay,.mobile-nav-backdrop{top:var(--dx-nav-top,0px) !important;}
+/* Menu drawer lives in the page under the title line and scrolls with it (NYT-style) */
+.mobile-nav-overlay,.mobile-nav-overlay.mnav{
+  position:absolute !important;top:var(--dx-nav-doc-top,0px) !important;bottom:auto !important;
+  height:auto !important;min-height:calc(100vh - var(--dx-bar-h,56px));overflow:visible !important;
+}
+.mobile-nav-overlay.mnav .mnav-head{position:sticky;top:0;}
+.mobile-nav-backdrop{top:var(--dx-nav-top,0px) !important;}
 .mobile-nav-overlay.mnav .mnav-head{padding-top:0;height:var(--dx-bar-h,56px);box-sizing:border-box;}
 .mobile-nav-overlay{transition:opacity .32s ease, transform .38s cubic-bezier(.22,.9,.32,1) !important;}
 
@@ -1676,6 +1683,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var r = bar.getBoundingClientRect();
     var root = document.documentElement.style;
     root.setProperty('--dx-nav-top', Math.max(0, Math.round(r.top)) + 'px');
+    var t = document.querySelector('.dx2-title');
+    if(t) root.setProperty('--dx-nav-doc-top', Math.round(t.getBoundingClientRect().bottom + window.scrollY) + 'px');
     root.setProperty('--dx-bar-h', Math.round(r.height) + 'px');
   }
   function queue(){ if(!raf) raf = requestAnimationFrame(placeNav); }

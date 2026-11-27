@@ -1217,7 +1217,8 @@ html,body{overflow-x:clip;}
 .dx2-toolbar .dx2-menu{margin-left:-18px;}
 /* Menu drawer opens below the line under the title */
 .mobile-nav-overlay,.mobile-nav-backdrop{top:var(--dx-nav-top,0px) !important;}
-.mobile-nav-overlay.mnav .mnav-head{padding-top:0;}
+.mobile-nav-overlay.mnav .mnav-head{padding-top:0;height:var(--dx-bar-h,56px);box-sizing:border-box;}
+.mobile-nav-overlay{transition:opacity .32s ease, transform .38s cubic-bezier(.22,.9,.32,1) !important;}
 
 </style>
 
@@ -1664,17 +1665,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/config.js?v=136"></script>
 <script src="/script.js?v=145"></script>
 <script>
-// Open the menu drawer below the line under the "Diagnosely" title
+// Menu drawer is attached to the toolbar: it opens from the toolbar row and
+// moves with it as the page scrolls (the toolbar itself sticks at the top).
 (function(){
+  var raf = 0;
   function placeNav(){
-    var t = document.querySelector('.dx2-title');
-    if(!t) return;
-    var top = Math.max(0, Math.round(t.getBoundingClientRect().bottom));
-    document.documentElement.style.setProperty('--dx-nav-top', top + 'px');
+    raf = 0;
+    var bar = document.querySelector('.dx2-toolbar');
+    if(!bar) return;
+    var r = bar.getBoundingClientRect();
+    var root = document.documentElement.style;
+    root.setProperty('--dx-nav-top', Math.max(0, Math.round(r.top)) + 'px');
+    root.setProperty('--dx-bar-h', Math.round(r.height) + 'px');
   }
-  document.addEventListener('click', function(e){ if(e.target.closest('.dx2-menu')) placeNav(); }, true);
-  window.addEventListener('resize', placeNav);
-  window.addEventListener('scroll', placeNav, {passive:true});
+  function queue(){ if(!raf) raf = requestAnimationFrame(placeNav); }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.dx2-menu')){
+      placeNav();
+      // keep the page scrollable while the menu is open
+      setTimeout(function(){ document.body.style.overflow = ''; }, 0);
+    }
+  }, true);
+  window.addEventListener('resize', queue);
+  window.addEventListener('scroll', queue, {passive:true});
   document.addEventListener('DOMContentLoaded', placeNav);
 })();
 </script>

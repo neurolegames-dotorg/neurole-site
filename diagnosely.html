@@ -1185,6 +1185,13 @@ html,body{overflow-x:clip;}
 /* ===== Nov 26 pass: filled (unoutlined) guess boxes, grey wrong guesses ===== */
 .dx2{--slot-empty:#EDEDED;--slot-bad:#A9ACAE;--slot-good:#6AAA64;}
 :root[data-theme="dark"] .dx2{--slot-empty:#26252C;--slot-bad:#4E4E52;--slot-good:#538D4E;}
+/* No ✕ / ✓ marks and no slot numbers in the guess boxes */
+.dx2-slot.bad .dx2-slot-name::before,.dx2-slot.good .dx2-slot-name::before{content:none !important;}
+.dx2-slot .n{display:none !important;}
+/* Toolbar (menu + icons) sticks to the top while scrolling */
+.dx2-toolbar{position:sticky !important;top:0;z-index:90;background:var(--paper,#fff);}
+:root[data-theme="dark"] .dx2-toolbar{background:var(--paper);}
+.dx2-toolbar::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:inherit;z-index:-1;}
 /* No count pills next to Questions / Guesses */
 .dx2-col-title .dx2-pill{display:none !important;}
 .dx2-slot,.dx2-slot.next{border:none !important;background:var(--slot-empty);}

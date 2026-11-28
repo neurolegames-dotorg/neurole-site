@@ -30,176 +30,197 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp previews) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neurole.org/volunteer.html">
-<meta property="og:title" content="Join the Team, Neurole">
+<meta property="og:title" content="Join Neurole">
 <meta property="og:description" content="Volunteer with Neurole, write clinical cases, curate brain images, build features, or grow our community. Free, CV-worthy, real impact.">
 <meta property="og:image" content="https://neurole.org/neurole-logo-black.png">
 <meta property="og:site_name" content="Neurole">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Join the Team, Neurole">
+<meta name="twitter:title" content="Join Neurole">
 <meta name="twitter:description" content="Volunteer with Neurole, write clinical cases, curate brain images, build features, or grow our community. Free, CV-worthy, real impact.">
 <meta name="twitter:image" content="https://neurole.org/neurole-logo-black.png">
 
 <!-- Canonical URL -->
 <link rel="canonical" href="https://neurole.org/volunteer.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Join the Team, Neurole</title>
+<title>Join Neurole</title>
 <script src="theme-init.js?v=125"></script><meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css?v=185">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-.role-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-  margin-bottom:24px;
+/* ================= Join Neurole page ================= */
+/* Header font: TAN Tangkiwood. Drop the font file into the repo root as
+   tan-tangkiwood.woff2 (or .otf) and it is used automatically.
+   Until then Fraunces (a similar chunky serif) stands in. */
+@font-face{
+  font-family:'TAN Tangkiwood';
+  src:url('/tan-tangkiwood.woff2') format('woff2'),url('/tan-tangkiwood.woff') format('woff'),url('/tan-tangkiwood.otf') format('opentype'),url('/tan-tangkiwood.ttf') format('truetype');
+  font-display:swap;
 }
-@media(max-width:580px){
-  .role-grid{grid-template-columns:1fr;}
+.jp{
+  --jp-purple:#943166;
+  --jp-yellow:#fded9d;
+  --jp-cream:#FFFBEF;
+  --jp-ink:#1A1A1A;
+  --jp-line:#C77BA0;
+  --jp-head:'TAN Tangkiwood','Fraunces',Georgia,serif;
+  --jp-body:'Lora',Georgia,serif;
+  font-family:var(--jp-body);
+  color:var(--jp-ink);
+  background:#fff;
 }
-.role-card{
-  background:var(--paper);
-  border:1px solid var(--rule);
-  border-radius:4px;
-  padding:22px 20px;
-  display:flex;flex-direction:column;gap:8px;
-}
-.role-card h3{
-  font-family:var(--serif-display);
-  font-size:18px;margin:0;
-}
-.role-card p{
-  margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.6;
-}
-.role-card .role-tag{
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--neuro-blue-deep);background:rgba(107,79,148,.08);
-  border-radius:5px;padding:3px 10px;align-self:flex-start;
+.jp *{box-sizing:border-box;}
+.jp h1,.jp h2,.jp h3{font-family:var(--jp-head) !important;font-weight:900 !important;font-variation-settings:'SOFT' 100,'WONK' 0;letter-spacing:.005em !important;margin:0;}
+.jp-wrap{max-width:1120px;margin:0 auto;padding:0 44px;}
+@media (max-width:700px){.jp-wrap{padding:0 20px;}}
+
+/* ---------- purple hero ---------- */
+.jp-hero{background:var(--jp-purple);color:var(--jp-yellow);padding:34px 0 0;position:relative;}
+.jp-hero h1{font-size:clamp(42px,7vw,66px);line-height:1;color:var(--jp-yellow);}
+.jp-hero-rule{height:2px;background:#E5D58F;max-width:600px;margin:14px 0 0;opacity:.9;}
+.jp-tabs{display:flex;flex-wrap:wrap;gap:8px 46px;margin:18px 0 0;padding:0 0 26px;}
+.jp-tab{position:relative;background:none;border:0;padding:0 0 12px;cursor:pointer;color:#fff;
+  font:700 clamp(17px,2.2vw,22px)/1.2 var(--jp-body);}
+@media (max-width:560px){.jp-tabs{gap:8px 20px;flex-wrap:nowrap;}.jp-tab{font-size:15px;white-space:nowrap;}}
+/* yellow brush stroke (taken from the design) appears under the hovered tab */
+.jp-tab::after{content:"";position:absolute;left:1%;width:100%;bottom:-6px;height:.72em;
+  background:url('/join-brush.png') no-repeat 0 0 / 100% 100%;
+  clip-path:inset(0 100% 0 0);transition:clip-path .28s ease;pointer-events:none;}
+.jp-tab:hover::after,.jp-tab:focus-visible::after,.jp-tab.active::after{clip-path:inset(0 0 0 0);}
+/* while hovering another tab, only that one shows the stroke */
+.jp-tabs:hover .jp-tab.active:not(:hover)::after{clip-path:inset(0 100% 0 0);}
+.jp-tab:focus-visible{outline:2px dashed var(--jp-yellow);outline-offset:4px;}
+/* halftone dots fading into the cream */
+.jp-dots{height:max(150px,calc(100vw * 150 / 1366));margin-top:-1px;
+  background:var(--jp-cream) url('/join-halftone.png') no-repeat center top / max(100%,1366px) auto;}
+
+/* ---------- cream section ---------- */
+.jp-cream{background:var(--jp-cream);padding:12px 0 40px;border-bottom:1px solid #BDBDBD;}
+.jp-h2{color:var(--jp-purple);font-size:clamp(24px,3vw,28px);line-height:1.1;}
+.jp-mission p{font:400 clamp(17px,2vw,19.5px)/1.4 var(--jp-body);max-width:640px;margin:8px 0 0;}
+
+.jp-review{display:grid;grid-template-columns:auto minmax(0,600px);justify-content:start;align-items:start;gap:20px 40px;margin:70px 0 0;}
+.jp-review h2{font-size:clamp(34px,4.6vw,50px);line-height:1;color:var(--jp-purple);margin-top:16px;}
+.jp-stars{display:flex;gap:2px;margin-top:14px;}
+.jp-star{background:none;border:0;padding:0;cursor:pointer;width:84px;height:84px;color:#C8CED6;transition:transform .12s ease,color .12s ease;}
+.jp-star svg{width:100%;height:100%;display:block;}
+.jp-star.on{color:var(--jp-purple);}
+.jp-star:hover{transform:scale(1.06);}
+.jp-review-form{display:grid;grid-template-columns:1fr auto;gap:20px 22px;align-items:center;}
+.jp-review-form input,.jp-review-form textarea{font:400 22px/1.2 var(--jp-body);color:var(--jp-ink);background:#fff;border:1px solid #222;border-radius:0;padding:10px 6px;width:100%;}
+.jp-review-form input{height:56px;}
+.jp-review-form input::placeholder{color:#111;}
+.jp-review-form textarea{grid-column:1 / -1;height:88px;min-height:88px;resize:vertical;font-size:17px;padding:10px 14px;}
+.jp-review-form textarea::placeholder{color:#111;}
+.jp-pill{background:var(--jp-purple);color:#fff;border:0;border-radius:999px;height:56px;padding:0 22px;font:700 30px/1 var(--jp-body);cursor:pointer;}
+.jp-pill:hover,.jp-btn:hover{filter:brightness(1.1);}
+.jp-msg{grid-column:1 / -1;margin:0;font:500 15px/1.4 var(--jp-body);color:var(--jp-purple);}
+.jp-msg:empty{display:none;}
+@media (max-width:1040px){.jp-review{grid-template-columns:1fr;}.jp-review-form{max-width:600px;}}
+@media (max-width:560px){.jp-star{width:58px;height:58px;}.jp-review-form input,.jp-pill{height:46px;}.jp-pill{font-size:22px;}.jp-review-form input{font-size:18px;}}
+
+/* team scroller */
+.jp-team{margin-top:56px;}
+.jp-team-head{display:flex;align-items:center;justify-content:space-between;}
+.jp-arrows{display:flex;gap:8px;}
+.jp-arrow{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--jp-purple);background:none;color:var(--jp-purple);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.jp-arrow:hover{background:var(--jp-purple);color:#fff;}
+.jp-arrow svg{width:18px;height:18px;}
+.jp-scroller{display:flex;align-items:flex-start;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 12px 18px 2px;margin:0 -44px 0 0;scrollbar-width:thin;scrollbar-color:#D8CFC0 transparent;-webkit-overflow-scrolling:touch;}
+.jp-card{display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;flex:0 0 152px;scroll-snap-align:start;background:#fff;border:0;padding:0;text-align:left;cursor:pointer;box-shadow:7px 7px 0 #ECE6D6;transition:transform .15s ease,box-shadow .15s ease;}
+.jp-card:hover,.jp-card:focus-visible{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #E3D9C1;}
+.jp-card:focus-visible{outline:2px solid var(--jp-purple);outline-offset:3px;}
+.jp-photo{display:block;width:152px;height:145px;background:#C7C7CB;overflow:hidden;}
+.jp-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.jp-photo svg{width:100%;height:100%;display:block;}
+.jp-card-info{display:block;padding:8px 6px 9px;}
+.jp-card-name{display:block;font:700 12.5px/1.2 var(--jp-body);color:#111;}
+.jp-card-role{display:block;font:400 12px/1.25 var(--jp-body);color:#333;margin-top:1px;}
+
+/* member popup */
+.jp-modal{position:fixed;inset:0;z-index:10050;background:rgba(40,36,38,.72);display:flex;align-items:center;justify-content:center;padding:24px;}
+.jp-modal[hidden]{display:none;}
+.jp-modal-card{position:relative;background:#FFF8CF;width:min(1000px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:minmax(0,290px) 1fr;gap:40px;padding:38px;font-family:var(--jp-body);}
+.jp-modal-photo{aspect-ratio:2/3;background:#C7C7CB;overflow:hidden;}
+.jp-modal-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.jp-modal-photo svg{width:100%;height:100%;display:block;}
+.jp-modal h2{font-size:clamp(32px,4.5vw,46px);color:var(--jp-purple);line-height:1.05;}
+.jp-modal-role{font:italic 500 18px/1.3 var(--jp-body);color:#6B3552;margin:8px 0 0;}
+.jp-modal-bio{font:400 18px/1.6 var(--jp-body);color:#2B1A24;margin:22px 0 0;}
+.jp-close{position:fixed;width:52px;height:52px;border-radius:50%;background:#111;color:#fff;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;}
+.jp-close svg{width:20px;height:20px;}
+@media (max-width:720px){
+  .jp-modal-card{grid-template-columns:1fr;gap:20px;padding:24px;}
+  .jp-modal-photo{max-width:220px;}
 }
 
-/* Media section */
-.media-section{
-  background:rgba(145,118,184,.09),rgba(71,61,104,.05));
-  border:1.5px solid rgba(145,118,184,.25);
-  border-radius:4px;
-  padding:26px 24px;
-  margin-bottom:28px;
-}
-.media-section h3{font-family:var(--serif-display);margin-top:0;font-size:20px;}
-.media-list{
-  list-style:none;padding:0;margin:14px 0 12px;
-  display:flex;flex-direction:column;gap:10px;
-}
-.media-list li{
-  padding-left:22px;position:relative;
-  color:var(--ink-soft);font-size:14.5px;line-height:1.6;
-}
-.media-list li::before{
-  content:"→";position:absolute;left:0;
-  color:var(--neuro-blue-deep);font-weight:700;
-}
+/* ---------- accordions ---------- */
+.jp-acc{border-bottom:1px solid #BDBDBD;background:#fff;}
+.jp-acc-head{display:block;width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:26px 0;color:inherit;transition:background .15s ease;}
+.jp-acc-head:hover,.jp-acc-head:focus-visible{background:#FFF6D4;}
+.jp-acc-head:focus-visible{outline:none;}
+.jp-acc-head .jp-wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;}
+.jp-acc-h{margin:0;font:inherit;}
+.jp-acc-title{display:block;font-family:var(--jp-head);font-weight:900;font-variation-settings:'SOFT' 100,'WONK' 0;color:var(--jp-purple);font-size:clamp(24px,3vw,28px);line-height:1.1;}
+.jp-acc-sub{display:block;margin:6px 0 0;font:400 clamp(16px,2vw,19.5px)/1.35 var(--jp-body);color:#222;}
+.jp-chev{width:40px;height:40px;flex:0 0 auto;color:#444;transition:transform .25s ease;transform:rotate(180deg);}
+.jp-acc.open .jp-chev{transform:none;}
+.jp-acc-panel{padding:40px 0 80px;}
+.jp-acc-panel[hidden]{display:none;}
 
-/* Interest form */
-.interest-form-wrap{
-  background:var(--paper);border:1px solid var(--rule);
-  border-radius:4px;padding:28px 24px;
-  max-width:520px;
-}
-.interest-form-wrap h3{font-family:var(--serif-display);margin-top:0;}
+/* form card */
+.jp-formcard{max-width:640px;border:2.5px solid var(--jp-purple);border-radius:14px;padding:16px 26px 30px;background:#fff;}
+.jp-formtabs{display:flex;gap:42px;padding:0 18px;border-bottom:2px solid var(--jp-purple);}
+.jp-ftab{position:relative;background:none;border:0;padding:4px 2px 6px;cursor:pointer;font:400 21px/1.2 var(--jp-body);color:#111;z-index:0;}
+.jp-ftab::before{content:"";position:absolute;left:-2px;right:-6px;bottom:5px;height:7px;background:var(--jp-yellow);border-radius:6px 2px 7px 3px;transform:rotate(-1.5deg) scaleX(0);transform-origin:left;transition:transform .2s ease;z-index:-1;}
+.jp-ftab.active::before,.jp-ftab:hover::before{transform:rotate(-1.5deg) scaleX(1);}
+.jp-formtabs:hover .jp-ftab.active:not(:hover)::before{transform:rotate(-1.5deg) scaleX(0);}
+.jp .jp-formcard-title{font-family:var(--jp-body) !important;font-weight:400 !important;letter-spacing:0 !important;}
+.jp-formcard-title{font:400 21px/1.2 var(--jp-body);margin:4px 0 0;padding:0 0 10px;border-bottom:2px solid var(--jp-purple);}
+.jp-note{font:400 12.5px/1.45 var(--jp-body);margin:10px 0 0;}
+.jp-form{padding:4px 18px 0;}
+.jp-row{display:grid;gap:4px 16px;margin-top:14px;}
+.jp-row.three{grid-template-columns:1fr 1fr .7fr;}
+.jp-row.four{grid-template-columns:repeat(4,1fr);}
+@media (max-width:560px){.jp-row.three{grid-template-columns:1fr 1fr;}.jp-row.four{grid-template-columns:1fr 1fr;}.jp-formtabs{gap:24px;padding:0;}.jp-form{padding:4px 0 0;}.jp-formcard{padding:14px 16px 24px;}}
+.jp-field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.jp-field label,.jp-label{font:400 11.5px/1.3 var(--jp-body);color:#111;}
+.jp-field input,.jp-field textarea{width:100%;border:1px solid var(--jp-line);border-radius:0;background:#fff;padding:5px 7px;min-height:26px;font:400 14px/1.35 var(--jp-body);color:#111;}
+.jp-field textarea{min-height:70px;resize:vertical;}
+.jp-field input:focus,.jp-field textarea:focus{outline:2px solid var(--jp-yellow);outline-offset:0;border-color:var(--jp-purple);}
+.jp-count{font:400 11px/1 var(--jp-body);color:#777;text-align:right;}
+.jp-count.over{color:#B3261E;font-weight:700;}
+.jp-group{margin-top:16px;padding-left:10px;border-left:4px solid var(--g,#ccc);}
+.jp-group .jp-row{margin-top:6px;}
+.jp-btn{display:block;margin:24px auto 0;min-width:146px;background:var(--jp-purple);color:#fff;border:0;border-radius:0;padding:6px 22px;font:700 15px/1.2 var(--jp-body);cursor:pointer;}
+.jp-btn:disabled{opacity:.6;cursor:default;}
+.jp-chips{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:8px;}
+.jp-chip{border:1.5px solid #D9D9D9;border-radius:999px;background:#fff;padding:5px 18px;font:700 11.5px/1.2 var(--jp-body);color:#222;cursor:pointer;}
+.jp-chip:hover{border-color:var(--jp-purple);}
+.jp-chip[aria-pressed="true"]{background:var(--jp-purple);border-color:var(--jp-purple);color:#fff;}
+.jp-thanks{text-align:center;padding:34px 10px 10px;font:400 16px/1.5 var(--jp-body);}
+.jp-thanks b{display:block;font:900 26px/1.2 var(--jp-head);color:var(--jp-purple);margin-bottom:6px;}
 
-/* Volunteer/Case tabs */
-.volunteer-tabs{display:flex;justify-content:center;gap:6px;margin-bottom:22px;border-bottom:1.5px solid var(--rule);}
-/* The buttons carry a right margin for spacing; zero it on the last one so the
-   pair sits optically centred rather than nudged left by a trailing gap. */
-.volunteer-tab-btn:last-child{margin-right:0;}
-.volunteer-tab-btn{
-  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  background:none;border:none;padding:0 2px 12px;margin-right:20px;cursor:pointer;
-  color:var(--ink-soft);border-bottom:2px solid transparent;margin-bottom:-1.5px;
-  transition:color .15s;
-}
-.volunteer-tab-btn.active{color:var(--ink);border-bottom-color:var(--ink);}
-.volunteer-tab-btn:hover{color:var(--ink);}
-
-/* Role select chips */
-.role-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
-.role-chip{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
-  padding:8px 16px;border-radius:5px;
-  border:1.5px solid var(--rule);background:var(--paper);color:var(--ink-soft);
-  cursor:pointer;transition:all .15s;
-}
-.role-chip.selected{
-  background:var(--neuro-blue-deep);border-color:var(--neuro-blue-deep);color:#fff;
-}
-
-/* Contributors — face, name, description.
-   Photos live in /contributors/ (repo root). A card with its <img> line still
-   commented out falls back to an initials avatar, so the grid reads as complete
-   while photos are still coming in. See contributors/README.md. */
-.contributor-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-  margin-bottom:24px;
-  /* Cards size to their own content. Without this a card whose bio hasn't
-     arrived is stretched hollow by a long bio beside it. */
-  align-items:start;
-}
-@media(max-width:580px){
-  .contributor-grid{grid-template-columns:1fr;}
-}
-.contributor-card{
-  background:var(--paper);
-  border:1px solid var(--rule);
-  border-radius:4px;
-  padding:20px;
-  display:flex;
-  gap:16px;
-  align-items:flex-start;
-  transition:background-color .35s ease, color .35s ease, border-color .35s ease;
-}
-.contributor-photo{
-  flex:0 0 72px;
-  width:72px;height:72px;
-  border-radius:16px;
-  overflow:hidden;
-  background:var(--paper-deep);
-  border:1px solid var(--rule);
-  display:flex;align-items:center;justify-content:center;
-}
-.contributor-photo img{
-  width:100%;height:100%;
-  object-fit:cover;
-  display:block;
-}
-.contributor-initials{
-  font-family:var(--mono);
-  font-size:20px;font-weight:700;letter-spacing:.04em;
-  color:var(--neuro-blue-deep);
-  user-select:none;
-}
-.contributor-info{
-  min-width:0;
-  display:flex;flex-direction:column;gap:5px;
-}
-.contributor-fullname{
-  font-family:var(--serif-display);
-  font-size:17px;margin:0;
-  color:var(--ink);
-}
-.contributor-tag{
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--neuro-blue-deep);background:rgba(107,79,148,.08);
-  border-radius:5px;padding:3px 10px;align-self:flex-start;
-}
-.contributor-bio{
-  margin:4px 0 0;
-  color:var(--ink-soft);
-  font-size:14.5px;line-height:1.6;
-}
+/* ---------- dark mode ---------- */
+:root[data-theme="dark"] .jp{--jp-cream:#221B20;--jp-ink:#EDE7EA;background:#17151A;}
+:root[data-theme="dark"] .jp-acc,:root[data-theme="dark"] .jp-formcard{background:#17151A;}
+:root[data-theme="dark"] .jp-acc-head:hover{background:#2C2430;}
+:root[data-theme="dark"] .jp-acc-sub,:root[data-theme="dark"] .jp-chev,:root[data-theme="dark"] .jp-ftab,
+:root[data-theme="dark"] .jp-field label,:root[data-theme="dark"] .jp-label,:root[data-theme="dark"] .jp-formcard-title,:root[data-theme="dark"] .jp-note{color:#E2DADF;}
+:root[data-theme="dark"] .jp-h2,:root[data-theme="dark"] .jp-review h2,:root[data-theme="dark"] .jp-acc-title{color:#E59AC2;}
+:root[data-theme="dark"] .jp-ftab::before{background:#7A5E1E;}
+:root[data-theme="dark"] .jp-field input,:root[data-theme="dark"] .jp-field textarea,:root[data-theme="dark"] .jp-review-form input,
+:root[data-theme="dark"] .jp-review-form textarea,:root[data-theme="dark"] .jp-chip{background:#211D24;color:#EDE7EA;}
+:root[data-theme="dark"] .jp-card{background:#2A2530;box-shadow:7px 7px 0 #352C33;}
+:root[data-theme="dark"] .jp-card-name,:root[data-theme="dark"] .jp-card-role{color:#EDE7EA;}
+:root[data-theme="dark"] .jp-cream{border-bottom-color:#3A3338;}
+:root[data-theme="dark"] .jp-acc{border-bottom-color:#3A3338;}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,900,100,0&display=swap" rel="stylesheet">
+
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -233,242 +254,176 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </ul>
 </div>
 
-<div class="page-hero">
-  <div class="wrap">
-    <a class="back-home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to home</a>
+<div class="jp" id="join-page">
 
+  <!-- ===== Purple header band ===== -->
+  <section class="jp-hero">
+    <div class="jp-wrap">
+      <h1>Join Neurole</h1>
+      <div class="jp-hero-rule"></div>
+      <nav class="jp-tabs" aria-label="Join Neurole sections">
+        <button type="button" class="jp-tab active" data-target="contributors">Contributors</button>
+        <button type="button" class="jp-tab" data-target="submit-game">Submit a Game</button>
+        <button type="button" class="jp-tab" data-target="join-team">Join the Team</button>
+      </nav>
+    </div>
+  </section>
+  <div class="jp-dots" aria-hidden="true"></div>
 
-    <h1>Join Us</h1>
-    <p>Volunteer to help build Neurole.org.</p>
+  <!-- ===== Mission, review, team ===== -->
+  <section class="jp-cream" id="contributors">
+    <div class="jp-wrap">
+      <div class="jp-mission">
+        <h2 class="jp-h2">Our Mission</h2>
+        <p>Neurole is an educational platform aimed at teaching others about medicine through community-driven games. Neurole makes medical science understandable to everyone through interactive learning, real-world cases, and games built by fellow players.</p>
+      </div>
+
+      <div class="jp-review">
+        <div>
+          <h2>Send a Review</h2>
+          <div class="jp-stars" role="radiogroup" aria-label="Rating out of 5" id="jp-stars"></div>
+        </div>
+        <form class="jp-review-form" id="review-form" action="https://formspree.io/f/maqgkjlr" method="POST" novalidate>
+          <input type="hidden" name="form_type" value="Site review">
+          <input type="hidden" name="rating" id="review-rating" value="">
+          <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name">
+          <button type="submit" class="jp-pill">Submit</button>
+          <textarea name="message" placeholder="Leave a Message (Optional)" aria-label="Message (optional)"></textarea>
+          <p class="jp-msg" id="review-msg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="jp-team">
+        <div class="jp-team-head">
+          <h2 class="jp-h2">Our Team</h2>
+          <div class="jp-arrows">
+            <button type="button" class="jp-arrow" data-dir="-1" aria-label="Scroll team left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="jp-arrow" data-dir="1" aria-label="Scroll team right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="jp-scroller" id="jp-team"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Submit a Daily-Game ===== -->
+  <section class="jp-acc" id="submit-game">
+    <h2 class="jp-acc-h"><button type="button" class="jp-acc-head" aria-expanded="false" aria-controls="submit-game-panel">
+      <span class="jp-wrap">
+        <span><span class="jp-acc-title">Submit a Daily-Game</span><span class="jp-acc-sub">Create a game for users globally to play.</span></span>
+        <svg class="jp-chev" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26l12-11 12 11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button></h2>
+    <div class="jp-acc-panel" id="submit-game-panel" hidden>
+      <div class="jp-wrap">
+        <div class="jp-formcard">
+          <div class="jp-formtabs" role="tablist">
+            <button type="button" class="jp-ftab active" role="tab" aria-selected="true" data-form="dx">Diagnosely</button>
+            <button type="button" class="jp-ftab" role="tab" aria-selected="false" data-form="syn">The Synapse</button>
+          </div>
+          <p class="jp-note">Submissions are peer-reviewed before being accepted. Approved cases are published on the website and creators will be credited.</p>
+
+          <!-- Diagnosely case -->
+          <form class="jp-form" id="dx-form" data-subject="Neurole, New Diagnosely case: " data-subject-field="diagnosis" action="https://formspree.io/f/maqgkjlr" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="Diagnosely case submission">
+            <div class="jp-row three">
+              <div class="jp-field"><label for="dx-first">First Name</label><input id="dx-first" name="first_name" required autocomplete="given-name"></div>
+              <div class="jp-field"><label for="dx-last">Middle - Last Name</label><input id="dx-last" name="last_name" required autocomplete="family-name"></div>
+              <div class="jp-field"><label for="dx-title">Title (Optional)</label><input id="dx-title" name="title" placeholder="e.g. MD, BSc"></div>
+            </div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-email">Gmail</label><input id="dx-email" type="email" name="email" required autocomplete="email"></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-bg">Background (Optional)</label><input id="dx-bg" name="background"></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-dx">Diagnosis</label><input id="dx-dx" name="diagnosis" required></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-h1">Hint 1</label><input id="dx-h1" name="hint_1" required></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-h2">Hint 2</label><input id="dx-h2" name="hint_2" required></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-h3">Hint 3</label><input id="dx-h3" name="hint_3" required></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-h4">Hint 4</label><input id="dx-h4" name="hint_4" required></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-h5">Hint 5</label><input id="dx-h5" name="hint_5" required></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="dx-exp">Explanation (optional)</label><input id="dx-exp" name="explanation"></div></div>
+            <button type="submit" class="jp-btn">Submit</button>
+          </form>
+
+          <!-- The Synapse puzzle -->
+          <form class="jp-form" id="syn-form" data-subject="Neurole, New Synapse puzzle: " data-subject-field="group_1_connection" action="https://formspree.io/f/maqgkjlr" method="POST" hidden>
+            <input type="hidden" name="form_type" value="Synapse puzzle submission">
+            <div class="jp-row three">
+              <div class="jp-field"><label for="sy-first">First Name</label><input id="sy-first" name="first_name" required autocomplete="given-name"></div>
+              <div class="jp-field"><label for="sy-last">Middle - Last Name</label><input id="sy-last" name="last_name" required autocomplete="family-name"></div>
+              <div class="jp-field"><label for="sy-title">Title (Optional)</label><input id="sy-title" name="title" placeholder="e.g. MD, BSc"></div>
+            </div>
+            <div class="jp-row"><div class="jp-field"><label for="sy-email">Gmail</label><input id="sy-email" type="email" name="email" required autocomplete="email"></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="sy-bg">Background (Optional)</label><input id="sy-bg" name="background"></div></div>
+            <p class="jp-note" style="margin-top:16px;">Write four groups of four words. Each group shares one connection.</p>
+            <div id="syn-groups"></div>
+            <div class="jp-row"><div class="jp-field"><label for="sy-exp">Explanation (optional)</label><input id="sy-exp" name="explanation"></div></div>
+            <button type="submit" class="jp-btn">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Join the Team ===== -->
+  <section class="jp-acc" id="join-team">
+    <h2 class="jp-acc-h"><button type="button" class="jp-acc-head" aria-expanded="false" aria-controls="join-team-panel">
+      <span class="jp-wrap">
+        <span><span class="jp-acc-title">Join the Team</span><span class="jp-acc-sub">Neurole runs on volunteers from all backgrounds.</span></span>
+        <svg class="jp-chev" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26l12-11 12 11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button></h2>
+    <div class="jp-acc-panel" id="join-team-panel" hidden>
+      <div class="jp-wrap">
+        <div class="jp-formcard">
+          <h3 class="jp-formcard-title">Join the Neurole Committee Team</h3>
+          <form class="jp-form" id="team-form" data-subject="Neurole, New volunteer: " data-subject-field="first_name" action="https://formspree.io/f/maqgkjlr" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="Volunteer application">
+            <input type="hidden" name="interested_in" id="team-roles">
+            <div class="jp-row">
+              <span class="jp-label">I'm Interested in (can choose multiple)</span>
+              <div class="jp-chips" id="team-chips">
+                <button type="button" class="jp-chip" aria-pressed="false">Writing Cases (Diagnosely)</button>
+                <button type="button" class="jp-chip" aria-pressed="false">Content Creation</button>
+                <button type="button" class="jp-chip" aria-pressed="false">Outreach</button>
+                <button type="button" class="jp-chip" aria-pressed="false">UI Design</button>
+                <button type="button" class="jp-chip" aria-pressed="false">Fact-checking</button>
+                <button type="button" class="jp-chip" aria-pressed="false">Brain Imaging (The Brainer)</button>
+                <button type="button" class="jp-chip" aria-pressed="false">Art Creation</button>
+                <button type="button" class="jp-chip" aria-pressed="false">Writing Synapse Connections</button>
+                <button type="button" class="jp-chip" aria-pressed="false">Other</button>
+              </div>
+            </div>
+            <div class="jp-row"><div class="jp-field"><label for="tm-other">Other (If you selected):</label><input id="tm-other" name="other_interest"></div></div>
+            <div class="jp-row three">
+              <div class="jp-field"><label for="tm-first">First Name</label><input id="tm-first" name="first_name" required autocomplete="given-name"></div>
+              <div class="jp-field"><label for="tm-last">Middle - Last Name</label><input id="tm-last" name="last_name" required autocomplete="family-name"></div>
+              <div class="jp-field"><label for="tm-title">Title (Optional)</label><input id="tm-title" name="title" placeholder="e.g. MD, BSc"></div>
+            </div>
+            <div class="jp-row"><div class="jp-field"><label for="tm-email">Gmail</label><input id="tm-email" type="email" name="email" required autocomplete="email"></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="tm-bg">Background (Optional)</label><input id="tm-bg" name="background"></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="tm-exp">Prior Experience Related to Selected Roles (100 words max.)</label><textarea id="tm-exp" name="prior_experience" data-max-words="100"></textarea><span class="jp-count"></span></div></div>
+            <div class="jp-row"><div class="jp-field"><label for="tm-why">Why do you want to join Neurole? (100 words max.)</label><textarea id="tm-why" name="why_join" data-max-words="100" required></textarea><span class="jp-count"></span></div></div>
+            <p class="jp-msg" role="status"></p>
+            <button type="submit" class="jp-btn">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team member popup -->
+  <div class="jp-modal" id="jp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="jp-modal-name">
+    <div class="jp-modal-card">
+      <div class="jp-modal-photo" id="jp-modal-photo"></div>
+      <div>
+        <h2 id="jp-modal-name"></h2>
+        <p class="jp-modal-role" id="jp-modal-role"></p>
+        <p class="jp-modal-bio" id="jp-modal-bio"></p>
+      </div>
+    </div>
+    <button type="button" class="jp-close" id="jp-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
   </div>
 </div>
 
-  <main class="wrap" style="padding:36px 0 60px;">
-
-  <!-- Role cards -->
-  <div class="role-grid">
-    <div class="role-card">
-      <span class="role-tag">Clinical</span>
-      <h3>Write Diagnosely Cases</h3>
-      <p>Develop clinical cases for Diagnosely.</p>
-    </div>
-    <div class="role-card">
-      <span class="role-tag">Science</span>
-      <h3>Curate Brain Images</h3>
-      <p>Help source and label MRI and diagram images and answer choices for The Brainer.</p>
-    </div>
-    <div class="role-card">
-      <span class="role-tag">Research</span>
-      <h3>Fact-Check Fun Facts</h3>
-      <p>Find and verify a peer-reviewed study behind each week's neuroscience fun fact.</p>
-    </div>
-    <div class="role-card">
-      <span class="role-tag">Tech</span>
-      <h3>Build &amp; Design</h3>
-      <p>Engineers and designers welcome, help us ship new game modes and improve the experience.</p>
-    </div>
-    <div class="role-card">
-      <span class="role-tag">Outreach</span>
-      <h3>Grow the Community</h3>
-      <p>Email neuroscience clubs, partner with universities, manage social media, and help bring Neurole to more students and clinicians worldwide.</p>
-    </div>
-    <div class="role-card">
-      <span class="role-tag">Media</span>
-      <h3>Create Content</h3>
-      <p>Produce social media content based on game cases, short explainers, diagnostic challenges, and behind-the-scenes neuroscience.</p>
-    </div>
-  </div>
-
-  <div class="synapse-rule"><span class="node"></span><span class="node"></span><span class="node"></span></div>
-
-  <span class="section-eyebrow">The Team</span>
-  <h3 style="font-family:var(--serif-body),sans-serif;font-size:20px;margin:0 0 8px;">Contributors</h3>
-  <p style="color:var(--ink-soft);font-size:14.5px;margin:0 0 20px;max-width:560px;">Volunteers</p>
-  <div class="contributor-grid">
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <!-- Photo: drop /contributors/reva-shrestha.jpg in, then swap the two lines below. -->
-        <!-- <img src="/contributors/reva-shrestha.jpg" alt="Reva Shrestha" width="72" height="72" loading="lazy"> -->
-        <span class="contributor-initials" aria-hidden="true">RS</span>
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Reva Shrestha</h4>
-        <!-- Bio: the contributor's own words, once they send one.
-        <p class="contributor-bio"></p> -->
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <!-- Photo: drop /contributors/afifa-zahid.jpg in, then swap the two lines below. -->
-        <!-- <img src="/contributors/afifa-zahid.jpg" alt="Afifa Zahid" width="72" height="72" loading="lazy"> -->
-        <span class="contributor-initials" aria-hidden="true">AZ</span>
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Afifa Zahid</h4>
-        <p class="contributor-bio">My name is Afifa and I contribute to Neurole&rsquo;s Diagnosely case bank and Weekly Neuroscience fun facts. In my free time, I enjoy reading, gardening, and collecting vinyl records!</p>
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <img src="/contributors/ananya-prassanna.jpg" alt="Ananya Prassanna" width="72" height="72" loading="lazy">
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Ananya Prassanna</h4>
-        <p class="contributor-bio">Ananya Prassanna is a high school student passionate about neuroscience and medicine. At Neurole, she creates brain illustrations and develops neuroanatomy questions to help make complex concepts more engaging and accessible for students. She is especially interested in neuroanatomy, neuroimmunology, and neurological disorders.</p>
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <img src="/contributors/arnesh-mohanty.jpg" alt="Arnesh Mohanty" width="72" height="72" loading="lazy">
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Arnesh Mohanty</h4>
-        <p class="contributor-bio">Hello, I am Arnesh. I am a sophomore, and I&rsquo;m really interested in neuroscience, and I want to become a neurosurgeon. I am researching epilepsy and making a medical device to reduce the fatigue of surgeons during an operation. Outside of school and research, I like to play chess, draw, paint, sing, and play the alto saxophone.</p>
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <img src="/contributors/bhavya.jpg" alt="Bhavya" width="72" height="72" loading="lazy">
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Bhavya</h4>
-        <p class="contributor-bio">Hi! I&rsquo;m Bhavya, a junior from Illinois. At Neurole, I currently volunteer as a Social Media Design Lead and Game Developer. In my free time, I like to dance, play the violin, and watch movies!</p>
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <img src="/contributors/daiana-salcedo-rioja.jpg" alt="Daiana Salcedo Rioja" width="72" height="72" loading="lazy">
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Daiana Salcedo Rioja</h4>
-        <p class="contributor-bio">My name is Daiana Salcedo Rioja. I&rsquo;m a BSc Neuroscience student with an interdisciplinary academic background. I&rsquo;m interested in biomedical research, cognition, and computational neuroscience.</p>
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <img src="/contributors/matt-gresham.jpg" alt="Matt Gresham" width="72" height="72" loading="lazy">
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Matt Gresham</h4>
-        <p class="contributor-bio">Hi, I&rsquo;m Matt &mdash; a high school student who works on the Neurole website. I&rsquo;m interested in just about everything to do with computers, and websites are a huge part of what I make and design. In my spare time I play chess, run competitively, play the trumpet, and build projects on GitHub.</p>
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <!-- Photo: drop /contributors/nima-gholipour.jpg in, then swap the two lines below. -->
-        <!-- <img src="/contributors/nima-gholipour.jpg" alt="Nima Gholipour" width="72" height="72" loading="lazy"> -->
-        <span class="contributor-initials" aria-hidden="true">NG</span>
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Nima Gholipour</h4>
-        <!-- Bio: the contributor's own words, once they send one.
-        <p class="contributor-bio"></p> -->
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <img src="/contributors/shritha-repala.jpg" alt="Shritha Repala" width="72" height="72" loading="lazy">
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Shritha Repala</h4>
-        <p class="contributor-bio">Hello. My name is Shritha Repala. As part of Neurole, I&rsquo;m interested in improving the organization as a Head of Design, Game Developer, and an Analytics Lead. A fun fact about me is that I have been dancing for over 12 years and I know three languages, and continuing to learn more.</p>
-      </div>
-    </article>
-    <article class="contributor-card">
-      <div class="contributor-photo">
-        <!-- Photo: drop /contributors/suleyman-akkaya.jpg in, then swap the two lines below. -->
-        <!-- <img src="/contributors/suleyman-akkaya.jpg" alt="Suleyman Akkaya" width="72" height="72" loading="lazy"> -->
-        <span class="contributor-initials" aria-hidden="true">SA</span>
-      </div>
-      <div class="contributor-info">
-        <h4 class="contributor-fullname">Suleyman Akkaya</h4>
-        <!-- Bio: the contributor's own words, once they send one.
-        <p class="contributor-bio"></p> -->
-      </div>
-    </article>
-  </div>
-
-  <div class="synapse-rule" style="margin:36px 0 28px;"><span class="node"></span><span class="node"></span><span class="node"></span></div>
-
-  <!-- Interest form -->
-  <div class="interest-form-wrap" id="create-a-case">
-    <div class="volunteer-tabs">
-      <button type="button" class="volunteer-tab-btn active" id="tab-btn-join">Join the Team</button>
-      <button type="button" class="volunteer-tab-btn" id="tab-btn-case">Submit a Case</button>
-    </div>
-
-    <div id="tab-join">
-      <h3>Get in touch</h3>
-      <p style="color:var(--ink-soft);font-size:14.5px;margin:-6px 0 18px;">Tell us what you'd like to help with and we'll reach out.</p>
-
-      <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-bottom:10px;">I'm interested in</p>
-      <div class="role-chips">
-        <button type="button" class="role-chip" onclick="this.classList.toggle('selected')">Writing cases</button>
-        <button type="button" class="role-chip" onclick="this.classList.toggle('selected')">Brain images</button>
-        <button type="button" class="role-chip" onclick="this.classList.toggle('selected')">Fact-checking</button>
-        <button type="button" class="role-chip" onclick="this.classList.toggle('selected')">Engineering</button>
-        <button type="button" class="role-chip" onclick="this.classList.toggle('selected')">Design</button>
-        <button type="button" class="role-chip" onclick="this.classList.toggle('selected')">Outreach</button>
-        <button type="button" class="role-chip" onclick="this.classList.toggle('selected')">Media &amp; content</button>
-      </div>
-
-      <div data-fs-success style="display:none;font-family:var(--serif-body),sans-serif;font-size:22px;font-weight:700;color:var(--neuro-blue-deep);padding:20px;background:rgba(107,79,148,.07);border-radius:4px;text-align:center;">✓ Thanks! We'll be in touch soon.</div>
-        <form id="volunteer-form" action="https://formspree.io/f/maqgkjlr" method="POST">
-        <div class="field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>
-        <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@example.com" required></div>
-        <div class="field"><label>Background (optional)</label><input type="text" name="background" placeholder="e.g. Neuroscience BSc, 2nd year · Pre-med · Graphic designer"></div>
-        <div class="field"><label>Anything else to share? (optional)</label>
-          <textarea rows="3" placeholder="Background, ideas, questions…" style="font-family:var(--serif-body);font-size:15px;padding:9px 10px;border:1px solid var(--ink-soft);border-radius:4px;width:100%;box-sizing:border-box;resize:vertical;"></textarea>
-        </div>
-        <button class="btn" type="submit" style="width:100%;justify-content:center;">Join Us →</button>
-      </form>
-    </div>
-
-    <div id="tab-case" style="display:none;">
-      <h3>Submit a Diagnosely Case</h3>
-      <p style="color:var(--ink-soft);font-size:14.5px;margin:-6px 0 18px;">Write a case for Diagnosely. Every submission is clinically reviewed before it goes live, and you'll be credited by name if it's published.</p>
-
-      <div data-fs-success-case style="display:none;font-family:var(--serif-body),sans-serif;font-size:22px;font-weight:700;color:var(--neuro-blue-deep);padding:20px;background:rgba(107,79,148,.07);border-radius:4px;text-align:center;">✓ Thanks! We'll review your case and follow up if we have questions.</div>
-      <form id="case-form" action="https://formspree.io/f/maqgkjlr" method="POST">
-        <input type="hidden" name="form_type" value="Diagnosely case submission">
-        <div class="field"><label>Name</label><input type="text" name="name" placeholder="Your name, this is how you'll be credited" required></div>
-        <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@example.com" required></div>
-        <div class="field"><label>Diagnosis</label><input type="text" name="diagnosis" placeholder="e.g. Wernicke's aphasia" required></div>
-        <div class="field"><label>Symptoms, in reveal order (1 = first shown)</label>
-          <input type="text" name="symptom_1" placeholder="Symptom 1" style="margin-bottom:6px;" required>
-          <input type="text" name="symptom_2" placeholder="Symptom 2" style="margin-bottom:6px;" required>
-          <input type="text" name="symptom_3" placeholder="Symptom 3" style="margin-bottom:6px;">
-          <input type="text" name="symptom_4" placeholder="Symptom 4" style="margin-bottom:6px;">
-          <input type="text" name="symptom_5" placeholder="Symptom 5">
-        </div>
-        <div class="field"><label>Accepted alternate answers (optional)</label><input type="text" name="synonyms" placeholder="e.g. Wernicke aphasia, receptive aphasia"></div>
-        <div class="field"><label>Explanation</label>
-          <textarea name="explanation" rows="3" placeholder="A few sentences on why this is the diagnosis, shown to players after they finish." style="font-family:var(--serif-body);font-size:15px;padding:9px 10px;border:1px solid var(--ink-soft);border-radius:4px;width:100%;box-sizing:border-box;resize:vertical;" required></textarea>
-        </div>
-        <button class="btn" type="submit" style="width:100%;justify-content:center;">Submit Case →</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="synapse-rule" style="margin:36px 0 28px;"><span class="node"></span><span class="node"></span><span class="node"></span></div>
-
-  <span class="section-eyebrow">Partnerships</span>
-  <h3 style="font-family:var(--serif-body),sans-serif;font-size:20px;margin:0 0 8px;">Working with organizations who share our mission</h3>
-  <p style="color:var(--ink-soft);font-size:14.5px;margin:0 0 6px;max-width:560px;">Neurole partners with universities, student groups, and neuroscience organizations to expand free access to brain science education.</p>
-  <div class="partner-grid">
-    <a class="partner-card partner-card-logo" href="https://www.the-neuroseed-foundation.org" target="_blank" rel="noopener">
-      <img src="https://primary.jwwb.nl/public/s/t/p/temp-tssbucrnphjkszleoicx/neuroseed-1-high-74ru4t.png?enable-io=true&enable=upscale&height=200" alt="The NeuroSeed Foundation">
-    </a>
-     <a class="partner-card partner-card-logo" href="https://www.theneurokidz.org/" target="_blank" rel="noopener">
-      <img src="https://primary.jwwb.nl/public/s/t/p/temp-tssbucrnphjkszleoicx/neuroseed-1-high-74ru4t.png?enable-io=true&enable=upscale&height=200" alt="The Neurokidz">
-    </a>
-    <div class="partner-card">Your Org Here</div>
-    <div class="partner-card">Your Org Here</div>
-    <div class="partner-card">Your Org Here</div>
-  </div>
-  <a class="btn ghost" href="contact.html" style="margin-top:18px;display:inline-flex;">Become a Partner →</a>
-
-</main>
 
 <footer id="footer-contact">
   <div class="wrap">
@@ -490,7 +445,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="footer-col">
         <p class="footer-col-title">Get Involved</p>
         <a href="volunteer.html">Join Us</a>
-        <a href="volunteer.html#create-a-case">Create a Case</a>
+        <a href="volunteer.html#submit-game">Submit a Game</a>
         <a href="mailto:neurolegames@gmail.com">Contact Us</a>
       </div>
 
@@ -545,87 +500,228 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
   document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
   document.getElementById('social-youtube').href = window.NEUROLE_CONFIG.SOCIAL.youtube;
-
-  // ---------- Tabs: Join the Team / Submit a Case ----------
-  const tabBtnJoin = document.getElementById('tab-btn-join');
-  const tabBtnCase = document.getElementById('tab-btn-case');
-  const tabJoin = document.getElementById('tab-join');
-  const tabCase = document.getElementById('tab-case');
-  function showTab(which){
-    const isCase = which === 'case';
-    tabCase.style.display = isCase ? 'block' : 'none';
-    tabJoin.style.display = isCase ? 'none' : 'block';
-    tabBtnCase.classList.toggle('active', isCase);
-    tabBtnJoin.classList.toggle('active', !isCase);
-  }
-  tabBtnJoin.addEventListener('click', () => showTab('join'));
-  tabBtnCase.addEventListener('click', () => showTab('case'));
-  // Deep-link support: footer's "Create a Case" link lands here with #create-a-case&case
-  if(location.hash.includes('case')) showTab('case');
-
-  // Collect selected role chips and add to form before submit
-  const vForm = document.getElementById('volunteer-form');
-  vForm.addEventListener('submit', async function(e){
-    e.preventDefault();
-    const btn = vForm.querySelector('button[type=submit]');
-    btn.textContent = 'Sending…'; btn.disabled = true;
-
-    // Gather selected chips
-    const chips = [...document.querySelectorAll('.role-chip.selected')].map(c=>c.textContent.trim()).join(', ');
-    let rolesInput = vForm.querySelector('input[name=roles]');
-    if(!rolesInput){ rolesInput = document.createElement('input'); rolesInput.type='hidden'; rolesInput.name='roles'; vForm.appendChild(rolesInput); }
-    rolesInput.value = chips || 'Not specified';
-
-    // Subject line
-    let subj = vForm.querySelector('input[name=_subject]');
-    if(!subj){ subj=document.createElement('input');subj.type='hidden';subj.name='_subject';vForm.appendChild(subj); }
-    subj.value = 'Neurole, New volunteer: ' + (vForm.querySelector('[name=name]').value||'Anonymous');
-
-    try{
-      const res = await fetch(vForm.action, {
-        method: 'POST',
-        body: new FormData(vForm),
-        headers: { Accept: 'application/json' }
-      });
-      if(res.ok){
-        vForm.innerHTML = '<p style="font-family:\'Libre Franklin\',sans-serif;font-size:22px;text-align:center;padding:28px 0 16px;color:var(--ink);">Thanks for reaching out!<br><span style="font-family:\'Libre Franklin\',sans-serif;font-size:15px;color:var(--ink-soft);">We\'ll be in touch at your email soon.</span></p>';
-      } else {
-        btn.textContent = 'Try again'; btn.disabled = false;
-        alert('Something went wrong, please try again or email us at neurolegames@gmail.com');
-      }
-    }catch(err){
-      btn.textContent = 'Try again'; btn.disabled = false;
-    }
-  });
-
-  // ---------- Submit a Case form ----------
-  const cForm = document.getElementById('case-form');
-  cForm.addEventListener('submit', async function(e){
-    e.preventDefault();
-    const btn = cForm.querySelector('button[type=submit]');
-    btn.textContent = 'Sending…'; btn.disabled = true;
-
-    let subj = cForm.querySelector('input[name=_subject]');
-    if(!subj){ subj=document.createElement('input');subj.type='hidden';subj.name='_subject';cForm.appendChild(subj); }
-    subj.value = 'Neurole, New case submission: ' + (cForm.querySelector('[name=diagnosis]').value||'Untitled');
-
-    try{
-      const res = await fetch(cForm.action, {
-        method: 'POST',
-        body: new FormData(cForm),
-        headers: { Accept: 'application/json' }
-      });
-      if(res.ok){
-        cForm.innerHTML = '<p style="font-family:\'Libre Franklin\',sans-serif;font-size:22px;text-align:center;padding:28px 0 16px;color:var(--ink);">Case received!<br><span style="font-family:\'Libre Franklin\',sans-serif;font-size:15px;color:var(--ink-soft);">We\'ll review it and follow up at your email if we have questions.</span></p>';
-      } else {
-        btn.textContent = 'Try again'; btn.disabled = false;
-        alert('Something went wrong, please try again or email us at neurolegames@gmail.com');
-      }
-    }catch(err){
-      btn.textContent = 'Try again'; btn.disabled = false;
-    }
-  });
 </script>
+<script>
+(function(){
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const FORMSPREE = 'https://formspree.io/f/maqgkjlr';
+
+  /* ================= TEAM =================
+     To add or edit someone, change this list.
+     photo: a file in /contributors/ (leave '' for the grey placeholder)
+     role:  shown under their name, where "Founder" is in the design
+     bio:   shown when their card is clicked */
+  const TEAM = [
+    { name: "Reva Shrestha", role: "Founder", photo: "",
+      bio: "" },
+    { name: "Afifa Zahid", role: "Case Writer", photo: "",
+      bio: "My name is Afifa and I contribute to Neurole’s Diagnosely case bank and Weekly Neuroscience fun facts. In my free time, I enjoy reading, gardening, and collecting vinyl records!" },
+    { name: "Ananya Prassanna", role: "Illustrator", photo: "/contributors/ananya-prassanna.jpg",
+      bio: "Ananya Prassanna is a high school student passionate about neuroscience and medicine. At Neurole, she creates brain illustrations and develops neuroanatomy questions to help make complex concepts more engaging and accessible for students. She is especially interested in neuroanatomy, neuroimmunology, and neurological disorders." },
+    { name: "Arnesh Mohanty", role: "Contributor", photo: "/contributors/arnesh-mohanty.jpg",
+      bio: "Hello, I am Arnesh. I am a sophomore, and I’m really interested in neuroscience, and I want to become a neurosurgeon. I am researching epilepsy and making a medical device to reduce the fatigue of surgeons during an operation. Outside of school and research, I like to play chess, draw, paint, sing, and play the alto saxophone." },
+    { name: "Bhavya", role: "Social Media Design Lead", photo: "/contributors/bhavya.jpg",
+      bio: "Hi! I’m Bhavya, a junior from Illinois. At Neurole, I currently volunteer as a Social Media Design Lead and Game Developer. In my free time, I like to dance, play the violin, and watch movies!" },
+    { name: "Daiana Salcedo Rioja", role: "Contributor", photo: "/contributors/daiana-salcedo-rioja.jpg",
+      bio: "My name is Daiana Salcedo Rioja. I’m a BSc Neuroscience student with an interdisciplinary academic background. I’m interested in biomedical research, cognition, and computational neuroscience." },
+    { name: "Matt Gresham", role: "Web Developer", photo: "/contributors/matt-gresham.jpg",
+      bio: "Hi, I’m Matt — a high school student who works on the Neurole website. I’m interested in just about everything to do with computers, and websites are a huge part of what I make and design. In my spare time I play chess, run competitively, play the trumpet, and build projects on GitHub." },
+    { name: "Nima Gholipour", role: "Contributor", photo: "",
+      bio: "" },
+    { name: "Shritha Repala", role: "Head of Design", photo: "/contributors/shritha-repala.jpg",
+      bio: "Hello. My name is Shritha Repala. As part of Neurole, I’m interested in improving the organization as a Head of Design, Game Developer, and an Analytics Lead. A fun fact about me is that I have been dancing for over 12 years and I know three languages, and continuing to learn more." },
+    { name: "Suleyman Akkaya", role: "Contributor", photo: "",
+      bio: "" }
+  ];
+
+  const SILHOUETTE = '<svg viewBox="0 0 152 145" aria-hidden="true"><rect width="152" height="145" fill="#C7C7CB"/><circle cx="76" cy="54" r="27" fill="#EFEFEF"/><path d="M22 145c0-34 24-52 54-52s54 18 54 52z" fill="#EFEFEF"/></svg>';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const photoHTML = m => m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">' : SILHOUETTE;
+
+  const scroller = $('#jp-team');
+  scroller.innerHTML = TEAM.map((m, i) =>
+    '<button type="button" class="jp-card" data-i="' + i + '" aria-label="About ' + esc(m.name) + '">' +
+      '<span class="jp-photo">' + photoHTML(m) + '</span>' +
+      '<span class="jp-card-info"><span class="jp-card-name">' + esc(m.name) + '</span><span class="jp-card-role">' + esc(m.role) + '</span></span>' +
+    '</button>').join('');
+  $$('.jp-arrow').forEach(b => b.addEventListener('click', () => {
+    scroller.scrollBy({ left: Number(b.dataset.dir) * Math.max(200, scroller.clientWidth * 0.8), behavior: 'smooth' });
+  }));
+
+  // member popup
+  const modal = $('#jp-modal'), closeBtn = $('#jp-close');
+  let lastCard = null;
+  function placeClose(){
+    const r = $('.jp-modal-card').getBoundingClientRect();
+    closeBtn.style.left = Math.min(window.innerWidth - 60, r.right - 26) + 'px';
+    closeBtn.style.top = Math.max(8, r.top - 26) + 'px';
+  }
+  function openMember(i){
+    const m = TEAM[i];
+    $('#jp-modal-photo').innerHTML = photoHTML(m);
+    $('#jp-modal-name').textContent = m.name;
+    $('#jp-modal-role').textContent = m.role;
+    $('#jp-modal-bio').textContent = m.bio || 'Bio coming soon.';
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    placeClose();
+    closeBtn.focus();
+  }
+  function closeMember(){
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    if(lastCard) lastCard.focus();
+  }
+  scroller.addEventListener('click', e => {
+    const c = e.target.closest('.jp-card'); if(!c) return;
+    lastCard = c; openMember(Number(c.dataset.i));
+  });
+  closeBtn.addEventListener('click', closeMember);
+  modal.addEventListener('click', e => { if(e.target === modal) closeMember(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !modal.hidden) closeMember(); });
+  window.addEventListener('resize', () => { if(!modal.hidden) placeClose(); });
+
+  /* ================= ACCORDIONS ================= */
+  function setAcc(sec, open){
+    const head = $('.jp-acc-head', sec), panel = $('.jp-acc-panel', sec);
+    sec.classList.toggle('open', open);
+    head.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+  $$('.jp-acc').forEach(sec => {
+    $('.jp-acc-head', sec).addEventListener('click', () => setAcc(sec, !sec.classList.contains('open')));
+  });
+
+  /* ================= TOP TABS ================= */
+  const tabs = $$('.jp-tab');
+  function headerOffset(){
+    const h = document.querySelector('.masthead');
+    return h && getComputedStyle(h).position !== 'static' ? h.getBoundingClientRect().height : 0;
+  }
+  function goTo(id, smooth){
+    const sec = document.getElementById(id); if(!sec) return;
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.target === id));
+    if(sec.classList.contains('jp-acc')) setAcc(sec, true);   // "click itself" open
+    const y = sec.getBoundingClientRect().top + window.scrollY - headerOffset() - 8;
+    window.scrollTo({ top: y, behavior: smooth === false ? 'auto' : 'smooth' });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => goTo(t.dataset.target)));
+
+  // older links: volunteer.html#create-a-case, #join
+  const hash = location.hash.replace('#', '');
+  const hashMap = { 'create-a-case': 'submit-game', 'submit-a-case': 'submit-game', 'submit-game': 'submit-game', 'join': 'join-team', 'join-team': 'join-team', 'contributors': 'contributors' };
+  if(hashMap[hash]) window.addEventListener('load', () => goTo(hashMap[hash], false));
+
+  /* ================= REVIEW ================= */
+  const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8l-6.1 3.4 1.4-6.8L2.2 9.7l6.9-.8z" fill="currentColor"/></svg>';
+  const starsBox = $('#jp-stars');
+  let rating = 0;
+  starsBox.innerHTML = [1,2,3,4,5].map(n => '<button type="button" class="jp-star" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '" data-n="' + n + '">' + STAR + '</button>').join('');
+  const stars = $$('.jp-star', starsBox);
+  const paint = n => stars.forEach((s, i) => s.classList.toggle('on', i < n));
+  stars.forEach(s => {
+    s.addEventListener('mouseenter', () => paint(Number(s.dataset.n)));
+    s.addEventListener('click', () => {
+      rating = Number(s.dataset.n);
+      $('#review-rating').value = rating;
+      stars.forEach((x, i) => x.setAttribute('aria-checked', String(i + 1 === rating)));
+      paint(rating);
+      $('#review-msg').textContent = '';
+    });
+  });
+  starsBox.addEventListener('mouseleave', () => paint(rating));
+
+  const reviewForm = $('#review-form');
+  reviewForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#review-msg');
+    const name = reviewForm.elements.name.value.trim();
+    if(!rating){ msg.textContent = 'Please pick a star rating first.'; return; }
+    if(!name){ msg.textContent = 'Please add your name.'; reviewForm.elements.name.focus(); return; }
+    const ok = await send(reviewForm, 'Neurole, New review (' + rating + '/5) from ' + name);
+    if(ok){
+      reviewForm.reset(); rating = 0; paint(0);
+      msg.textContent = 'Thank you for your review!';
+    } else msg.textContent = 'Something went wrong. Please try again or email neurolegames@gmail.com.';
+  });
+
+  /* ================= SUBMIT A GAME: tabs ================= */
+  $$('.jp-ftab').forEach(t => t.addEventListener('click', () => {
+    $$('.jp-ftab').forEach(x => { const on = x === t; x.classList.toggle('active', on); x.setAttribute('aria-selected', String(on)); });
+    $('#dx-form').hidden = t.dataset.form !== 'dx';
+    $('#syn-form').hidden = t.dataset.form !== 'syn';
+  }));
+
+  // Synapse: four groups, each a connection + four words
+  const GROUP_COLORS = ['#8FD694', '#F2D16B', '#F29C9C', '#B9A0E8'];
+  $('#syn-groups').innerHTML = [1,2,3,4].map(g =>
+    '<div class="jp-group" style="--g:' + GROUP_COLORS[g-1] + '">' +
+      '<div class="jp-row" style="margin-top:0"><div class="jp-field"><label for="sg' + g + '">Group ' + g + ' Connection</label><input id="sg' + g + '" name="group_' + g + '_connection" required placeholder="e.g. Neurotransmitters"></div></div>' +
+      '<div class="jp-row four">' + [1,2,3,4].map(w =>
+        '<div class="jp-field"><label for="sg' + g + 'w' + w + '">Word ' + w + '</label><input id="sg' + g + 'w' + w + '" name="group_' + g + '_word_' + w + '" required></div>').join('') + '</div>' +
+    '</div>').join('');
+
+  /* ================= JOIN: chips + word limits ================= */
+  $$('.jp-chip').forEach(c => c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+    if(c.textContent === 'Other' && c.getAttribute('aria-pressed') === 'true') $('#tm-other').focus();
+  }));
+  const words = t => (t.trim().match(/\S+/g) || []).length;
+  $$('textarea[data-max-words]').forEach(t => {
+    const max = Number(t.dataset.maxWords), out = t.parentNode.querySelector('.jp-count');
+    const upd = () => { const n = words(t.value); out.textContent = n + ' / ' + max + ' words'; out.classList.toggle('over', n > max); };
+    t.addEventListener('input', upd); upd();
+  });
+
+  /* ================= SENDING TO FORMSPREE ================= */
+  async function send(form, subject){
+    let s = form.querySelector('input[name=_subject]');
+    if(!s){ s = document.createElement('input'); s.type = 'hidden'; s.name = '_subject'; form.appendChild(s); }
+    s.value = subject;
+    const btn = form.querySelector('[type=submit]');
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try{
+      const res = await fetch(form.action || FORMSPREE, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      return res.ok;
+    }catch(err){ return false; }
+    finally{ btn.disabled = false; btn.textContent = label; }
+  }
+
+  function thanks(form, title, line){
+    form.innerHTML = '<div class="jp-thanks" role="status"><b>' + title + '</b>' + line + '</div>';
+  }
+
+  [['#dx-form', 'Case received!', 'We’ll review it and email you if we have questions.'],
+   ['#syn-form', 'Puzzle received!', 'We’ll review it and email you if we have questions.'],
+   ['#team-form', 'Thanks for applying!', 'We’ll be in touch at your email soon.']].forEach(([sel, title, line]) => {
+    const form = $(sel);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      let note = form.querySelector('.jp-msg');
+      if(!note){ note = document.createElement('p'); note.className = 'jp-msg'; note.setAttribute('role', 'status'); form.querySelector('.jp-btn').before(note); }
+      note.textContent = '';
+      if(sel === '#team-form'){
+        const picked = $$('.jp-chip[aria-pressed="true"]').map(c => c.textContent);
+        if(!picked.length){ note.textContent = 'Please choose at least one role you’re interested in.'; $('#team-chips').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+        $('#team-roles').value = picked.join(', ');
+        if(picked.includes('Other') && !$('#tm-other').value.trim()){ note.textContent = 'Please tell us what “Other” is.'; $('#tm-other').focus(); return; }
+        const over = $$('textarea[data-max-words]', form).find(t => words(t.value) > Number(t.dataset.maxWords));
+        if(over){ note.textContent = 'Please keep each answer to 100 words or fewer.'; over.focus(); return; }
+      }
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      const subjVal = (form.elements[form.dataset.subjectField] || {}).value || '';
+      const who = [form.elements.first_name.value, form.elements.last_name.value].join(' ').trim();
+      const ok = await send(form, form.dataset.subject + (sel === '#team-form' ? who : subjVal + ' (from ' + who + ')'));
+      if(ok) thanks(form, title, line);
+      else note.textContent = 'Something went wrong. Please try again or email neurolegames@gmail.com.';
+    });
+  });
+})();
+</script>
+
 <!-- Subscribe modal -->
 <div id="reminder-signup-modal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="sub-card">

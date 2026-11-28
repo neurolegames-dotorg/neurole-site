@@ -18,7 +18,8 @@
 <link rel="canonical" href="https://neurole.org/synapse.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Synapse, Connect Neuroscience Terms | Neurole</title>
-<script src="theme-init.js?v=125"></script><meta name="color-scheme" content="light dark">
+<script src="theme-init.js?v=125"></script>
+<script src="/offline-loader.js?v=1" data-game="synapse"></script><meta name="color-scheme" content="light dark">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=185">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -102,6 +103,89 @@
 .syn-actions .btn{border-radius:4px;padding:10px 20px;font-size:13px;}
 .syn-msg{min-height:24px;text-align:center;font-family:var(--serif-body),sans-serif;font-weight:700;font-size:14px;color:var(--ink);margin-bottom:10px;}
 </style>
+
+<style id="syn-end-styles">
+/* ===== End screen (copied from Diagnosely, adjusted for The Synapse) ===== */
+@font-face{font-family:'Chunk Five';font-display:swap;src:url('/menu/chunkfive.woff2') format('woff2');}
+.dxe{position:fixed;inset:0;z-index:10070;background:#fff;color:#5A5A5A;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:'Outfit',system-ui,sans-serif;}
+.dxe[hidden]{display:none;}
+:root[data-theme="dark"] .dxe{background:#17161C;color:#CFCBD6;}
+.dxe-page{max-width:560px;margin:0 auto;padding:20px 20px calc(48px + env(safe-area-inset-bottom));text-align:center;position:relative;}
+.dxe-back{position:sticky;top:0;margin-left:auto;display:flex;align-items:center;gap:8px;border:none;background:inherit;color:#444;
+  font:700 16px/1 'Outfit',system-ui,sans-serif;padding:10px 4px;cursor:pointer;z-index:2;}
+:root[data-theme="dark"] .dxe-back{color:#D5D2DB;}
+.dxe-back svg{width:22px;height:22px;}
+.dxe-hearts{display:block;margin:4px auto 6px;width:120px;height:auto;}
+.dxe .dxe-title{font-family:'Chunk Five','Crete Round',Georgia,serif !important;font-weight:400 !important;font-size:clamp(28px,7vw,36px);margin:0 0 14px;color:#5A5A5A;letter-spacing:.01em !important;}
+.dxe-block{margin:22px 0 0;text-align:left;}
+.dxe-label{font:700 16px/1 'Outfit',system-ui,sans-serif;color:#7C7C7C;margin:0;padding-top:14px;border-top:1px solid #9A9A9A;}
+.dxe-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;text-align:center;}
+.dxe-stats b{display:block;font:800 clamp(30px,8vw,38px)/1 'Outfit',system-ui,sans-serif;color:#5A5A5A;}
+.dxe-stats span{display:block;margin-top:8px;font-size:15px;color:#7C7C7C;line-height:1.25;}
+.dxe-outline{display:block;width:100%;max-width:480px;margin:18px auto 0;box-sizing:border-box;padding:14px;border:2px solid currentColor;border-radius:14px;
+  background:none;color:#5A5A5A;font:700 18px/1.1 'Outfit',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;}
+.dxe-outline:hover{background:rgba(0,0,0,.04);}
+.dxe-caps{font:800 15px/1 'Outfit',system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 10px;color:#5A5A5A;}
+.dxe-dist{display:flex;flex-direction:column;gap:6px;}
+.dxe-dist-row{display:flex;align-items:center;gap:8px;font:700 14px/1 'Outfit',system-ui,sans-serif;color:#5A5A5A;}
+.dxe-dist-row > span{width:12px;}
+.dxe-dist-bar{min-width:22px;height:24px;background:#787C7E;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 7px;box-sizing:border-box;font-size:13px;}
+.dxe-dist-bar.today{background:#58A55C;}
+.dxe-dist-bar.zero{background:#B5B7B9;}
+.dxe-sub{font:800 18px/1 'Outfit',system-ui,sans-serif;margin:0 0 10px;color:#5A5A5A;}
+.dxe-row{display:flex;align-items:center;gap:16px;}
+.dxe-num{font:800 19px/1 'Outfit',system-ui,sans-serif;min-width:40px;color:#5A5A5A;}
+.dxe-hints{flex:1;display:flex;height:44px;border-radius:999px;overflow:hidden;}
+.dxe-share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;margin:34px auto 0;padding:15px;border:none;border-radius:999px;
+  background:#7DCF85;color:#fff;font:800 20px/1 'Outfit',system-ui,sans-serif;cursor:pointer;}
+.dxe-share svg{width:22px;height:22px;}
+.dxe-share:hover{background:#6CC475;}
+.dxe-copied{margin:10px 0 0;font-size:14px;color:#2E9A57;}
+.dxe-view{max-width:360px;border-radius:999px;margin-top:14px;}
+.dxe-next{margin:18px 0 0;font-size:14px;color:#7C7C7C;}
+.dxe-more{margin-top:44px;text-align:left;}
+.dxe-more h3{font:800 22px/1 'Outfit',system-ui,sans-serif;margin:0 -20px;padding:0 0 12px 32px;border-bottom:2px solid #555;color:#5A5A5A;}
+.dxe-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
+.dxe-card{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:22px;text-decoration:none;color:#4A4A4A;min-height:84px;box-sizing:border-box;}
+.dxe-card img{width:58px;height:auto;flex:0 0 auto;}
+.dxe-card span{display:flex;flex-direction:column;font-size:13px;line-height:1.3;text-align:center;flex:1;}
+.dxe-card b{font:800 19px/1.1 'Outfit',system-ui,sans-serif;margin-bottom:4px;}
+.dxe-card.blue{background:#69C6FB;}
+.dxe-card.red{background:#F9B4B4;}
+.dxe-card:hover{filter:brightness(1.04);}
+@media (max-width:480px){
+  .dxe-more-grid{grid-template-columns:1fr;gap:12px;}
+  .dxe-stats span{font-size:13px;}
+}
+/* Synapse-specific parts */
+.sxe-groups{display:flex;flex-direction:column;gap:8px;}
+.sxe-group{border-radius:12px;padding:12px 14px;text-align:center;color:#151515;}
+.sxe-group b{display:block;font:800 15px/1.2 'Outfit',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;}
+.sxe-group span{display:block;margin-top:4px;font-size:14px;line-height:1.35;}
+.sxe-mistakes{border:2px solid #C94545;background:#FBE4E4;}
+.sxe-mistakes i{flex:1;border-left:2px solid #C94545;}
+.sxe-mistakes i:first-child{border-left:none;}
+.sxe-mistakes i.on{background:#E8A499;}
+.sxe-guesses{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.sxe-guess{display:flex;gap:6px;}
+.sxe-guess i{width:30px;height:30px;border-radius:6px;display:block;}
+.dxe-reopen{display:block;max-width:320px;margin:22px auto 0;border-radius:999px;padding:14px;font-size:17px;}
+.dxe-reopen[hidden]{display:none;}
+/* dark mode */
+:root[data-theme="dark"] .dxe .dxe-title,:root[data-theme="dark"] .dxe-stats b,:root[data-theme="dark"] .dxe-caps,:root[data-theme="dark"] .dxe-sub,
+:root[data-theme="dark"] .dxe-num,:root[data-theme="dark"] .dxe-dist-row,:root[data-theme="dark"] .dxe-more h3,:root[data-theme="dark"] .dxe-outline{color:#CFCBD6;}
+:root[data-theme="dark"] .dxe-stats span,:root[data-theme="dark"] .dxe-label{color:#B5B1BD;}
+:root[data-theme="dark"] .dxe-more h3{border-bottom-color:#4A4752;}
+:root[data-theme="dark"] .dxe-label{border-top-color:#4A4752;}
+:root[data-theme="dark"] .dxe-card.blue{background:#1F4E6E;}
+:root[data-theme="dark"] .dxe-card.red{background:#6E2F35;}
+:root[data-theme="dark"] .dxe-card,:root[data-theme="dark"] .dxe-card b{color:#EDEBF2;}
+:root[data-theme="dark"] .dxe-hearts{filter:brightness(.85);}
+:root[data-theme="dark"] .sxe-mistakes{background:#33191C;border-color:#B35A5A;}
+:root[data-theme="dark"] .sxe-mistakes i{border-left-color:#B35A5A;}
+:root[data-theme="dark"] .sxe-mistakes i.on{background:#8A3E44;}
+.dxe-reopen{color:var(--ink);}
+</style>
 </head>
 <body>
 
@@ -183,53 +267,68 @@
         <button class="btn ghost" id="syn-deselect-btn">Deselect All</button>
         <button class="btn" id="syn-submit-btn" disabled>Submit</button>
       </div>
+      <button type="button" class="dxe-outline dxe-reopen" id="syn-reopen" hidden>View results</button>
     </div>
   </div>
 
 </main>
 
-<!-- Result popup -->
-<div class="modal-backdrop rmodal-backdrop" id="syn-result-backdrop">
-  <div class="rmodal-card">
-    <div class="rmodal-header">
-      <span class="rmodal-title">The Synapse</span>
-      <button class="rmodal-close" id="syn-result-close">✕</button>
-    </div>
-    <div class="rmodal-hero">
-      <div class="rmodal-icon" style="background:#5C9A57;">
-        <img src="synapse-icon.png" alt="" style="width:36px;height:36px;object-fit:contain;">
+<!-- ===== End screen (after the puzzle is solved or lost), same design as Diagnosely ===== -->
+<div class="dxe" id="syn-end" role="dialog" aria-modal="true" aria-labelledby="dxe-title" hidden>
+  <div class="dxe-page">
+    <button type="button" class="dxe-back" id="dxe-back">Go back <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+
+    <img class="dxe-hearts" src="/menu/end-hearts.png" alt="" width="156" height="110">
+    <h2 class="dxe-title" id="dxe-title">Chicken Dinner!</h2>
+
+    <section class="dxe-block">
+      <h3 class="dxe-label">Statistics</h3>
+      <div class="dxe-stats">
+        <div><b id="dxe-played">0</b><span>Played</span></div>
+        <div><b id="dxe-winpct">0</b><span>Win %</span></div>
+        <div><b id="dxe-streak">0</b><span>Streak</span></div>
+        <div><b id="dxe-best">0</b><span>Highest Streak</span></div>
       </div>
-      <h3 id="syn-result-headline" class="rmodal-headline"></h3>
-      <p id="syn-result-sub" class="rmodal-sub"></p>
-    </div>
-    <div class="rmodal-stats">
-      <div class="rmodal-stat"><div class="rmodal-stat-val" id="syn-stat-played">0</div><div class="rmodal-stat-label">Played</div></div>
-      <div class="rmodal-stat"><div class="rmodal-stat-val" id="syn-stat-winpct">0%</div><div class="rmodal-stat-label">Win %</div></div>
-      <div class="rmodal-stat"><div class="rmodal-stat-val" id="syn-stat-streak">0</div><div class="rmodal-stat-label">Streak</div></div>
-      <div class="rmodal-stat"><div class="rmodal-stat-val" id="syn-stat-best">0</div><div class="rmodal-stat-label">Best</div></div>
-    </div>
-    <div class="rmodal-section" style="text-align:center;">
-      <button class="rmodal-cta" id="syn-share-btn">Share Result</button>
-    </div>
-    <div class="rmodal-games">
-      <div class="rmodal-games-grid">
-        <a href="diagnosely.html" class="rmodal-game-card">
-          <svg viewBox="0 0 24 24"><rect x="1" y="1" width="10" height="10" rx="2.5" fill="#fff"/><rect x="13" y="1" width="10" height="10" rx="2.5" fill="#fff" opacity=".55"/><rect x="1" y="13" width="10" height="10" rx="2.5" fill="#fff" opacity=".55"/><rect x="13" y="13" width="10" height="10" rx="2.5" fill="#fff"/></svg>
-          <div class="rmodal-game-title">Diagnosely</div>
-          <div class="rmodal-game-sub">Diagnose the case</div>
-        </a>
-        <a href="neuroanatomy.html" class="rmodal-game-card rmodal-game-purple">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 4.5C5 4.5 3.5 6 3.5 8c0 .9.3 1.7.8 2.3-.6.7-1.1 1.7-1.1 2.7 0 1.8 1.3 3.3 3 3.6.3 1.9 2 3.4 3.9 3.4h.4c.9 0 1.7-.3 2.4-.8"/>
-            <path d="M17 4.5c2 0 3.5 1.5 3.5 3.5 0 .9-.3 1.7-.8 2.3.6.7 1.1 1.7 1.1 2.7 0 1.8-1.3 3.3-3 3.6-.3 1.9-2 3.4-3.9 3.4h-.4c-.9 0-1.7-.3-2.4-.8"/>
-            <path d="M12 4.5V20"/>
-            <circle cx="17.3" cy="6.3" r="1.5" fill="#fff" stroke="none"/>
-          </svg>
-          <div class="rmodal-game-title">The Brainer</div>
-          <div class="rmodal-game-sub">Learn a region</div>
-        </a>
+    </section>
+
+    <section class="dxe-block">
+      <h3 class="dxe-caps">Today's groups</h3>
+      <div class="sxe-groups" id="sxe-groups"></div>
+    </section>
+
+    <a class="dxe-outline" href="/volunteer.html">Create your own puzzle</a>
+
+    <section class="dxe-block dxe-dist-wrap">
+      <h3 class="dxe-caps">Mistake distribution</h3>
+      <div class="dxe-dist" id="dxe-dist"></div>
+    </section>
+
+    <section class="dxe-block">
+      <h3 class="dxe-sub">Mistakes</h3>
+      <div class="dxe-row">
+        <div class="dxe-hints sxe-mistakes" id="sxe-mistakes"></div>
+        <b class="dxe-num" id="sxe-mistakes-num">0/4</b>
       </div>
-    </div>
+    </section>
+
+    <section class="dxe-block" id="sxe-guesses-wrap">
+      <h3 class="dxe-sub">Your guesses</h3>
+      <div class="sxe-guesses" id="sxe-guesses"></div>
+    </section>
+
+    <button type="button" class="dxe-share" id="dxe-share">Copy Results <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h12M10 6l6 6-6 6M20 4v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="dxe-copied" id="dxe-copied" hidden>Results copied. Paste them anywhere!</p>
+    <button type="button" class="dxe-outline dxe-view" id="dxe-view">View Results</button>
+
+    <p class="dxe-next" id="dxe-next"></p>
+
+    <section class="dxe-more">
+      <h3>Play More</h3>
+      <div class="dxe-more-grid">
+        <a class="dxe-card red" href="/diagnosely.html"><img src="/menu/menu-diagnosely.png" alt=""><span><b>Diagnosely</b>Guess the daily case.</span></a>
+        <a class="dxe-card blue" href="/neuroanatomy.html"><img src="/menu/menu-brainer.png" alt=""><span><b>The Brainer</b>Guess the brain region.</span></a>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -686,7 +785,7 @@ body{animation:none;}
 
   function saveSynapseCompletion(won){
     try{
-      localStorage.setItem('neurole_synapse_' + synState.dateKey, JSON.stringify({ won: won, mistakes: synState.mistakes }));
+      localStorage.setItem('neurole_synapse_' + synState.dateKey, JSON.stringify({ won: won, mistakes: synState.mistakes, guesses: synState.guessHistory }));
     }catch(e){}
   }
 
@@ -738,29 +837,118 @@ body{animation:none;}
     return { played: played, wins: wins, streak: curStreak, best: best, winPct: played ? Math.round(wins/played*100) : 0 };
   }
 
-  function openSynapseResultPopup(won){
-    const backdrop = document.getElementById('syn-result-backdrop');
-    const headline = document.getElementById('syn-result-headline');
-    const sub = document.getElementById('syn-result-sub');
-
-    if(won){
-      headline.textContent = synState.mistakes === 0 ? 'Perfect!' : 'Solved it!';
-      sub.textContent = synState.mistakes === 0 ? 'No mistakes, well done.' : (synState.mistakes + (synState.mistakes === 1 ? ' mistake.' : ' mistakes.'));
-    } else {
-      headline.textContent = 'Next time.';
-      sub.textContent = 'Here were today\'s groups.';
-    }
-
-    const stats = getSynapseStats();
-    document.getElementById('syn-stat-played').textContent = stats.played;
-    document.getElementById('syn-stat-winpct').textContent = stats.winPct + '%';
-    document.getElementById('syn-stat-streak').textContent = stats.streak;
-    document.getElementById('syn-stat-best').textContent = stats.best;
-
-    // The How to Play panel sits above this popup (it has to clear the start screen), so close it first.
-    document.getElementById('htp-backdrop').classList.remove('open');
-    backdrop.classList.add('open');
+  // How many mistakes each past win took (0-4), from saved results
+  function getMistakeDistribution(){
+    const dist = [0,0,0,0,0];
+    try{
+      Object.keys(localStorage).forEach(function(k){
+        if(k.indexOf('neurole_synapse_') !== 0) return;
+        let d = null; try{ d = JSON.parse(localStorage.getItem(k)); }catch(e){}
+        if(d && d.won){
+          const m = Math.max(0, Math.min(4, d.mistakes || 0));
+          dist[m]++;
+        }
+      });
+    }catch(e){}
+    return dist;
   }
+
+  function synStartCountdown(elId){
+    function tick(){
+      const etNow = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+      const midnight = new Date(etNow); midnight.setDate(midnight.getDate()+1); midnight.setHours(0,0,0,0);
+      const diff = midnight - etNow;
+      const h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), sec=Math.floor((diff%60000)/1000);
+      const el = document.getElementById(elId);
+      if(el) el.textContent = 'Next puzzle in ' + h + 'h ' + m + 'm ' + sec + 's';
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  let synEndCountdownStarted = false;
+  let synLastWon = false;
+  function openSynapseResultPopup(won){
+    synLastWon = won;
+    const el = function(id){ return document.getElementById(id); };
+    const stats = getSynapseStats();
+    const mistakes = synState.mistakes || 0;
+
+    el('dxe-title').textContent = won ? (mistakes === 0 ? 'Perfect Synapse!' : 'Chicken Dinner!') : 'So close!';
+    document.querySelector('#syn-end .dxe-hearts').style.display = won ? '' : 'none';
+    el('dxe-played').textContent = stats.played;
+    el('dxe-winpct').textContent = stats.winPct;
+    el('dxe-streak').textContent = stats.streak;
+    el('dxe-best').textContent = stats.best;
+
+    // Today's four groups, in their colours
+    el('sxe-groups').innerHTML = GROUP_ORDER.filter(function(c){ return synState.groups[c]; }).map(function(c){
+      const g = synState.groups[c];
+      return '<div class="sxe-group" style="background:' + GROUP_COLORS[c] + '"><b>' + escapeHtml(g.theme) + '</b><span>' + g.words.map(escapeHtml).join(', ') + '</span></div>';
+    }).join('');
+
+    // Mistake distribution across all wins, today's bar in green
+    const dist = getMistakeDistribution();
+    const max = Math.max.apply(null, [1].concat(dist));
+    el('dxe-dist').innerHTML = dist.map(function(n, i){
+      const today = won && mistakes === i;
+      const pct = n ? Math.max(8, Math.round(n / max * 100)) : 0;
+      return '<div class="dxe-dist-row"><span>' + i + '</span><div class="dxe-dist-bar' + (today ? ' today' : '') + (n ? '' : ' zero') + '" style="width:' + (n ? pct + '%' : 'auto') + '">' + n + '</div></div>';
+    }).join('');
+
+    // Mistakes used today, out of 4
+    el('sxe-mistakes').innerHTML = Array.from({length: synState.maxMistakes}, function(_, i){ return '<i class="' + (i < mistakes ? 'on' : '') + '"></i>'; }).join('');
+    el('sxe-mistakes-num').textContent = mistakes + '/' + synState.maxMistakes;
+
+    // Each guess as a row of coloured squares
+    const hist = synState.guessHistory || [];
+    el('sxe-guesses-wrap').style.display = hist.length ? '' : 'none';
+    el('sxe-guesses').innerHTML = hist.map(function(g){
+      return '<div class="sxe-guess">' + g.map(function(c){ return '<i style="background:' + (GROUP_COLORS[c] || '#ccc') + '"></i>'; }).join('') + '</div>';
+    }).join('');
+
+    if(!synEndCountdownStarted){ synEndCountdownStarted = true; synStartCountdown('dxe-next'); }
+
+    el('dxe-copied').hidden = true;
+    el('syn-reopen').hidden = false;
+    // The How to Play panel sits above the game, so close it first.
+    document.getElementById('htp-backdrop').classList.remove('open');
+    const ov = el('syn-end');
+    ov.hidden = false;
+    ov.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  function closeSynapseEnd(){
+    document.getElementById('syn-end').hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+  document.getElementById('dxe-back').addEventListener('click', closeSynapseEnd);
+  document.getElementById('dxe-view').addEventListener('click', closeSynapseEnd);
+  document.getElementById('syn-reopen').addEventListener('click', function(){ openSynapseResultPopup(synLastWon); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !document.getElementById('syn-end').hidden) closeSynapseEnd(); });
+
+  function buildSynapseShareText(){
+    const emojiMap = { green: '🟩', yellow: '🟨', red: '🟥', purple: '🟪' };
+    const stats = getSynapseStats();
+    const date = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'});
+    const lines = ['Neurole The Synapse, ' + date];
+    lines.push(synLastWon ? ('Solved with ' + synState.mistakes + '/' + synState.maxMistakes + ' mistakes') : 'X/4, out of mistakes');
+    (synState.guessHistory || []).forEach(function(g){ lines.push(g.map(function(c){ return emojiMap[c] || '⬜'; }).join('')); });
+    lines.push('📊 Played ' + stats.played + ' · Win ' + stats.winPct + '% · Streak ' + stats.streak + ' · Best ' + stats.best);
+    lines.push('neurole.org/synapse.html');
+    return lines.join('\n');
+  }
+  document.getElementById('dxe-share').addEventListener('click', async function(){
+    const text = buildSynapseShareText();
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){
+      const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); }catch(_){}
+      t.remove();
+    }
+    const c = document.getElementById('dxe-copied'); c.hidden = false;
+    setTimeout(function(){ c.hidden = true; }, 3000);
+  });
 
   function startGame(alreadyDone){
     document.getElementById('htp-backdrop').classList.remove('open');
@@ -777,6 +965,7 @@ body{animation:none;}
     if(alreadyDone){
       synState.gameOver = true;
       synState.mistakes = alreadyDone.mistakes || 0;
+      synState.guessHistory = Array.isArray(alreadyDone.guesses) ? alreadyDone.guesses : [];
       GROUP_ORDER.forEach(function(color){ if(synState.groups[color]) synState.solvedGroups.push(color); });
       synDisplayOrder = [];
       renderSolvedGroups();
@@ -866,12 +1055,6 @@ body{animation:none;}
 
   document.getElementById('syn-submit-btn').addEventListener('click', onSubmit);
 
-  document.getElementById('syn-result-close').addEventListener('click', function(){
-    document.getElementById('syn-result-backdrop').classList.remove('open');
-  });
-  document.getElementById('syn-result-backdrop').addEventListener('click', function(e){
-    if(e.target === this) this.classList.remove('open');
-  });
 
   ['syn-htp-btn', 'syn-htp-btn-2'].forEach(function(id){
     const btn = document.getElementById(id);
@@ -895,25 +1078,6 @@ body{animation:none;}
     if(e.target === this) this.classList.remove('open');
   });
 
-  document.getElementById('syn-share-btn').addEventListener('click', async function(){
-    const emojiMap = { green: '🟩', yellow: '🟨', red: '🟥', purple: '🟪' };
-    let shareText = 'The Synapse, ' + synState.dateKey + '\n';
-    synState.guessHistory.forEach(function(guess){
-      shareText += guess.map(function(color){ return emojiMap[color] || '⬜'; }).join('') + '\n';
-    });
-    shareText += '\nhttps://neurole.org/synapse.html';
-    const btn = document.getElementById('syn-share-btn');
-    try{
-      if(navigator.share){
-        await navigator.share({ text: shareText, url: 'https://neurole.org/synapse.html', title: 'The Synapse' });
-      } else {
-        await navigator.clipboard.writeText(shareText);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied! ✓';
-        setTimeout(function(){ btn.textContent = orig; }, 2000);
-      }
-    }catch(err){}
-  });
 })();
 </script>
 <div id="reminder-signup-modal" onclick="if(event.target===this)this.classList.remove('open')">

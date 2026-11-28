@@ -876,11 +876,6 @@ body{padding-top:0 !important;}
 /* Suggestions open below the box, smaller text */
 .dx2-ac{top:calc(100% + 4px) !important;bottom:auto !important;max-height:200px;}
 .dx2-ac div{padding:8px 12px !important;font-size:13.5px !important;}
-/* Ad space above the title (the dashed box only shows while it's empty) */
-.ad-slot-top{min-height:100px;margin:0 0 16px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.ad-slot-top:empty{border:1.5px dashed var(--dx-rule);border-radius:10px;}
-.ad-slot-top:empty::after{content:"Advertisement";font:600 11px/1 'Outfit',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dx-soft);opacity:.6;}
-@media (min-width:900px){.ad-slot-top{min-height:90px;}}
 
 
 /* Plain input (no glow) and plain suggestion list */
@@ -893,17 +888,6 @@ body{padding-top:0 !important;}
 :root[data-theme="dark"] .dx2-ac div:hover,:root[data-theme="dark"] .dx2-ac div.active{background:#2A2931 !important;}
 
 
-/* Ad unit: needs a block box with real width for AdSense to size it */
-.ad-slot-top{display:block !important;}
-.ad-slot-top .adsbygoogle{width:100%;}
-/* If Google has no ad to show, give the space back */
-/* Keep the ad space even when Google has no ad yet */
-.ad-slot-top{position:relative;}
-.ad-slot-top:has(ins[data-ad-status="unfilled"])::before,
-.ad-slot-top:not(:has(ins[data-ad-status="filled"]))::before{
-  content:"Advertisement";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font:600 11px/1 'Outfit',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dx-soft);opacity:.45;pointer-events:none;
-}
 
 
 /* Keep guess text vertically centred in every slot */
@@ -1265,20 +1249,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <main class="wrap dx2 no-enter-anim" data-mode="guess">
-
-  <!-- Ad space. Paste your ad code (e.g. a Google AdSense ad unit) inside this div. -->
-  <div class="ad-slot ad-slot-top" aria-label="Advertisement">
-    <!-- Dopamine! (AdSense ad unit; the AdSense script itself is loaded in <head>) -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-5461574028492984"
-         data-ad-slot="8827345140"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
 
   <!-- Title row: Diagnosely + date -->
   <div class="dx2-title">

@@ -760,11 +760,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(systemTheme.addEventListener) systemTheme.addEventListener('change', syncSystemTheme);
     else systemTheme.addListener(syncSystemTheme);
 
-    // Theme toggle, inserted before Sign In on desktop.
-    const desktopNav = document.querySelector('.nav-left');
-    if(desktopNav){
-      desktopNav.insertBefore(makeThemeButton(), desktopNav.lastElementChild);
-    }
+    // (No light/dark button in the header any more; it lives in the menu only.)
 
     // Mobile nav: compact icon control inline in the menu list.
     const mobileNav = document.querySelector('.mobile-nav-items');

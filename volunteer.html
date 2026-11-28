@@ -58,7 +58,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   src:url('/tan-tangkiwood.woff2') format('woff2'),url('/tan-tangkiwood.woff') format('woff'),url('/tan-tangkiwood.otf') format('opentype'),url('/tan-tangkiwood.ttf') format('truetype');
   font-display:swap;
 }
-.jp{
+.jp,:root[data-theme="dark"] .jp{
   --jp-purple:#943166;
   --jp-yellow:#fded9d;
   --jp-cream:#FFFBEF;
@@ -69,43 +69,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   font-family:var(--jp-body);
   color:var(--jp-ink);
   background:#fff;
+  color-scheme:light;
 }
 .jp *{box-sizing:border-box;}
 .jp h1,.jp h2,.jp h3{font-family:var(--jp-head) !important;font-weight:900 !important;font-variation-settings:'SOFT' 100,'WONK' 0;letter-spacing:.005em !important;margin:0;}
 .jp-wrap{max-width:1120px;margin:0 auto;padding:0 44px;}
 @media (max-width:700px){.jp-wrap{padding:0 20px;}}
 
+/* ---------- site header on this page: darker purple ---------- */
+.masthead,:root[data-theme="dark"] .masthead{background:#5E1A3D !important;border-bottom-color:#5E1A3D !important;}
+.masthead .brand img{filter:invert(1) brightness(1.2);}
+.masthead .brand-wordmark,.masthead .brand a{color:#fff !important;}
+.masthead .brand a > *{border-color:rgba(255,255,255,.35) !important;}
+.masthead .hamburger-btn span{background:#fff !important;}
+
 /* ---------- purple hero ---------- */
 .jp-hero{background:var(--jp-purple);color:var(--jp-yellow);padding:34px 0 0;position:relative;}
 .jp-hero h1{font-size:clamp(42px,7vw,66px);line-height:1;color:var(--jp-yellow);}
 .jp-hero-rule{height:2px;background:#E5D58F;max-width:600px;margin:14px 0 0;opacity:.9;}
-.jp-tabs{display:flex;flex-wrap:wrap;gap:8px 46px;margin:18px 0 0;padding:0 0 26px;}
+.jp-tabs{display:flex;flex-wrap:wrap;gap:8px 46px;margin:18px 0 0;padding:0 0 10px;}
 .jp-tab{position:relative;background:none;border:0;padding:0 0 12px;cursor:pointer;color:#fff;
   font:700 clamp(17px,2.2vw,22px)/1.2 var(--jp-body);}
 @media (max-width:560px){.jp-tabs{gap:8px 20px;flex-wrap:nowrap;}.jp-tab{font-size:15px;white-space:nowrap;}}
 /* yellow brush stroke (taken from the design) appears under the hovered tab */
-.jp-tab::after{content:"";position:absolute;left:1%;width:100%;bottom:-6px;height:.72em;
-  background:url('/join-brush.png') no-repeat 0 0 / 100% 100%;
-  clip-path:inset(0 100% 0 0);transition:clip-path .28s ease;pointer-events:none;}
-.jp-tab:hover::after,.jp-tab:focus-visible::after,.jp-tab.active::after{clip-path:inset(0 0 0 0);}
+.jp-tab::after{content:"";position:absolute;left:3%;width:96%;bottom:-6px;height:.62em;
+  background:url('/join-brush.png') no-repeat 0 0 / 100% 100%;visibility:hidden;pointer-events:none;}
+.jp-tab:hover::after,.jp-tab:focus-visible::after,.jp-tab.active::after{visibility:visible;}
 /* while hovering another tab, only that one shows the stroke */
-.jp-tabs:hover .jp-tab.active:not(:hover)::after{clip-path:inset(0 100% 0 0);}
+.jp-tabs:hover .jp-tab.active:not(:hover)::after{visibility:hidden;}
 .jp-tab:focus-visible{outline:2px dashed var(--jp-yellow);outline-offset:4px;}
 /* halftone dots fading into the cream */
-.jp-dots{height:max(150px,calc(100vw * 150 / 1366));margin-top:-1px;
-  background:var(--jp-cream) url('/join-halftone.png') no-repeat center top / max(100%,1366px) auto;}
+.jp-dots{position:relative;height:clamp(190px,24vw,330px);background:var(--jp-cream);margin-top:-1px;}
+.jp-dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 
 /* ---------- cream section ---------- */
-.jp-cream{background:var(--jp-cream);padding:12px 0 40px;border-bottom:1px solid #BDBDBD;}
-.jp-h2{color:var(--jp-purple);font-size:clamp(24px,3vw,28px);line-height:1.1;}
-.jp-mission p{font:400 clamp(17px,2vw,19.5px)/1.4 var(--jp-body);max-width:640px;margin:8px 0 0;}
+.jp-cream{background:var(--jp-cream);padding:0 0 40px;border-bottom:1px solid #BDBDBD;}
+.jp-h2{color:var(--jp-purple);font-size:clamp(26px,3.2vw,32px);line-height:1.1;}
+.jp-mission p{font:400 clamp(19px,2.4vw,24px)/1.45 var(--jp-body);max-width:760px;margin:10px 0 0;}
 
 .jp-review{display:grid;grid-template-columns:auto minmax(0,600px);justify-content:start;align-items:start;gap:20px 40px;margin:70px 0 0;}
 .jp-review h2{font-size:clamp(34px,4.6vw,50px);line-height:1;color:var(--jp-purple);margin-top:16px;}
 .jp-stars{display:flex;gap:2px;margin-top:14px;}
-.jp-star{background:none;border:0;padding:0;cursor:pointer;width:84px;height:84px;color:#C8CED6;transition:transform .12s ease,color .12s ease;}
+.jp-star{background:none;border:0;padding:0;cursor:pointer;width:84px;height:84px;color:#fded9d;transition:transform .12s ease,color .12s ease;}
 .jp-star svg{width:100%;height:100%;display:block;}
-.jp-star.on{color:var(--jp-purple);}
+.jp-star svg path{stroke:#EBCF6A;stroke-width:.6;stroke-linejoin:round;}
+.jp-star.on{color:#F5C518;}
+.jp-star.on svg path{stroke:#E0AE00;}
 .jp-star:hover{transform:scale(1.06);}
 .jp-review-form{display:grid;grid-template-columns:1fr auto;gap:20px 22px;align-items:center;}
 .jp-review-form input,.jp-review-form textarea{font:400 22px/1.2 var(--jp-body);color:var(--jp-ink);background:#fff;border:1px solid #222;border-radius:0;padding:10px 6px;width:100%;}
@@ -202,20 +211,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .jp-thanks{text-align:center;padding:34px 10px 10px;font:400 16px/1.5 var(--jp-body);}
 .jp-thanks b{display:block;font:900 26px/1.2 var(--jp-head);color:var(--jp-purple);margin-bottom:6px;}
 
-/* ---------- dark mode ---------- */
-:root[data-theme="dark"] .jp{--jp-cream:#221B20;--jp-ink:#EDE7EA;background:#17151A;}
-:root[data-theme="dark"] .jp-acc,:root[data-theme="dark"] .jp-formcard{background:#17151A;}
-:root[data-theme="dark"] .jp-acc-head:hover{background:#2C2430;}
-:root[data-theme="dark"] .jp-acc-sub,:root[data-theme="dark"] .jp-chev,:root[data-theme="dark"] .jp-ftab,
-:root[data-theme="dark"] .jp-field label,:root[data-theme="dark"] .jp-label,:root[data-theme="dark"] .jp-formcard-title,:root[data-theme="dark"] .jp-note{color:#E2DADF;}
-:root[data-theme="dark"] .jp-h2,:root[data-theme="dark"] .jp-review h2,:root[data-theme="dark"] .jp-acc-title{color:#E59AC2;}
-:root[data-theme="dark"] .jp-ftab::before{background:#7A5E1E;}
-:root[data-theme="dark"] .jp-field input,:root[data-theme="dark"] .jp-field textarea,:root[data-theme="dark"] .jp-review-form input,
-:root[data-theme="dark"] .jp-review-form textarea,:root[data-theme="dark"] .jp-chip{background:#211D24;color:#EDE7EA;}
-:root[data-theme="dark"] .jp-card{background:#2A2530;box-shadow:7px 7px 0 #352C33;}
-:root[data-theme="dark"] .jp-card-name,:root[data-theme="dark"] .jp-card-role{color:#EDE7EA;}
-:root[data-theme="dark"] .jp-cream{border-bottom-color:#3A3338;}
-:root[data-theme="dark"] .jp-acc{border-bottom-color:#3A3338;}
+/* This page stays in its light colours even when the site is in dark mode. */
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -233,10 +229,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button class="hamburger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="brand"><a href="index.html"><img src="/neurole-logo-black.png" alt="Neurole logo" style="height:40px;width:auto;display:block;"><span class="brand-wordmark">Neurole</span></a></div>
   <div style="flex:1;"></div>
-  <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle dark mode">
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-  </button>
 </div></header>
 <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
 <div class="mobile-nav-overlay" id="mobile-nav-overlay">
@@ -268,7 +260,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </nav>
     </div>
   </section>
-  <div class="jp-dots" aria-hidden="true"></div>
+  <div class="jp-dots" aria-hidden="true"><canvas id="jp-halftone"></canvas></div>
 
   <!-- ===== Mission, review, team ===== -->
   <section class="jp-cream" id="contributors">
@@ -495,7 +487,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="config.js?v=136"></script>
-<script src="script.js?v=145"></script>
+<script src="script.js?v=146"></script>
 <script>
   document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
   document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
@@ -582,6 +574,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   modal.addEventListener('click', e => { if(e.target === modal) closeMember(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && !modal.hidden) closeMember(); });
   window.addEventListener('resize', () => { if(!modal.hidden) placeClose(); });
+
+
+  /* ================= HALFTONE BAND =================
+     Drawn on a canvas at the screen's real pixel density so it stays crisp.
+     Solid purple at the top, breaking into a 45° dot screen with soft
+     "mountain" waves, like the Hilarity for Charity team page. */
+  (function(){
+    const c = document.getElementById('jp-halftone'); if(!c) return;
+    const PURPLE = '#943166';
+    function smooth(a, b, x){ const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+    function draw(){
+      const w = c.clientWidth, h = c.clientHeight; if(!w || !h) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = PURPLE;
+      const p = w < 700 ? 6 : 7.5;          // dot spacing
+      const maxR = p * 0.56;                // big enough that full dots merge into solid colour
+      // where the dots fade out: a wavy line made of a few overlapping waves
+      const edge = x => h * (0.42 + 0.12 * Math.sin(x / 210 + 1.3) + 0.06 * Math.sin(x / 101 + 0.4) + 0.03 * Math.sin(x / 47 + 2.1));
+      const band = h * 0.78;
+      ctx.fillRect(0, 0, w, h * 0.06);
+      for(let j = 0, y = 0; y < h + p; j++, y = j * p / 2){
+        const off = (j % 2) * p / 2;
+        for(let x = -p + off; x < w + p; x += p){
+          const e = edge(x);
+          let d = 1 - smooth(e - band * 0.5, e + band * 0.5, y);
+          d *= 1 - smooth(h * 0.86, h * 1.0, y);           // nothing at the very bottom
+          if(y < h * 0.06) d = 1;
+          const r = maxR * Math.sqrt(d);
+          if(r < 0.3) continue;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 120); });
+    draw();
+  })();
 
   /* ================= ACCORDIONS ================= */
   function setAcc(sec, open){

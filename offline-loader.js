@@ -29,10 +29,10 @@
     });
   }
 
-  if(navigator.onLine !== false) return;   // online: nothing else to do
+  var OFFLINE = navigator.onLine === false;
 
-  // Hide the page straight away so the broken game never flashes
-  root.classList.add('nl-wait');
+  // Offline: hide the page straight away so the broken game never flashes
+  if(OFFLINE) root.classList.add('nl-wait');
 
   var css = '' +
     'html.nl-wait body > *:not(#nl-loader){visibility:hidden !important;}' +
@@ -184,10 +184,14 @@
   }
 
   // ---------- run ----------
-  function begin(){
+  // reason: 'offline' (no internet) or 'nocase' (no puzzle in the sheet for today)
+  var started = false;
+  function begin(reason){
+    if(started) return; started = true;
+    reason = reason || 'offline';
     var loader = buildLoader();
     var timer = setTimeout(function(){
-      if(navigator.onLine) return;            // reload handles it
+      if(reason === 'offline' && navigator.onLine) return;   // reload handles it
       root.classList.add('nl-offline');
       root.classList.remove('nl-wait');
       skeleton();
@@ -198,12 +202,20 @@
       setTimeout(function(){ loader.stop(); loader.el.remove(); }, 500);
     }, GREY_AFTER_MS);
 
-    window.addEventListener('online', function(){
-      clearTimeout(timer);
-      location.reload();
-    });
+    if(reason === 'offline'){
+      window.addEventListener('online', function(){
+        clearTimeout(timer);
+        location.reload();
+      });
+    }
   }
 
-  if(document.body) begin();
-  else document.addEventListener('DOMContentLoaded', begin);
+  // Games can show the same screen themselves, e.g. when there is no case today:
+  //   window.NeuroleLoader.show('nocase')
+  window.NeuroleLoader = { show: function(reason){ begin(reason || 'nocase'); } };
+
+  if(OFFLINE){
+    if(document.body) begin('offline');
+    else document.addEventListener('DOMContentLoaded', function(){ begin('offline'); });
+  }
 })();

@@ -49,7 +49,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
 <script src="/theme-init.js?v=126"></script>
-<script src="/offline-loader.js?v=1" data-game="diagnosely"></script><meta name="color-scheme" content="light dark">
+<script src="/offline-loader.js?v=2" data-game="diagnosely"></script><meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/style.css?v=185">
 <style>
 
@@ -1812,8 +1812,26 @@ function fuzzyMatches(guess, target){
   return levenshtein(g, t) <= threshold;
 }
 
-// Day index based on days since launch, row 1 = day 0, row 2 = day 1 etc.
+// Each case is shown on the date in column A of the sheet (year-month-day,
+// e.g. 2026-11-28). Internally a date is also kept as "days since launch";
+// that number is the case number and keys stats/streaks.
 const LAUNCH_DATE_ET = '2026-07-10';
+
+// Turn a sheet date into YYYY-MM-DD. Accepts 2026-11-28, 2026/11/28,
+// 2026-11-28 09:00, and 11/28/2026 (in case Sheets reformats it).
+function normalizeSheetDate(raw){
+  const s = String(raw || '').trim();
+  let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+  if(m) return m[1] + '-' + m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0');
+  m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+  if(m) return m[3] + '-' + m[1].padStart(2,'0') + '-' + m[2].padStart(2,'0');
+  return '';
+}
+function dayIndexForDate(ymd){
+  const [y,mo,d] = ymd.split('-').map(Number);
+  const [ly,lm,ld] = LAUNCH_DATE_ET.split('-').map(Number);
+  return Math.round((Date.UTC(y,mo-1,d) - Date.UTC(ly,lm-1,ld)) / 864e5);
+}
 
 function todayStr(){
   return new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
@@ -1825,14 +1843,17 @@ function getDayIndex(){
   return Math.floor((Date.UTC(ty,tm-1,td)-Date.UTC(ly,lm-1,ld))/(864e5));
 }
 
-// Archive support: ?day=N loads a specific past case instead of today's.
-// Falls back to today's index if the param is missing, invalid, or in the future.
+// Archive support: ?date=YYYY-MM-DD (or the older ?day=N) loads a past case.
+// Falls back to today if the param is missing, invalid, or in the future.
 function getPlayIndex(){
-  const raw = new URLSearchParams(location.search).get('day');
+  const params = new URLSearchParams(location.search);
+  const d = normalizeSheetDate(params.get('date'));
+  if(d) return Math.min(dayIndexForDate(d), getDayIndex());
+  const raw = params.get('day');
   if(raw === null) return getDayIndex();
   const n = parseInt(raw, 10);
   if(isNaN(n)) return getDayIndex();
-  return Math.max(0, Math.min(n, getDayIndex()));
+  return Math.min(n, getDayIndex());
 }
 function isArchivePlay(){
   return getPlayIndex() !== getDayIndex();
@@ -1905,7 +1926,7 @@ async function loadCase(){
     // Skip header row if first row doesn't have a date in col 1 or a number in col 0
     const col0 = (allRows[0]?.[0]||'').trim();
     const col1 = (allRows[0]?.[1]||'').trim();
-    const isDataRow = /^\d+$/.test(col0) || /^\d{4}-/.test(col0) || /^\d{4}-/.test(col1);
+    const isDataRow = /^\d+$/.test(col0) || !!normalizeSheetDate(col0) || /^\d{4}-/.test(col1);
     if(!isDataRow && allRows.length > 1){
       console.log('Neurole: skipping header row');
       allRows = allRows.slice(1);
@@ -1931,8 +1952,15 @@ async function loadCase(){
       mergeDisorderOptions(allDisorders);
     }catch(e){ state.allDisorders = NEURO_DISORDERS.slice(); }
 
-    if(idx >= 0 && idx < allRows.length){
-      const row = allRows[idx];
+    // Find the row whose column A date is the day being played (today, or the
+    // archive date). If the sheet has no dates at all, fall back to row order.
+    const targetDate = dateStrForDayIndex(idx);
+    const byDate = {};
+    allRows.forEach(r => { const d = normalizeSheetDate(r[0]); if(d && !byDate[d]) byDate[d] = r; });
+    const hasDates = Object.keys(byDate).length > 0;
+    const row = hasDates ? byDate[targetDate] : (idx >= 0 ? allRows[idx] : null);
+    console.log('Neurole: looking for', hasDates ? 'date ' + targetDate : 'row ' + idx, '→', row ? 'found' : 'none');
+    if(row){
       // col 0=date(skip), col 1-5=symptoms, col 6=answer, col 7=synonyms, col 8=explanation, col 9=author
       // col 10-15=optional "ask a question" answers: vitals, exam, history, meds, labs, social
       state.symptoms    = [1,2,3,4,5].map(i => (row[i]||'').trim()).filter(Boolean);
@@ -1954,7 +1982,7 @@ async function loadCase(){
       if(state.symptoms.length > 0 && state.answer) chosen = true;
       if(state.answer) mergeDisorderOptions([...(state.allDisorders || []), state.answer]);
     } else {
-      console.warn('Neurole: no row for dayIdx', idx, '| rows:', allRows.length);
+      console.warn('Neurole: no case in the sheet for', targetDate);
     }
   }catch(err){ console.error("Neurole: sheet error", err.message); }
 
@@ -1963,16 +1991,13 @@ async function loadCase(){
     document.querySelectorAll('.dx2-case, .dx2-cols, #guess-area').forEach(el => el.style.display='none');
     ['toolbar-bulb-btn','toolbar-chat-btn'].forEach(id => { const b=document.getElementById(id); if(b) b.disabled=true; });
     document.getElementById('start-screen').style.display='none';
-    const area = document.getElementById('result-area');
-    if(area) area.innerHTML = `
-      <div style="text-align:center;padding:48px 20px;max-width:400px;margin:0 auto;">
-        <div style="margin-bottom:14px;color:var(--ink-soft);"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto;display:block;"><path d="M12 3a4 4 0 0 0-4 4c0 1-.5 1.5-1 2a3 3 0 0 0 1 5.5V17a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-2.5a3 3 0 0 0 1-5.5c-.5-.5-1-1-1-2a4 4 0 0 0-4-4Z"/></svg></div>
-        <h3 style="font-family:var(--serif-body),sans-serif;font-size:28px;margin:0 0 10px;">No case today</h3>
-        <p style="font-family:var(--serif-body),sans-serif;color:var(--ink-soft);font-size:15px;line-height:1.7;margin:0 0 6px;">Today's case hasn't been added yet.</p>
-        <p id="no-case-countdown" style="font-family:var(--serif-body),sans-serif;font-size:14px;font-weight:700;color:var(--neuro-blue-deep);margin:0 0 24px;"></p>
-        <a class="btn" href="/neuroanatomy.html" style="display:inline-flex;">Try The Brainer →</a>
-      </div>`;
-    startCountdown('no-case-countdown');
+    // No case in the sheet for this date: show the synapse loading screen,
+    // which then settles into the greyed-out empty board.
+    if(window.NeuroleLoader){ window.NeuroleLoader.show('nocase'); }
+    else {
+      const area = document.getElementById('result-area');
+      if(area) area.innerHTML = '<p style="text-align:center;padding:48px 20px;">Loading . . .</p>';
+    }
     return;
   }
   state.shown = 1;

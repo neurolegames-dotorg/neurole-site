@@ -3237,5 +3237,51 @@ Reply to the student's last message in 1-3 short, plain-language sentences. Focu
   window.addEventListener('pageshow', checkNewDay);
 })();
 </script>
+
+<style id="nl-popup-fade">
+/* Popups fade out slowly when closed (any way: X, back, outside click, Escape) */
+@keyframes nlPopFadeOut{from{opacity:1;}to{opacity:0;}}
+:root body .nl-closing.nl-closing{animation:nlPopFadeOut .5s ease forwards !important;pointer-events:none !important;}
+@media (prefers-reduced-motion: reduce){:root body .nl-closing.nl-closing{animation-duration:.15s !important;}}
+</style>
+<script>
+// Fade every Diagnosely popup out slowly when it closes, however it is closed.
+// Popups close either by gaining the "hidden" attribute or by losing the
+// "open" class; this keeps them on screen for a moment and fades them out.
+(function(){
+  const POPUPS = ['#toolbar-modal-backdrop', '#dx-end', '#why-pop', '#dx2-intro', '#case-chat-backdrop',
+                  '#signin-modal', '#result-modal', '#reminder-signup-modal'];
+  const FADE_MS = 500;
+  function isShown(el){ return el.hasAttribute('hidden') ? false : (el.dataset.nlMode === 'class' ? el.classList.contains('open') : true); }
+  function watch(el){
+    const mode = el.hasAttribute('hidden') || el.classList.contains('why-pop') || el.classList.contains('dxe') || el.classList.contains('dx2-intro') ? 'hidden' : 'class';
+    el.dataset.nlMode = mode;
+    let wasShown = isShown(el), lastDisplay = '', timer = null;
+    function remember(){ const d = getComputedStyle(el).display; if(d && d !== 'none') lastDisplay = d; }
+    if(wasShown) remember();
+    function finish(){
+      clearTimeout(timer); timer = null;
+      el.classList.remove('nl-closing');
+      el.style.removeProperty('display');
+    }
+    new MutationObserver(function(){
+      const shown = isShown(el);
+      if(shown === wasShown) return;
+      wasShown = shown;
+      if(shown){                         // opened (again): cancel any fade in progress
+        finish();
+        requestAnimationFrame(remember);
+      } else if(lastDisplay){           // just closed: keep it visible and fade it out
+        el.style.setProperty('display', lastDisplay, 'important');
+        el.classList.add('nl-closing');
+        clearTimeout(timer);
+        timer = setTimeout(finish, FADE_MS + 50);
+      }
+    }).observe(el, { attributes: true, attributeFilter: ['hidden', 'class'] });
+  }
+  function init(){ POPUPS.forEach(function(sel){ const el = document.querySelector(sel); if(el) watch(el); }); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 </html>

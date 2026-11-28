@@ -18,22 +18,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   gtag('config', 'G-2TDT6M74DR');
 </script>
 <meta charset="UTF-8">
-<meta name="description" content="Guess a new diagnosis each day in 5 tries. Ask clarifying questions to solve the case.">
+<meta name="description" content="A new patient each day. Ask questions and guess the diagnosis in under 5 tries.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Neurole">
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp previews) -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://neurole.org/play/diagnosely.html">
-<meta property="og:title" content="Diagnosely - Neurole">
-<meta property="og:description" content="Diagnose a new patient each day.">
+<meta property="og:url" content="https://neurole.org/diagnosely.html">
+<meta property="og:title" content="Diagnosely">
+<meta property="og:description" content="Diagnose a new patient daily.">
 <meta property="og:image" content="https://neurole.org/neurole-logo-black.png">
 <meta property="og:site_name" content="Neurole">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Diagnosely">
-<meta name="twitter:description" content="Diagnose a new patient each day.">
+<meta name="twitter:title" content="Diagnosely, Neurole">
+<meta name="twitter:description" content="A new patient each day. Ask questions and guess the diagnosis in under 5 tries..">
 <meta name="twitter:image" content="https://neurole.org/neurole-logo-black.png">
 
 <!-- Canonical URL -->
@@ -44,13 +44,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="shortcut icon" href="/diagnosely-favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/diagnosely-apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-<title>Diagnosely, Neurole</title>
+<title>Diagnosely | Neurole</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
-<script src="/theme-init.js?v=126"></script>
-<script src="/offline-loader.js?v=1" data-game="diagnosely"></script><meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="/style.css?v=185">
+<script src="theme-init.js?v=126"></script><meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css?v=185">
 <style>
 
   /* --- Fun game typography & visuals --- */
@@ -81,26 +80,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #streak-label{font-family:var(--game-font) !important;font-weight:600 !important;}
   .start-meta{font-family:var(--game-font) !important;}
 
-  /* Case card */
-  .case-card h2{font-family:var(--game-font) !important;font-weight:700 !important;font-size:18px !important;}
-  .symptom-log li{font-family:var(--game-font) !important;font-size:15.5px !important;font-weight:500 !important;border-radius:3px !important;}
-  .symptom-log li.locked{font-family:var(--game-font) !important;}
-
-  /* Guess row */
-  .guess-row input{font-family:var(--game-font) !important;font-size:16px !important;border-radius:3px 0 0 10px !important;}
-  .guess-row .btn{border-radius:0 10px 10px 0 !important;}
-
-  /* Past guesses */
-  .past-guesses span{font-family:var(--game-font) !important;font-weight:600 !important;border-radius:3px !important;}
-
-  /* Wrong flash */
-  #wrong-flash div:first-child{font-family:var(--game-font) !important;font-weight:800 !important;}
-
-  .case-shell{max-width:1400px;margin:10 auto;padding:24px 40px 80px;}
-
-  .case-card{
-    background:transparent;border:none;padding:0 24px;
-  }
+  .case-shell{max-width:920px;margin:0 auto;padding:50px 0 80px;}
 
   /* Mobile: remove the box and show content edge-to-edge so
      the purple gradient shows on the sides naturally */
@@ -134,9 +114,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-family:var(--serif-body),sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;
     text-transform:uppercase;padding:4px 12px;border-radius:5px;
   }
-  .pill-red{background:rgba(168,68,58,.1);color:#8B2635;}
-  .pill-purple{background:rgba(107,79,148,.1);color:var(--neuro-blue-deep);}
-  .pill-green{background:rgba(92,181,124,.12);color:#3d8a5e;}
+  .pill-red{background:transparent;color:var(--ink-soft);}
+  .pill-purple{background:transparent;color:var(--neuro-blue-deep);}
+  .pill-green{background:transparent;color:#3d8a5e;}
 
   /* iPhone fix, vertically centred */
   @media(max-width:480px){
@@ -159,230 +139,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .start-actions{gap:10px !important;margin-bottom:16px !important;width:100%;}
     .start-actions .btn{flex:1;justify-content:center;padding:12px 8px !important;font-size:12px !important;}
     .start-meta{font-size:11px !important;}
-    /* Case card, frameless on phone */
     .case-shell{padding:10px 0 50px !important;}
-    .case-card{background:transparent !important;border:none !important;padding:0 2px !important;}
-    .symptom-log li{font-size:14.5px !important;padding:10px 12px !important;}
-    .symptom-log li.locked{font-size:11px !important;padding:8px 12px !important;}
-    .guess-row{gap:8px !important;}
-    .guess-row input{font-size:15px !important;padding:12px !important;height:46px !important;box-sizing:border-box;}
-    .guess-row .btn{height:46px !important;padding:0 14px !important;}
-    .past-guesses span{font-size:12.5px !important;padding:5px 12px !important;}
     .modal-actions{flex-direction:column !important;gap:10px !important;}
     .modal-actions .btn{width:100% !important;justify-content:center !important;}
   }
-  .game-date-block{
-    text-align:left;padding:20px 0 14px;
-  }
-  .game-date-name{
-    display:block;font-family:var(--serif-body),serif;font-weight:900;
-    font-size:clamp(26px,4vw,34px);color:var(--ink);letter-spacing:-.01em;line-height:1.15;
-  }
-  .game-date-today{
-    display:block;font-family:var(--serif-body),sans-serif;font-weight:400;font-size:13px;
-    color:var(--ink-soft);margin-top:5px;
-  }
-  .game-date-sep{display:none;}
-  .game-toolbar{
-    display:flex;align-items:center;gap:6px;
-    border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);background:var(--paper);
-    padding:10px max(16px, calc((100vw - 1100px) / 2));margin-bottom:22px;
-    width:100vw;margin-left:calc(-50vw + 50%);box-sizing:border-box;
-  }
-  .game-toolbar-label{font-family:var(--serif-body),sans-serif;font-size:14.5px;font-weight:700;color:var(--ink);padding-left:4px;}
-  .game-toolbar-icon{
-    width:38px;height:38px;border-radius:3px;border:none;background:transparent;color:var(--ink-soft);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;
-    transition:background .15s ease,color .15s ease;
-  }
-  .game-toolbar-icon:hover{background:var(--paper-deep);color:var(--ink);}
 
-  .toolbar-modal-backdrop{position:fixed;inset:0;background:rgba(20,18,22,.4);z-index:300;display:none;opacity:0;transition:opacity .25s ease;}
-  .toolbar-modal-backdrop.open{display:flex;align-items:center;justify-content:center;opacity:1;padding:20px;}
-  .toolbar-modal-panel{
-    background:var(--paper);border-radius:4px;max-width:420px;width:100%;max-height:80vh;overflow-y:auto;
-    padding:26px 24px;position:relative;
-  }
-  .toolbar-modal-panel h3{font-family:var(--serif-body),sans-serif;font-size:19px;font-weight:700;margin:0 0 16px;padding-right:20px;}
-  .toolbar-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px;}
-  .toolbar-stat-cell{border:1px solid var(--rule);border-radius:3px;padding:14px;text-align:center;}
-  .toolbar-stat-num{font-family:var(--serif-body),sans-serif;font-size:26px;font-weight:700;color:var(--ink);}
-  .toolbar-stat-label{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px;}
-  .disorder-list{columns:2;gap:20px;font-family:var(--serif-body),sans-serif;font-size:13.5px;line-height:2;color:var(--ink);}
-  @media(max-width:480px){.disorder-list{columns:1;}}
-  .disorder-link{display:block;color:var(--neuro-blue-deep);text-decoration:none;border-bottom:1px solid transparent;}
-  .disorder-link:hover{border-bottom-color:currentColor;}
-  .qcat-item{border-bottom:1px solid var(--rule);padding:12px 0;}
-  .qcat-item:last-child{border-bottom:none;}
-  .qcat-item-label{font-family:var(--serif-body),sans-serif;font-size:13.5px;font-weight:700;color:var(--neuro-blue-deep);margin:0 0 3px;}
-  .qcat-item-example{font-family:var(--serif-body),sans-serif;font-size:13px;color:var(--ink-soft);margin:0;font-style:italic;}
+  /* =====================================================
+     DIAGNOSELY — free-form layout, no outer box
+     ===================================================== */
+
+  .case-open{background:transparent;border:none;padding:0;}
 
   .case-meta{
-    display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px;
+    display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;
     font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);
   }
   .attempts-dots{display:flex;gap:7px;}
   .attempts-dots span{width:10px;height:10px;border-radius:50%;background:var(--rule);}
   .attempts-dots span.used{background:var(--signal-red);}
 
-  .symptom-log{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-direction:column;gap:14px;}
-
-  .case-brief{
-    font-family:var(--serif-body),sans-serif;font-size:15.5px;line-height:1.7;color:var(--ink);
-    padding:16px 0 24px;border-bottom:1.5px solid var(--rule);margin-bottom:22px;
+  /* Two free-floating columns: Diagnosis (guesses) / Assessment (hints + Q&A) */
+  .case-columns{
+    display:grid;grid-template-columns:1fr 1fr;gap:36px;
+    margin-bottom:22px;
+  }
+  .col-title{
+    font-family:var(--game-font);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink);text-align:center;margin:0 0 16px;
   }
 
-  /* ── Diagnosis / Assessment two-column panels ── */
-  .dx-panels{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px;align-items:start;position:relative;z-index:65;}
-  .dx-panel{
-    border:1.5px solid var(--rule);border-radius:4px;padding:20px;
-    background:var(--paper);min-height:220px;
-    display:flex;flex-direction:column;
+  /* Diagnosis column: one box per attempt, past guesses fill in */
+  .diagnosis-boxes{display:flex;flex-direction:column;gap:12px;}
+  .diagnosis-box{
+    min-height:52px;border:1.5px solid var(--rule);border-radius:4px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 18px;font-family:var(--game-font);
+    background:transparent;transition:border-color .2s,background .2s;
   }
-  #dx-panel-diagnosis{border:none;background:transparent;padding:0;min-height:0;}
-  .dx-panel-title{
-    font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--ink-soft);margin:0 0 14px;
-    display:flex;align-items:center;justify-content:space-between;
+  .diagnosis-box.filled{
+    border-color:rgba(168,68,58,.35);background:rgba(168,68,58,.05);
   }
-  .dx-panel-title .attempts-dots{display:inline-flex;gap:5px;margin-left:10px;vertical-align:middle;}
-  .dx-panel-title .attempts-dots span{width:7px;height:7px;border-radius:50%;background:var(--rule);display:inline-block;}
-  .dx-panel-title .attempts-dots span.used{background:var(--signal-red);}
-  #ask-counter-pill-wrap{font-weight:600;color:var(--ink-soft);opacity:.8;letter-spacing:0;text-transform:none;}
-  #ask-counter-pill{color:var(--neuro-blue-deep);font-weight:700;}
-  .dx-guess-log{display:flex;flex-direction:column;gap:10px;flex:1;}
-  .dx-guess-slot{
-    border:1.5px solid var(--rule);border-radius:4px;
-    min-height:52px;padding:0 18px;
-    display:flex;align-items:center;justify-content:space-between;
-    background:var(--paper);
+  .diagnosis-box.filled .diagnosis-guess-name{
+    color:var(--signal-red);text-decoration:line-through;text-decoration-color:rgba(168,68,58,.5);
   }
-  .dx-guess-slot.filled{border-color:var(--ink-soft);}
-  .dx-guess-slot.correct{border-color:#3a7d5a;background:rgba(58,125,90,.08);}
-  .dx-guess-slot-name{font-family:var(--serif-body),sans-serif;font-size:14.5px;font-weight:700;color:var(--ink);}
-  .dx-guess-slot.correct .dx-guess-slot-name{color:#3a7d5a;}
-  .dx-guess-slot-cat{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);}
-  .dx-guess-log-empty, .dx-assessment-empty{
-    font-family:var(--serif-body),sans-serif;font-size:13px;color:var(--ink-soft);opacity:.75;
-    line-height:1.6;margin:0;padding:8px 2px;
+  .diagnosis-box.correct{
+    border-color:rgba(92,181,124,.45);background:rgba(92,181,124,.08);
   }
-  .dx-assessment-log{display:flex;flex-direction:column;gap:0;flex:1;margin-bottom:14px;}
-  .dx-assessment-entry{
-    border-bottom:1.5px solid var(--rule);padding:10px 2px 9px;
-    font-family:var(--serif-body),sans-serif;font-size:14.5px;color:var(--ink);line-height:1.5;
-    cursor:default;
+  .diagnosis-box.correct .diagnosis-guess-name{
+    color:#3d8a5e;text-decoration:none;
   }
-  .dx-assessment-a{margin:0;}
-  .dx-assessment-a.ai-generated::after{
-    content:'AI';display:inline-block;margin-left:7px;font-family:var(--mono);font-size:8.5px;
-    font-weight:700;letter-spacing:.05em;color:var(--ink-soft);
-    background:var(--paper-deep);padding:2px 6px;border-radius:5px;vertical-align:middle;
+  .diagnosis-guess-name{font-size:15.5px;font-weight:700;flex:1;}
+  .diagnosis-guess-cat{
+    font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ink-soft);white-space:nowrap;flex-shrink:0;
   }
 
-  #guess-area{position:relative;z-index:65;}
+  /* Assessment column: lines, not boxes, scrolls if long */
+  .assessment-lines{
+    max-height:340px;overflow-y:auto;padding-right:6px;
+  }
+  .assessment-line{
+    border-bottom:1px solid var(--rule);
+    padding:12px 2px;font-family:var(--game-font);font-size:15px;line-height:1.5;
+  }
+  .assessment-line:last-child{border-bottom:none;}
+  .assessment-line.locked{
+    color:var(--ink-soft);font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;
+  }
+  .assessment-line .hint-num{
+    font-family:var(--mono);font-size:11px;color:var(--neuro-blue-deep);font-weight:700;
+    display:block;margin-bottom:4px;
+  }
+  .assessment-line.locked .hint-num{color:var(--ink-soft);}
+  .assessment-line.qa .qa-q{
+    font-weight:700;color:var(--ink);margin-bottom:4px;
+  }
+  .assessment-line.qa .qa-a{color:var(--ink-soft);}
 
-  .dx-mobile-tabs{display:none;}
-
-  /* ── Shared Guess/Ask input bar (all screen sizes) ── */
-  #mobile-dx-bar{display:flex;align-items:flex-start;gap:10px;max-width:520px;margin:0 auto;}
-  .mobile-guess-btn{
-    font-family:var(--serif-body),sans-serif;font-size:14px;font-weight:700;color:#fff;
-    background:#8B2620;border:none;border-radius:3px;padding:0 20px;height:48px;
-    cursor:pointer;flex-shrink:0;transition:background .15s ease;min-width:82px;
+  /* Unified guess/ask input row, with a mode toggle */
+  #guess-area{margin-bottom:10px;}
+  .unified-row{position:relative;display:flex;gap:10px;align-items:stretch;}
+  .mode-toggle{
+    display:flex;flex-shrink:0;border:1.5px solid var(--ink-soft);border-radius:3px;overflow:hidden;height:52px;
   }
-  .mobile-guess-btn[data-mode="ask"]{background:#A8443A;}
-  .mobile-dx-input-wrap{position:relative;flex:1;min-width:0;}
-  .mobile-dx-input-wrap input{
-    width:100%;height:48px;padding:0 14px;box-sizing:border-box;
-    font-family:var(--serif-body),sans-serif;font-size:14.5px;color:var(--ink);
-    border:1.5px solid var(--rule);border-radius:3px;background:var(--paper);
+  .mode-btn{
+    font-family:var(--game-font);font-size:13px;font-weight:700;letter-spacing:.02em;
+    background:var(--paper);border:none;padding:0 16px;cursor:pointer;color:var(--ink-soft);
   }
-  .mobile-dx-input-wrap input:disabled{opacity:.6;}
-  .mobile-ask-btn{
-    width:48px;height:48px;flex-shrink:0;border-radius:3px;border:none;
-    background:#8B2620;color:#fff;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
+  .mode-btn.active{background:var(--neuro-blue-deep);color:#fff;}
+  #unified-form{flex:1;display:flex;position:relative;}
+  #unified-input{
+    flex:1;font-family:var(--serif-body);font-size:16px;padding:0 16px;
+    border:1.5px solid var(--ink-soft);border-right:none;border-radius:3px 0 0 10px;
+    background:var(--paper);height:52px;box-sizing:border-box;
   }
-  @media(max-width:640px){
-    .dx-panels{grid-template-columns:1fr;gap:0;margin-bottom:14px;}
-    .dx-mobile-tabs{
-      display:flex;gap:6px;margin-bottom:14px;background:var(--paper-deep);border-radius:3px;padding:4px;
-    }
-    .dx-mobile-tab{
-      flex:1;font-family:var(--serif-body),sans-serif;font-size:13.5px;font-weight:700;
-      padding:9px 14px;border-radius:3px;border:none;background:transparent;color:var(--ink-soft);
-      cursor:pointer;transition:background .15s ease,color .15s ease;
-    }
-    .dx-mobile-tab.active{background:var(--paper);color:var(--ink);}
-    :root[data-theme="dark"] .dx-mobile-tabs{background:#0A0A0D;}
-    :root[data-theme="dark"] .dx-mobile-tab.active{background:#16161C;}
-    .dx-panel{display:none;border-radius:4px;}
-    .dx-panel.active{display:flex;}
-    #mobile-dx-bar{max-width:none;margin-top:16px;}
-  }
-  .symptom-log li{
-    border:1px solid var(--rule);
-    background:var(--paper-deep);
-    padding:18px 20px;font-size:17.5px;line-height:1.55;
-    border-radius:2px;
-    display:flex;gap:14px;align-items:flex-start;
-  }
-  .symptom-log li.revealed{animation:fadeIn .4s ease;}
-  .symptom-log li.locked{
-    border-left-color:var(--rule);
-    background:transparent;
-    color:var(--ink-soft);
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    padding:18px 20px;
-    opacity:.55;
-  }
-  .symptom-log .hint-num{
-    font-family:var(--mono);font-size:12px;color:var(--neuro-blue-deep);
-    font-weight:600;flex-shrink:0;min-width:30px;
-  }
-  .symptom-log li.locked .hint-num{color:var(--ink-soft);}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
-
-  .ask-btn{
-    font-family:var(--game-font);font-size:13px;font-weight:600;
-    padding:9px 16px;border-radius:4px;
-    border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);
-    cursor:pointer;transition:background .15s,border-color .15s;
-  }
-  .ask-btn:hover:not(:disabled){border-color:var(--neuro-blue-deep);}
-  .ask-btn:disabled{opacity:.4;cursor:not-allowed;}
-  .ask-btn.asked{background:var(--neuro-blue-deep);border-color:var(--neuro-blue-deep);color:#fff;}
-  #ask-answers li{
-    border:1px solid var(--rule);
-    background:var(--paper-deep);border-radius:3px;padding:12px 16px;
-    animation:fadeIn .35s ease;
-  }
-  #ask-answers li .ask-q-label{
-    display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.07em;
-    text-transform:uppercase;color:var(--neuro-blue-deep);margin-bottom:4px;
-  }
-  #ask-answers li .ask-q-text{font-family:var(--game-font);font-size:14.5px;line-height:1.55;color:var(--ink);}
-
-  .guess-row{position:relative;display:flex;gap:10px;margin-bottom:16px;}
-  .guess-row input{
-    flex:1;font-family:var(--serif-body);font-size:16px;padding:14px 16px;
-    border:1.5px solid var(--ink-soft);background:var(--paper);
-    height:52px;box-sizing:border-box;
-  }
-  .guess-row .btn{
-    font-size:18px;padding:0 20px;
-    height:52px;box-sizing:border-box;
-    display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
+  #unified-input:focus{outline:none;}
+  .send-btn{
+    width:52px;height:52px;flex-shrink:0;border-radius:0 10px 10px 0;
+    border:1.5px solid var(--ink-soft);background:var(--neuro-blue-deep);color:#fff;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
   }
 
   .autocomplete-list{
-    position:absolute;top:100%;left:0;right:84px;
-    background:var(--paper);border:1.5px solid var(--ink-soft);border-top:none;
-    max-height:240px;overflow-y:auto;z-index:40;
+    position:absolute;bottom:100%;left:0;right:62px;
+    background:var(--paper);border:1.5px solid var(--ink-soft);border-bottom:none;
+    max-height:220px;overflow-y:auto;z-index:40;
     display:none;
   }
   .autocomplete-list.open{display:block;}
@@ -392,198 +253,98 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .autocomplete-list div:hover, .autocomplete-list div.active{background:var(--paper-deep);}
 
-  .past-guesses{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
-  .wrong-guess-card{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:rgba(168,68,58,.06);
-    border:1.5px solid rgba(168,68,58,.25);
-    border-radius:3px;
-    padding:11px 16px;
-  }
-  .wrong-guess-name{
-    font-family:var(--game-font,'Outfit',sans-serif);font-size:17px;font-weight:700;
-    color:var(--signal-red);text-decoration:line-through;text-decoration-color:rgba(168,68,58,.5);
-    flex:1;
-  }
-  .wrong-guess-cat{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
-    color:rgba(168,68,58,.75);background:rgba(168,68,58,.1);
-    padding:3px 10px;border-radius:5px;white-space:nowrap;flex-shrink:0;
-  }
-  @media(max-width:480px){
-    .wrong-guess-name{font-size:15px !important;}
-    .wrong-guess-cat{font-size:9.5px !important;}
-    .wrong-guess-card{padding:10px 12px !important;}
-  }
   .closest-note{
-    font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:-8px 0 18px;
+    font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:8px 0 0;
   }
   .result-banner{
-    padding:22px 24px;margin-top:10px;background:var(--paper-deep);
+    padding:22px 24px;margin-top:18px;background:var(--paper-deep);
   }
   .result-banner.fail{border-left-color:var(--signal-red);}
   .result-banner h4{margin:0 0 8px;font-family:var(--serif-display);font-size:23px;}
   .result-banner p{font-size:16px;line-height:1.6;}
 
-  .chat-fab{
-    position:fixed;bottom:26px;right:26px;
-    height:52px;padding:0 24px 0 20px;border-radius:999px;
-    background:var(--plum);color:#fff;
-    border:none;display:flex;align-items:center;justify-content:center;gap:8px;
-    font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
-    z-index:60;
-  }
-  .chat-fab:hover{background:#4A3970;}
-  .chat-backdrop{
-    position:fixed;inset:0;background:rgba(28,27,25,.5);
-    display:none;align-items:center;justify-content:center;z-index:70;padding:20px;
-  }
-  .chat-backdrop.open{display:flex;}
-  .chat-panel{
-    width:440px;max-width:100%;max-height:80vh;
-    background:var(--paper);border:2px solid var(--ink);
-    display:flex;flex-direction:column;
-  }
-  .chat-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--rule);}
-  .chat-head h4{margin:0;font-family:var(--serif-display);font-size:19px;}
-  .chat-body{padding:18px 20px;overflow-y:auto;flex:1;}
-  .chat-log{display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto;}
-  .chat-msg{font-size:14.5px;padding:9px 12px;border-radius:3px;}
-  .chat-msg.user{background:var(--paper-deep);align-self:flex-end;}
-  .chat-msg.ai{background:var(--paper);color:var(--ink);border:1px solid var(--rule);align-self:flex-start;}
-  .chat-ask-row{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--rule);}
-  .chat-ask-row input{flex:1;padding:10px 11px;border:1px solid var(--ink-soft);font-family:var(--serif-body);background:var(--paper);color:var(--ink);}
-  @media(max-width:480px){
-    /* Start screen, iPhone */
-    .start-screen{padding:0 16px !important;overflow-y:auto;}
-    .start-screen-inner{max-width:100% !important;padding:50px 0 40px !important;}
-    .start-screen h1{font-size:clamp(22px,6.5vw,30px) !important;margin-bottom:8px !important;}
-    .start-screen p{font-size:13px !important;margin-bottom:14px !important;}
-    .start-logo{margin-bottom:10px !important;}
-    .start-logo svg{width:40px !important;height:40px !important;}
-    #streak-label{font-size:12px !important;}
-    .start-actions{gap:8px !important;flex-direction:row;width:100%;}
-    .start-actions .btn{flex:1 !important;justify-content:center !important;padding:11px 8px !important;font-size:11px !important;}
-    .start-meta{font-size:11px !important;margin-top:4px !important;}
+  /* Wrong flash */
+  #wrong-flash div:first-child{font-family:var(--game-font) !important;font-weight:800 !important;}
 
-    /* Case card, frameless on iPhone */
-    .case-shell{max-width:100% !important;padding:8px 0 50px !important;}
-    .case-card{
-      background:transparent !important;
-      border:none !important;
-      padding:0 4px !important;
+  /* Correct answer celebration */
+  @keyframes correctPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .case-open.correct-flash{animation:correctPop .5s ease;}
+
+  /* Wrong answer shake */
+  @keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .unified-row.shake{animation:wrongShake .4s ease;}
+
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .assessment-line.new-reveal{animation:fadeIn .35s ease;}
+
+  /* Page-entry: slides in from the left on load */
+  @keyframes pageSlideIn{
+    0%{transform:translateX(-40px);opacity:0;}
+    100%{transform:translateX(0);opacity:1;}
+  }
+  body{animation:none;}
+  @media(prefers-reduced-motion: reduce){body{animation:none;}}
+
+  /* ============================================
+     DIAGNOSELY, RESPONSIVE — stack the columns
+     ============================================ */
+  @media(max-width:720px){
+    .case-columns{grid-template-columns:1fr;gap:26px;}
+    .assessment-lines{max-height:260px;}
+  }
+
+  @media(max-width:480px){
+    .nav-left{display:none !important;}
+    .hamburger-btn{display:flex !important;}
+
+    .start-screen{
+      padding:56px 20px 40px !important;
+      justify-content:flex-start !important;
+      overflow-y:auto !important;
+      -webkit-overflow-scrolling:touch !important;
     }
-    .case-card > h2{font-size:17px !important;}
-    .symptom-log li{font-size:14px !important;padding:10px 12px !important;line-height:1.5 !important;}
-    .symptom-log li.locked{font-size:11px !important;padding:8px 12px !important;}
-    .guess-row{gap:7px !important;}
-    .guess-row input{font-size:15px !important;padding:12px !important;height:46px !important;box-sizing:border-box !important;}
-    .guess-row .btn{height:46px !important;padding:0 14px !important;min-width:46px;}
-    .guess-row .btn svg{width:18px !important;height:18px !important;}
-    .past-guesses span{font-size:12.5px !important;padding:5px 11px !important;}
+    .start-screen-inner{max-width:100% !important;}
+    .start-screen h1{font-size:28px !important;margin:0 0 8px !important;}
+    .start-screen p{font-size:14px !important;margin:0 0 18px !important;max-width:100% !important;}
+    .start-logo{margin-bottom:14px !important;}
+    .start-logo svg{width:46px !important;height:46px !important;}
+    #streak-label{font-size:12px !important;}
+    .start-actions{
+      display:flex !important;flex-direction:row !important;
+      gap:10px !important;margin-bottom:16px !important;width:100% !important;
+    }
+    .start-actions .btn{
+      flex:1 !important;justify-content:center !important;
+      padding:12px 8px !important;font-size:12px !important;
+    }
+    .start-meta{font-size:11px !important;}
+
+    .page-hero{padding:76px 0 20px !important;}
+    .page-hero h1{font-size:30px !important;}
+    .page-hero p{font-size:14px !important;}
+    .back-home{font-size:11px !important;}
+
+    .case-shell{padding:10px 0 50px !important;max-width:100% !important;}
+    .diagnosis-box{padding:10px 14px !important;min-height:44px !important;}
+    .diagnosis-guess-name{font-size:14px !important;}
+    .diagnosis-guess-cat{font-size:9px !important;}
+    .assessment-line{font-size:13.5px !important;padding:10px 2px !important;}
+
+    .unified-row{gap:7px !important;flex-wrap:wrap;}
+    .mode-toggle{height:46px !important;}
+    .mode-btn{padding:0 12px !important;font-size:12px !important;}
+    #unified-input{font-size:15px !important;height:46px !important;padding:0 12px !important;}
+    .send-btn{width:46px !important;height:46px !important;}
+
+    .autocomplete-list{max-height:160px !important;}
     .autocomplete-list div{font-size:14px !important;padding:10px 12px !important;}
 
-    /* Modals, iPhone */
-    .modal{padding:18px 16px !important;}
+    .modal{padding:18px 16px !important;margin:0 12px !important;width:calc(100% - 24px) !important;}
     .result-headline h3{font-size:20px !important;}
     .result-stats{font-size:13px !important;}
     .modal-actions{flex-direction:column !important;gap:10px !important;}
     .modal-actions .btn{width:100% !important;justify-content:center !important;}
   }
-
-/* ============================================
-   DIAGNOSELY, IPHONE RESPONSIVE (480px)
-   ============================================ */
-@media(max-width:480px){
-
-  /* Masthead, hamburger only */
-  .nav-left{display:none !important;}
-  .hamburger-btn{display:flex !important;}
-
-  /* Start screen, fills phone viewport, scrollable */
-  .start-screen{
-    padding:56px 20px 40px !important;
-    justify-content:flex-start !important;
-    overflow-y:auto !important;
-    -webkit-overflow-scrolling:touch !important;
-  }
-  .start-screen-inner{max-width:100% !important;}
-  .start-screen h1{font-size:28px !important;margin:0 0 8px !important;}
-  .start-screen p{font-size:14px !important;margin:0 0 18px !important;max-width:100% !important;}
-  .start-logo{margin-bottom:14px !important;}
-  .start-logo svg{width:46px !important;height:46px !important;}
-  #streak-label{font-size:12px !important;}
-  .start-actions{
-    display:flex !important;flex-direction:row !important;
-    gap:10px !important;margin-bottom:16px !important;width:100% !important;
-  }
-  .start-actions .btn{
-    flex:1 !important;justify-content:center !important;
-    padding:12px 8px !important;font-size:12px !important;
-  }
-  .start-meta{font-size:11px !important;}
-
-  /* Page hero, room for notch */
-  .page-hero{padding:76px 0 20px !important;}
-  .page-hero h1{font-size:30px !important;}
-  .page-hero p{font-size:14px !important;}
-  .back-home{font-size:11px !important;}
-
-  /* Game content, no card box on phone */
-  .case-shell{padding:10px 0 50px !important;max-width:100% !important;}
-  .case-card{
-    background:transparent !important;border:none !important;padding:0 4px !important;
-  }
-
-  /* Symptom list */
-  .symptom-log li{font-size:14px !important;padding:10px 12px !important;line-height:1.5 !important;}
-  .symptom-log li.locked{font-size:11px !important;padding:8px 12px !important;}
-
-  /* Guess input + button */
-  .guess-row{gap:8px !important;}
-  .guess-row input{
-    font-size:15px !important;padding:12px !important;
-    height:48px !important;box-sizing:border-box !important;
-  }
-  .guess-row .btn{height:48px !important;padding:0 14px !important;}
-  .guess-row .btn svg{width:18px !important;height:18px !important;}
-
-  /* Past guesses */
-  .past-guesses span{font-size:12.5px !important;padding:5px 12px !important;}
-
-  /* Autocomplete */
-  .autocomplete-list{max-height:160px !important;}
-  .autocomplete-list div{font-size:14px !important;padding:10px 12px !important;}
-
-  /* Result modal */
-  .modal{padding:18px 16px !important;margin:0 12px !important;width:calc(100% - 24px) !important;}
-  .result-headline h3{font-size:20px !important;}
-  .result-stats{font-size:13px !important;}
-  .modal-actions{flex-direction:column !important;gap:10px !important;}
-  .modal-actions .btn{width:100% !important;justify-content:center !important;}
-}
-
-
-  /* Attempt dots */
-  .attempt-dot{
-    width:12px;height:12px;border-radius:50%;
-    background:var(--paper-deep);border:2px solid var(--rule);
-    display:inline-block;transition:all .3s;
-  }
-  .attempt-dot.used{background:var(--signal-red);border-color:var(--signal-red);}
-  .attempt-dot.correct{background:#5CB57C;border-color:#5CB57C;transform:scale(1.3);}
-
-  /* Correct answer celebration */
-  @keyframes correctPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
-  .case-card.correct-flash{animation:correctPop .5s ease;}
-
-  /* Wrong answer shake */
-  @keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-  .guess-row.shake, #mobile-dx-bar.shake{animation:wrongShake .4s ease;}
-
-  /* Symptom reveal flash */
-  @keyframes revealSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-  .symptom-log li.new-reveal{animation:revealSlide .4s ease;}
 
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -592,7 +353,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@context": "https://schema.org",
   "@type": "Game",
   "name": "Diagnosely",
-  "description": "A daily neurology diagnosis game. Guess the diagnosis in 5 tries with AI-assisted context.",
+  "alternateName": ["Neuroscience Wordle", "Brain Wordle", "Medical Wordle"],
+  "description": "A daily neurology diagnosis game, a neuroscience Wordle. Read symptoms, guess the neurological condition in five tries.",
   "url": "https://neurole.org/diagnosely.html",
   "provider": {"@type": "Organization", "name": "Neurole", "url": "https://neurole.org"},
   "educationalUse": "Practice",
@@ -603,920 +365,115 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
-<style id="dx2-styles">
-/* =========== Diagnosely game screen (redesign) =========== */
-@font-face{font-family:'Playfair Display';font-weight:900;font-display:swap;src:url('/menu/playfair-900.woff2') format('woff2');}
-@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url('/menu/fredoka-600.woff2') format('woff2');}
-
-.dx2{
-  --dx-ink:#151515; --dx-soft:#5A5A5A; --dx-line:#555555; --dx-rule:#C9C9C9; --dx-bg:#FFFFFF; --dx-tint:#F6F6F4;
-  --dx-guess:#BFDBFE; --dx-guess-ink:#0F3557;
-  --dx-ask:#E2D9FA;   --dx-ask-ink:#3D2C7A;
-  --dx-bad:#FBE4E4;   --dx-bad-line:#C94545;
-  --dx-good:#DDF5E3;  --dx-good-line:#2E9A57;
-  --dx-gap:clamp(14px, 3.6vw, 24px);
-  max-width:760px;margin:0 auto;padding:clamp(14px,3vw,26px) clamp(14px,4vw,28px) 70px;
-  color:var(--dx-ink);font-family:'Outfit',system-ui,sans-serif;
-}
-:root[data-theme="dark"] .dx2{
-  --dx-ink:#F2F0F5; --dx-soft:#B5B1BD; --dx-line:#8A8794; --dx-rule:#3C3A44; --dx-bg:#1A1920; --dx-tint:#22212A;
-  --dx-guess:#1F3B5C; --dx-guess-ink:#D6E8FF; --dx-ask:#352A5C; --dx-ask-ink:#E4DCFF;
-  --dx-bad:#3A1F22; --dx-bad-line:#E07575; --dx-good:#1C3626; --dx-good-line:#5CCB86;
-}
-
-/* Title + date */
-.dx2-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding-bottom:clamp(10px,2.4vw,16px);border-bottom:1.5px solid var(--dx-line);}
-.dx2-name{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(30px,8.4vw,52px);line-height:1;margin:0;letter-spacing:-.01em;color:var(--dx-ink);}
-.dx2-date{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(17px,4.6vw,30px);line-height:1;color:var(--dx-ink);white-space:nowrap;}
-
-/* Toolbar */
-.dx2-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2.5px solid var(--dx-line);}
-.dx2-case-no{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:13px;color:var(--dx-soft);letter-spacing:.03em;}
-.dx2-tools{display:flex;align-items:center;gap:clamp(2px,1.5vw,10px);}
-.dx2-tool{
-  position:relative;width:44px;height:44px;border:none;background:none;border-radius:12px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;color:var(--dx-ink);
-  -webkit-tap-highlight-color:transparent;transition:background .15s ease;
-}
-.dx2-tool svg{width:26px;height:26px;display:block;}
-.dx2-tool:hover,.dx2-tool:focus-visible{background:var(--dx-tint);}
-.dx2-tool:active{background:var(--dx-rule);}
-.dx2-tool:disabled{opacity:.35;cursor:default;background:none;}
-.dx2-badge{
-  position:absolute;top:3px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;
-  background:#F5B400;color:#2A2100;font:700 11px/17px 'Outfit',system-ui,sans-serif;text-align:center;
-}
-.dx2-badge[data-n="0"]{display:none;}
-/* Idle glow on the hint bulb */
-.dx2-bulb.glow{color:#E0A100;animation:dxGlow 1.6s ease-in-out infinite;}
-@keyframes dxGlow{
-  0%,100%{background:rgba(255,200,40,.10);box-shadow:0 0 0 0 rgba(255,190,0,.0);}
-  50%{background:rgba(255,200,40,.28);box-shadow:0 0 18px 4px rgba(255,190,0,.55);}
-}
-
-/* Patient case card */
-.dx2-case{margin-top:var(--dx-gap);background:var(--dx-tint);border-radius:18px;padding:14px 16px 12px;}
-.dx2-case-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
-.dx2-case-tag{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dx-soft);}
-.dx2-case-count{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:12px;color:var(--dx-soft);}
-.dx2-case-list{list-style:none;margin:0;padding:0;}
-.dx2-case-list li{font-size:clamp(15px,3.9vw,17px);line-height:1.5;padding:6px 0;color:var(--dx-ink);}
-.dx2-case-list li + li{border-top:1px dashed var(--dx-rule);}
-.dx2-case-list li .hint-label{display:inline-block;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:11px;letter-spacing:.04em;color:#8A6A00;background:#FFF1BF;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px;}
-:root[data-theme="dark"] .dx2-case-list li .hint-label{background:#4A3B00;color:#FFE08A;}
-.dx2-case-list li.new{animation:dxIn .35s ease;}
-@keyframes dxIn{from{opacity:0;background:rgba(255,215,64,.35);}to{opacity:1;background:transparent;}}
-
-/* Two columns */
-.dx2-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--dx-gap);margin-top:var(--dx-gap);align-items:start;}
-.dx2-col{min-width:0;display:flex;flex-direction:column;}
-.dx2-col-title{
-  display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;
-  font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:clamp(17px,4.6vw,22px);color:var(--dx-ink);
-}
-#ask-counter-pill-wrap #ask-counter-pill{all:unset;}
-#ask-counter-pill-wrap::before,#ask-counter-pill-wrap::after{content:none !important;}
-.dx2-pill{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:12px;line-height:1;color:var(--dx-soft);background:var(--dx-tint);border-radius:999px;padding:5px 8px;}
-
-/* Questions box with ruled lines */
-.dx2-qbox{
-  border:2px solid var(--dx-line);border-radius:22px;background:var(--dx-bg);
-  height:var(--dx-colh, 330px);overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:4px 12px;
-}
-.dx2-qbox .dx-assessment-entry{padding:10px 2px;border-bottom:1.5px solid var(--dx-rule);}
-.dx2-q{display:block;font-weight:700;font-size:13px;line-height:1.35;color:var(--dx-ink);margin-bottom:3px;word-break:break-word;}
-.dx2-qbox .dx-assessment-a{display:block;font-size:13px;line-height:1.45;color:var(--dx-soft);word-break:break-word;}
-.dx2-qbox .dx-assessment-a.thinking{font-style:italic;}
-.dx2-empty{
-  margin:0;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-size:13.5px;line-height:1.5;color:var(--dx-soft);padding:0 6px;
-  background:repeating-linear-gradient(to bottom, transparent 0 calc(20% - 1.5px), var(--dx-rule) calc(20% - 1.5px) 20%);
-}
-.dx2-empty b{color:var(--dx-ask-ink);background:var(--dx-ask);border-radius:6px;padding:0 5px;}
-
-/* Guess slots */
-.dx2-guesses{display:flex;flex-direction:column;gap:12px;}
-.dx2-slot{
-  height:calc((var(--dx-colh, 330px) - 48px) / 5);min-height:48px;
-  border:2px solid var(--dx-line);border-radius:22px;background:var(--dx-bg);
-  display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0;
-  transition:background .2s ease,border-color .2s ease;
-}
-.dx2-slot .n{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:13px;color:var(--dx-rule);}
-.dx2-slot-name{font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dx2-slot-cat{font-size:11.5px;color:var(--dx-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dx2-slot.bad{background:var(--dx-bad);border-color:var(--dx-bad-line);}
-.dx2-slot.bad .dx2-slot-name::before{content:"✕ ";color:var(--dx-bad-line);}
-.dx2-slot.good{background:var(--dx-good);border-color:var(--dx-good-line);}
-.dx2-slot.good .dx2-slot-name::before{content:"✓ ";color:var(--dx-good-line);}
-.dx2-slot.next{border-style:dashed;}
-.dx2-slot.pop{animation:dxPop .35s ease;}
-@keyframes dxPop{0%{transform:scale(.96);}60%{transform:scale(1.02);}100%{transform:scale(1);}}
-
-/* Guess / Ask bar */
-#guess-area{margin-top:calc(var(--dx-gap) + 6px);}
-.dx2-bar{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 auto;}
-.dx2-mode{
-  flex:0 0 auto;display:flex;align-items:center;gap:7px;height:50px;padding:0 16px;border:none;border-radius:12px;cursor:pointer;
-  font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:17px;
-  background:var(--dx-guess);color:var(--dx-guess-ink);-webkit-tap-highlight-color:transparent;
-  transition:background .2s ease,color .2s ease;
-}
-.dx2-mode svg{width:17px;height:17px;opacity:.7;}
-.dx2-mode:active{filter:brightness(.95);}
-.dx2-bar[data-mode="ask"] .dx2-mode{background:var(--dx-ask);color:var(--dx-ask-ink);}
-.dx2-input-wrap{position:relative;flex:1;min-width:0;}
-.dx2-input-wrap input{
-  width:100%;height:50px;box-sizing:border-box;border:2.5px solid var(--dx-ink);border-radius:12px;
-  padding:0 54px 0 14px;font-size:16px;font-family:'Outfit',system-ui,sans-serif;background:var(--dx-bg);color:var(--dx-ink);
-  outline:none;transition:box-shadow .15s ease;
-}
-.dx2-input-wrap input:focus{box-shadow:0 0 0 4px var(--dx-guess);}
-.dx2-bar[data-mode="ask"] .dx2-input-wrap input:focus{box-shadow:0 0 0 4px var(--dx-ask);}
-.dx2-input-wrap input:disabled{opacity:.6;}
-.dx2-send{
-  position:absolute;right:6px;top:6px;width:38px;height:38px;border:none;border-radius:9px;cursor:pointer;
-  background:var(--dx-ink);color:var(--dx-bg);display:flex;align-items:center;justify-content:center;
-}
-.dx2-send svg{width:20px;height:20px;}
-.dx2-mode-help{text-align:center;font-size:12.5px;color:var(--dx-soft);margin:10px 0 0;}
-.dx2-mode-help b{font-weight:700;color:var(--dx-ink);}
-.dx2-bar.shake{animation:wrongShake .4s ease;}
-
-/* Autocomplete opens upward so the keyboard never hides it */
-.dx2-ac{
-  display:none;position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:30;
-  background:var(--dx-bg);border:2px solid var(--dx-line);border-radius:12px;overflow:auto;max-height:220px;
-  box-shadow:0 8px 24px rgba(0,0,0,.12);
-}
-.dx2-ac.open{display:block;}
-.dx2-ac div{padding:11px 14px;font-size:15px;cursor:pointer;border-bottom:1px solid var(--dx-rule);color:var(--dx-ink);}
-.dx2-ac div:last-child{border-bottom:none;}
-.dx2-ac div:hover,.dx2-ac div.active{background:var(--dx-tint);}
-
-.dx2-note{text-align:center;font-size:13px;color:var(--dx-soft);margin-top:8px;min-height:0;}
-.dx2-explain{max-width:620px;margin:14px auto 0;padding:14px 16px;background:var(--dx-tint);border-radius:14px;}
-.dx2-explain-title{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dx-soft);margin:0 0 6px;}
-#guess-explain-text{margin:0;font-size:14px;line-height:1.6;color:var(--dx-ink);}
-#result-area .result-banner{max-width:620px;margin:var(--dx-gap) auto 0;border-radius:16px;}
-.dx2-fine{font-size:11.5px;color:var(--dx-soft);text-align:center;margin:26px 0 0;}
-
-/* No site top bar on the game screen: the menu button lives in the toolbar */
-body{padding-top:0 !important;}
-.dx2{padding-top:clamp(14px,3vw,30px);}
-.dx2-menu{flex-direction:column;justify-content:center;align-items:center;gap:5px;}
-.dx2-menu span{display:block;width:22px;height:2.6px;border-radius:2px;background:var(--dx-ink);}
-.dx2-toolbar .dx2-menu{margin-left:-8px;}
-.dx2-case-no{color:var(--dx-soft);font-weight:600;letter-spacing:.04em;}
-.dx2-case-no:empty{display:none;}
-.dx2-case-no::before{content:"· ";}
-
-/* Keep the serif title (site-wide heading font rule uses !important) */
-.dx2 .dx2-name,.dx2-intro .dx2-intro-top h2{font-family:'Playfair Display',Georgia,serif !important;font-weight:900 !important;letter-spacing:-.01em !important;}
-.dx2 .dx2-col-title{font-family:'Outfit',system-ui,sans-serif !important;}
-
-/* iPhone: the Guess/Ask button also switches which panel is showing */
-@media (max-width:700px){
-  .dx2-cols{grid-template-columns:1fr;}
-  .dx2[data-mode="guess"] .dx2-col-q{display:none;}
-  .dx2[data-mode="ask"] .dx2-col-g{display:none;}
-  .dx2-col{animation:dxFade .2s ease;}
-  .dx2{--dx-colh:310px;}
-  .dx2-slot{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;}
-  .dx2-slot-name{font-size:15px;flex:0 1 auto;}
-  .dx2-slot-cat{font-size:12px;}
-  .dx2-q,.dx2-qbox .dx-assessment-a{font-size:14px;}
-  .dx2-qbox{padding:4px 14px;}
-}
-
-/* Computers: use more of the screen width */
-@media (min-width:900px){
-  .dx2{max-width:min(1180px, 92vw);--dx-colh:440px;--dx-gap:28px;}
-  .dx2-name{font-size:60px;}
-  .dx2-date{font-size:34px;}
-  .dx2-tool{width:50px;height:50px;}
-  .dx2-tool svg{width:28px;height:28px;}
-  .dx2-case{padding:18px 22px 14px;}
-  .dx2-case-list li{font-size:18px;}
-  .dx2-col-title{font-size:24px;}
-  .dx2-q,.dx2-qbox .dx-assessment-a{font-size:15px;}
-  .dx2-qbox{padding:6px 18px;}
-  .dx2-slot{padding:0 20px;}
-  .dx2-slot-name{font-size:16px;}
-  .dx2-slot-cat{font-size:13px;}
-  .dx2-bar{max-width:780px;}
-  .dx2-mode{height:56px;font-size:18px;padding:0 20px;}
-  .dx2-input-wrap input{height:56px;font-size:17px;}
-  .dx2-send{top:8px;width:40px;height:40px;}
-  .dx2-explain,#result-area .result-banner{max-width:780px;}
-}
-
-
-/* "Why?" button on wrong guesses */
-.dx2-slot{position:relative;}
-.dx2-slot-text{display:flex;flex-direction:column;min-width:0;flex:1;}
-.dx2-why{
-  flex:0 0 auto;border:none;cursor:pointer;border-radius:999px;padding:6px 11px;
-  font:700 12.5px/1 'Outfit',system-ui,sans-serif;background:#fff;color:var(--dx-bad-line);
-  box-shadow:0 0 0 1.5px var(--dx-bad-line) inset;-webkit-tap-highlight-color:transparent;
-}
-.dx2-why:active{transform:scale(.96);}
-:root[data-theme="dark"] .dx2-why{background:transparent;}
-.dx2-slot.bad{flex-direction:row;align-items:center;gap:10px;}
-
-/* Brain tutor popup */
-.why-pop{position:fixed;inset:0;z-index:10060;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(15,14,20,.45);}
-.why-pop[hidden]{display:none;}
-.why-pop.show{animation:dxFade .2s ease;}
-.why-pop.show .why-card{animation:dxPopIn .3s cubic-bezier(.2,.9,.3,1.2);}
-@media (min-width:700px){
-  .why-pop{align-items:center;}
-  .why-card{max-width:580px;padding:22px 22px 18px;}
-  .why-brain{width:150px;}
-  .why-title{font-size:18px;}
-  .why-text,.why-msg{font-size:15.5px;}
-}
-.why-card{
-  position:relative;width:100%;max-width:520px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;
-  background:#fff;color:#151515;border-radius:24px;padding:18px 16px 14px;box-shadow:0 20px 50px rgba(0,0,0,.25);
-}
-:root[data-theme="dark"] .why-card{background:#1A1920;color:#F2F0F5;}
-.why-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:none;background:none;font-size:20px;cursor:pointer;color:inherit;border-radius:50%;z-index:2;}
-.why-head{display:flex;align-items:flex-start;gap:10px;padding-right:30px;}
-.why-brain{width:118px;height:auto;flex:0 0 auto;margin-top:6px;}
-.why-pop.show .why-brain{animation:dxBob 2.4s ease-in-out infinite;}
-@keyframes dxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.why-bubble{position:relative;flex:1;min-width:0;background:#FFF0F3;border:2px solid #F48BA0;border-radius:18px;padding:12px 14px;}
-.why-bubble::before{content:"";position:absolute;left:-10px;top:26px;border:8px solid transparent;border-right-color:#F48BA0;border-left:0;}
-.why-bubble::after{content:"";position:absolute;left:-6px;top:28px;border:6px solid transparent;border-right-color:#FFF0F3;border-left:0;}
-:root[data-theme="dark"] .why-bubble{background:#3A2129;}
-:root[data-theme="dark"] .why-bubble::after{border-right-color:#3A2129;}
-.why-title{margin:0 0 6px;font:700 16px/1.3 'Outfit',system-ui,sans-serif;}
-.why-text{margin:0;font-size:14.5px;line-height:1.55;}
-.why-text.thinking::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dxDots 1.2s steps(4) infinite;}
-@keyframes dxDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
-.why-log{overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0 0;max-height:38vh;}
-.why-log:empty{display:none;}
-.why-msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;}
-.why-msg.me{align-self:flex-end;background:#151515;color:#fff;border-bottom-right-radius:5px;}
-.why-msg.bot{align-self:flex-start;background:#FFF0F3;color:#151515;border:1.5px solid #F48BA0;border-bottom-left-radius:5px;}
-:root[data-theme="dark"] .why-msg.me{background:#F2F0F5;color:#151515;}
-:root[data-theme="dark"] .why-msg.bot{background:#3A2129;color:#F2F0F5;}
-.why-form{display:flex;gap:8px;margin-top:12px;}
-.why-form input{flex:1;min-width:0;height:46px;border:2px solid currentColor;border-radius:12px;padding:0 12px;font-size:16px;background:transparent;color:inherit;outline:none;}
-.why-form button{width:46px;height:46px;border:none;border-radius:12px;background:#F48BA0;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.why-form button svg{width:20px;height:20px;}
-@media (prefers-reduced-motion: reduce){.why-pop *, .why-pop{animation:none !important;}}
-
-
-/* Squarer guess slots */
-.dx2-slot{border-radius:10px !important;}
-.dx2-qbox{border-radius:14px !important;}
-/* Suggestions open below the box, smaller text */
-.dx2-ac{top:calc(100% + 4px) !important;bottom:auto !important;max-height:200px;}
-.dx2-ac div{padding:8px 12px !important;font-size:13.5px !important;}
-/* Ad space above the title (the dashed box only shows while it's empty) */
-.ad-slot-top{min-height:100px;margin:0 0 16px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.ad-slot-top:empty{border:1.5px dashed var(--dx-rule);border-radius:10px;}
-.ad-slot-top:empty::after{content:"Advertisement";font:600 11px/1 'Outfit',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dx-soft);opacity:.6;}
-@media (min-width:900px){.ad-slot-top{min-height:90px;}}
-
-
-/* Plain input (no glow) and plain suggestion list */
-.dx2-input-wrap input:focus,
-.dx2-bar[data-mode="ask"] .dx2-input-wrap input:focus{box-shadow:none !important;}
-.dx2-ac{border:1px solid #CFCFCF !important;border-radius:4px !important;box-shadow:none !important;top:calc(100% + 2px) !important;}
-.dx2-ac div{padding:7px 10px !important;font-size:13.5px !important;font-weight:400;border-bottom:none !important;}
-.dx2-ac div:hover,.dx2-ac div.active{background:#EFEFEF !important;}
-:root[data-theme="dark"] .dx2-ac{border-color:#4A4752 !important;}
-:root[data-theme="dark"] .dx2-ac div:hover,:root[data-theme="dark"] .dx2-ac div.active{background:#2A2931 !important;}
-
-
-/* Ad unit: needs a block box with real width for AdSense to size it */
-.ad-slot-top{display:block !important;}
-.ad-slot-top .adsbygoogle{width:100%;}
-/* If Google has no ad to show, give the space back */
-/* Keep the ad space even when Google has no ad yet */
-.ad-slot-top{position:relative;}
-.ad-slot-top:has(ins[data-ad-status="unfilled"])::before,
-.ad-slot-top:not(:has(ins[data-ad-status="filled"]))::before{
-  content:"Advertisement";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font:600 11px/1 'Outfit',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dx-soft);opacity:.45;pointer-events:none;
-}
-
-
-/* Keep guess text vertically centred in every slot */
-.dx2-slot.good,.dx2-slot.bad{flex-direction:row !important;align-items:center !important;}
-.dx2-slot-text{justify-content:center;align-self:center;}
-
-
-/* NYT-style dividers: thin, light grey, edge to edge */
-html,body{overflow-x:clip;}
-.dx2-title,.dx2-toolbar{border-bottom:none !important;position:relative;}
-.dx2-title::after,.dx2-toolbar::after{
-  content:"";position:absolute;bottom:0;left:calc(50% - 50vw);width:100vw;height:1px;background:#D3D6DA;
-}
-:root[data-theme="dark"] .dx2-title::after,:root[data-theme="dark"] .dx2-toolbar::after{background:#3A3A3C;}
-
-
-/* Squarer how-to-play popup */
-.dx2-intro-card{border-radius:10px !important;}
-.dx2-step{border-radius:6px !important;}
-.dx2-intro-go{border-radius:6px !important;}
-.dx2-intro-x{border-radius:6px !important;}
-.mini-case{border-radius:4px !important;}
-.mini-mode,.mini-input,.mini-answer{border-radius:3px !important;}
-.mini-pills span{border-radius:3px !important;}
-
-
-/* ===== End screen ===== */
-.dxe{position:fixed;inset:0;z-index:10070;background:#fff;color:#151515;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
-.dxe[hidden]{display:none;}
-.dxe.show{animation:dxFade .25s ease;}
-:root[data-theme="dark"] .dxe{background:#17161C;color:#F2F0F5;}
-.dxe-page{max-width:560px;margin:0 auto;padding:20px 20px calc(48px + env(safe-area-inset-bottom));text-align:center;position:relative;}
-.dxe-back{position:sticky;top:0;margin-left:auto;display:flex;align-items:center;gap:8px;border:none;background:inherit;color:#444;
-  font:700 16px/1 'Outfit',system-ui,sans-serif;padding:10px 4px;cursor:pointer;z-index:2;}
-:root[data-theme="dark"] .dxe-back{color:#D5D2DB;}
-.dxe-back svg{width:22px;height:22px;}
-.dxe-hearts{display:block;margin:4px auto 6px;width:120px;height:auto;}
-.dxe.show .dxe-hearts{animation:dxPopIn .45s cubic-bezier(.2,.9,.3,1.3);}
-.dxe-title{font-family:'Crete Round','Playfair Display',Georgia,serif !important;font-weight:700;font-size:clamp(28px,7vw,36px);margin:0 0 14px;color:inherit;letter-spacing:0 !important;}
-.dxe-block{margin:22px 0 0;text-align:left;}
-.dxe-label{font:700 16px/1 'Outfit',system-ui,sans-serif;color:#5A5A5A;margin:0;padding-top:14px;border-top:1px solid #9A9A9A;}
-:root[data-theme="dark"] .dxe-label{color:#B5B1BD;}
-.dxe-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;text-align:center;}
-.dxe-stats b{display:block;font:800 clamp(30px,8vw,38px)/1 'Outfit',system-ui,sans-serif;}
-.dxe-stats span{display:block;margin-top:8px;font-size:15px;color:#555;line-height:1.25;}
-:root[data-theme="dark"] .dxe-stats span{color:#B5B1BD;}
-.dxe-dx{display:flex;align-items:center;gap:14px;margin:26px auto 0;max-width:460px;background:#E7E7E7;border-radius:16px;padding:14px 20px 14px 18px;
-  text-align:left;text-decoration:none;color:#151515;font-size:19px;line-height:1.3;}
-.dxe-dx:hover{background:#DEDEDE;}
-:root[data-theme="dark"] .dxe-dx{background:#2A2931;color:#F2F0F5;}
-.dxe-dx img{width:70px;height:auto;flex:0 0 auto;}
-.dxe-dx u{text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:700;}
-.dxe-dx small{display:block;margin-top:5px;font-size:12.5px;color:#666;}
-:root[data-theme="dark"] .dxe-dx small{color:#B5B1BD;}
-.dxe-outline{display:block;width:100%;max-width:480px;margin:18px auto 0;box-sizing:border-box;padding:14px;border:2px solid currentColor;border-radius:14px;
-  background:none;color:inherit;font:700 18px/1.1 'Outfit',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;}
-.dxe-outline:hover{background:rgba(0,0,0,.04);}
-.dxe-caps{font:800 15px/1 'Outfit',system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 10px;}
-.dxe-dist{display:flex;flex-direction:column;gap:6px;}
-.dxe-dist-row{display:flex;align-items:center;gap:8px;font:700 14px/1 'Outfit',system-ui,sans-serif;}
-.dxe-dist-row > span{width:12px;}
-.dxe-dist-bar{min-width:22px;height:24px;background:#787C7E;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 7px;box-sizing:border-box;font-size:13px;}
-.dxe-dist-bar.today{background:#58A55C;}
-.dxe-dist-bar.zero{background:#B5B7B9;}
-.dxe-sub{font:800 18px/1 'Outfit',system-ui,sans-serif;margin:0 0 10px;}
-.dxe-row{display:flex;align-items:center;gap:16px;}
-.dxe-num{font:800 19px/1 'Outfit',system-ui,sans-serif;min-width:40px;}
-.dxe-hints{flex:1;display:flex;height:44px;border:2px solid #F2C200;border-radius:999px;overflow:hidden;background:#FFF2B0;}
-.dxe-hints i{flex:1;border-left:2px solid #F2C200;}
-.dxe-hints i:first-child{border-left:none;}
-.dxe-hints i.on{background:#FDE272;}
-.dxe-qtrack{flex:1;height:52px;border-left:3px solid currentColor;display:flex;align-items:center;}
-.dxe-qbar{height:44px;background:#62B46B;width:0;transition:width .6s ease;}
-.dxe-share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;margin:34px auto 0;padding:15px;border:none;border-radius:999px;
-  background:#7DCF85;color:#fff;font:800 20px/1 'Outfit',system-ui,sans-serif;cursor:pointer;}
-.dxe-share svg{width:22px;height:22px;}
-.dxe-share:hover{background:#6CC475;}
-.dxe-copied{margin:10px 0 0;font-size:14px;color:#2E9A57;}
-.dxe-view{max-width:360px;border-radius:999px;margin-top:14px;}
-.dxe-next{margin:18px 0 0;font-size:14px;color:#666;}
-.dxe-more{margin-top:44px;text-align:left;}
-.dxe-more h3{font:800 22px/1 'Outfit',system-ui,sans-serif;margin:0;padding:0 0 12px 12px;border-bottom:2px solid #555;}
-.dxe-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
-.dxe-card{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:22px;text-decoration:none;color:#151515;min-height:84px;box-sizing:border-box;}
-.dxe-card img{width:58px;height:auto;flex:0 0 auto;}
-.dxe-card span{display:flex;flex-direction:column;font-size:13px;line-height:1.3;text-align:center;flex:1;}
-.dxe-card b{font:800 19px/1.1 'Outfit',system-ui,sans-serif;margin-bottom:4px;}
-.dxe-card.blue{background:#69C6FB;}
-.dxe-card.purple{background:#D2BFFA;}
-.dxe-card:hover{filter:brightness(1.04);}
-@media (max-width:480px){
-  .dxe-more-grid{grid-template-columns:1fr;gap:12px;}
-  .dxe-stats span{font-size:13px;}
-  .dxe-dx{font-size:17px;}
-}
-
-.dxe-reopen{max-width:240px;margin:14px 0 0;padding:11px;font-size:16px;border-radius:12px;}
-
-/* End screen: Chunk Five title, softer grey text */
-@font-face{font-family:'Chunk Five';font-display:swap;src:url('/menu/chunkfive.woff2') format('woff2');}
-.dxe .dxe-title{font-family:'Chunk Five','Crete Round',Georgia,serif !important;font-weight:400 !important;color:#4E4E4E;letter-spacing:.01em !important;}
-.dxe{color:#4A4A4A;}
-.dxe-stats b{color:#4A4A4A;}
-.dxe-stats span,.dxe-label{color:#6E6E6E;}
-.dxe-dx{color:#4A4A4A;}
-.dxe-dx small{color:#7A7A7A;}
-.dxe-caps,.dxe-sub,.dxe-num,.dxe-dist-row,.dxe-more h3{color:#4A4A4A;}
-.dxe-outline{color:#4A4A4A;}
-.dxe-next{color:#7A7A7A;}
-.dxe-card{color:#3F3F3F;}
-:root[data-theme="dark"] .dxe,:root[data-theme="dark"] .dxe .dxe-title,:root[data-theme="dark"] .dxe-stats b,:root[data-theme="dark"] .dxe-dx,
-:root[data-theme="dark"] .dxe-caps,:root[data-theme="dark"] .dxe-sub,:root[data-theme="dark"] .dxe-num,:root[data-theme="dark"] .dxe-dist-row,
-:root[data-theme="dark"] .dxe-more h3,:root[data-theme="dark"] .dxe-outline{color:#D2CFD8;}
-
-
-/* Round 3 tweaks */
-/* finished game: just a rounded "View results" button */
-#result-area .result-banner{background:none !important;border:none !important;padding:0 !important;text-align:center;}
-.dxe-reopen{max-width:320px !important;margin:6px auto 0 !important;border-radius:999px !important;padding:14px !important;font-size:17px !important;}
-/* hide the "Solved" / question-count pills once the case is over */
-.dx2[data-mode="done"] #guesses-left,.dx2[data-mode="done"] #ask-counter-pill-wrap{display:none;}
-/* end screen appears without animation */
-.dxe.show,.dxe.show .dxe-hearts{animation:none !important;}
-.dxe-qbar{transition:none !important;}
-/* longer line under "Play More" */
-.dxe-more h3{margin:0 -20px !important;padding-left:32px !important;}
-/* greyer text */
-.dx2{--dx-ink:#3A3A3A;}
-.dxe,.dxe .dxe-title,.dxe-stats b,.dxe-dx,.dxe-caps,.dxe-sub,.dxe-num,.dxe-dist-row,.dxe-more h3,.dxe-outline{color:#5A5A5A !important;}
-.dxe-stats span,.dxe-label,.dxe-dx small,.dxe-next{color:#7C7C7C !important;}
-.dxe-card{color:#4A4A4A !important;}
-:root[data-theme="dark"] .dxe,:root[data-theme="dark"] .dxe .dxe-title,:root[data-theme="dark"] .dxe-stats b,:root[data-theme="dark"] .dxe-dx,
-:root[data-theme="dark"] .dxe-caps,:root[data-theme="dark"] .dxe-sub,:root[data-theme="dark"] .dxe-num,:root[data-theme="dark"] .dxe-dist-row,
-:root[data-theme="dark"] .dxe-more h3,:root[data-theme="dark"] .dxe-outline{color:#CFCBD6 !important;}
-/* share message sheet */
-.dxe-sheet{max-width:360px;margin:14px auto 0;padding:14px;border:1.5px solid #CFCFCF;border-radius:16px;text-align:left;}
-.dxe-sheet-label{margin:0 0 8px;font:700 13px/1 'Outfit',system-ui,sans-serif;color:#7C7C7C;text-transform:uppercase;letter-spacing:.06em;}
-.dxe-sheet-text{margin:0 0 12px;padding:12px;background:#F2F2F2;border-radius:12px;white-space:pre-wrap;word-break:break-word;font:500 14px/1.5 'Outfit',system-ui,sans-serif;color:#4A4A4A;}
-:root[data-theme="dark"] .dxe-sheet-text{background:#2A2931;color:#E4E1EA;}
-.dxe-sheet-btn{display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:999px;border:2px solid #5A5A5A;background:none;color:#5A5A5A;
-  font:700 16px/1 'Outfit',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;}
-.dxe-sheet-btn.msg{background:#34C759;border-color:#34C759;color:#fff;margin-bottom:10px;}
-.dxe-sheet-row{display:flex;gap:10px;}
-.dxe-sheet-row .dxe-sheet-btn{flex:1;font-size:15px;}
-
-.dxe a.dxe-sheet-btn.msg,.dxe a.dxe-sheet-btn.msg:visited{color:#fff !important;}
-
-/* Round 4: thinner end-screen fonts, slow plain fade-ins */
-.dxe-stats b{font-weight:600 !important;}
-.dxe-caps,.dxe-sub,.dxe-num,.dxe-more h3,.dxe-card b{font-weight:600 !important;}
-.dxe-outline,.dxe-share,.dxe-back{font-weight:600 !important;}
-.dxe-dist-row,.dxe-dx u,.dxe-label{font-weight:500 !important;}
-.dxe-stats span,.dxe-dx,.dxe-card span{font-weight:400;}
-@keyframes dxSlowFade{from{opacity:0}to{opacity:1}}
-.dxe.show{animation:dxSlowFade .7s ease both !important;}
-.dx2-intro.show{animation:dxSlowFade .7s ease both !important;}
-.dx2-intro.show .dx2-intro-card,.dx2-intro.show .dx2-step{animation:none !important;}
-
-
-/* Old floating "Explain" button: replaced by the chat icon in the toolbar */
-#case-chat-fab{display:none !important;}
-
-/* Phones: tighter columns */
-@media (max-width:480px){
-  .dx2{--dx-colh:300px;}
-  .dx2-tool{width:40px;height:40px;}
-  .dx2-tool svg{width:24px;height:24px;}
-  .dx2-qbox{padding:2px 10px;border-radius:18px;}
-  .dx2-slot{border-radius:18px;padding:0 11px;}
-  .dx2-slot-name{font-size:13px;}
-  .dx2-q,.dx2-qbox .dx-assessment-a{font-size:12.5px;}
-  .dx2-mode{height:48px;padding:0 13px;font-size:16px;}
-  .dx2-input-wrap input{height:48px;}
-  .dx2-send{top:5px;}
-}
-
-/* ---------- How-to-play popup ---------- */
-.dx2-intro{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,14,20,.45);}
-.dx2-intro[hidden]{display:none;}
-.dx2-intro.show{animation:dxFade .22s ease;}
-.dx2-intro.show .dx2-intro-card{animation:dxPopIn .32s cubic-bezier(.2,.9,.3,1.2);}
-@keyframes dxFade{from{opacity:0}to{opacity:1}}
-@keyframes dxPopIn{from{opacity:0;transform:translateY(14px) scale(.92);}to{opacity:1;transform:none;}}
-.dx2-intro-card{
-  position:relative;width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow-y:auto;
-  background:#fff;color:#151515;border-radius:24px;padding:24px 20px 20px;box-shadow:0 20px 50px rgba(0,0,0,.25);
-}
-:root[data-theme="dark"] .dx2-intro-card{background:#1A1920;color:#F2F0F5;}
-.dx2-intro-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;background:none;font-size:20px;cursor:pointer;color:inherit;border-radius:50%;}
-.dx2-intro-top{text-align:center;margin-bottom:14px;}
-.dx2-intro-top img{display:block;margin:0 auto 8px;width:54px;height:auto;}
-.dx2-intro-top h2{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:25px;margin:0 0 6px;line-height:1.15;}
-.dx2-intro-top p{margin:0;font-size:14.5px;color:#5A5A5A;line-height:1.5;}
-:root[data-theme="dark"] .dx2-intro-top p{color:#B5B1BD;}
-.dx2-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
-.dx2-step{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;background:#F6F6F4;border-radius:16px;padding:10px;font-size:14px;line-height:1.45;}
-:root[data-theme="dark"] .dx2-step{background:#22212A;}
-.dx2-step-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;}
-.dx2-intro.show .dx2-step{animation:dxIn2 .4s ease both;}
-.dx2-intro.show .dx2-step:nth-child(2){animation-delay:.08s;}
-.dx2-intro.show .dx2-step:nth-child(3){animation-delay:.16s;}
-.dx2-intro.show .dx2-step:nth-child(4){animation-delay:.24s;}
-@keyframes dxIn2{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
-.mini-case{width:104px;background:#fff;border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 0 #ddd;}
-.mini-tag{font:600 8px/1 'Fredoka',sans-serif;letter-spacing:.08em;color:#777;}
-.mini-line{height:6px;border-radius:3px;background:#CFCFCF;}
-.mini-line.short{width:65%;}
-.mini-bar{display:flex;gap:4px;width:110px;}
-.mini-mode{font:700 10px/1 'Outfit',sans-serif;background:#BFDBFE;color:#0F3557;border-radius:6px;padding:6px 6px;}
-.mini-mode.ask{background:#E2D9FA;color:#3D2C7A;}
-.mini-input{flex:1;font:500 10px/1 'Outfit',sans-serif;border:1.5px solid #151515;border-radius:6px;padding:5px 5px;background:#fff;color:#151515;white-space:nowrap;overflow:hidden;}
-.mini-answer{font:500 10px/1.2 'Outfit',sans-serif;background:#fff;border:1.5px solid #999;border-radius:8px;padding:4px 7px;color:#444;}
-.mini-pills{display:flex;gap:3px;}
-.mini-pills span{width:18px;height:14px;border:1.5px solid #555;border-radius:6px;font:700 9px/11px 'Outfit',sans-serif;text-align:center;background:#fff;}
-.mini-pills .bad{background:#FBE4E4;border-color:#C94545;color:#C94545;}
-.mini-pills .good{background:#DDF5E3;border-color:#2E9A57;color:#2E9A57;}
-.mini-bulb{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#E0A100;animation:dxGlow 1.6s ease-in-out infinite;}
-.mini-bulb svg{width:28px;height:28px;}
-.dx2-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:16px 0 4px;font-size:13px;color:#5A5A5A;}
-:root[data-theme="dark"] .dx2-legend{color:#B5B1BD;}
-.dx2-legend span{display:inline-flex;align-items:center;gap:6px;}
-.dx2-legend svg{width:17px;height:17px;}
-.dx2-intro-go{
-  display:block;width:100%;margin-top:14px;height:52px;border:none;border-radius:14px;cursor:pointer;
-  background:#151515;color:#fff;font:700 17px/1 'Outfit',system-ui,sans-serif;
-}
-:root[data-theme="dark"] .dx2-intro-go{background:#F2F0F5;color:#151515;}
-@media (prefers-reduced-motion: reduce){
-  .dx2 *, .dx2-intro, .dx2-intro *{animation:none !important;}
-  .dx2-bulb.glow{background:rgba(255,200,40,.3);}
-}
-/* ===== Dark mode: deeper, darker colours ===== */
-:root[data-theme="dark"] .dxe{background:#141318;}
-/* end screen */
-:root[data-theme="dark"] .dxe-hints{background:#3A3216;border-color:#8A6F10;}
-:root[data-theme="dark"] .dxe-hints i{border-left-color:#8A6F10;}
-:root[data-theme="dark"] .dxe-hints i.on{background:#B38F12;}
-:root[data-theme="dark"] .dxe-qbar{background:#2F7A3B;}
-:root[data-theme="dark"] .dxe-dist-bar{background:#4B4E52;color:#E6E4EA;}
-:root[data-theme="dark"] .dxe-dist-bar.zero{background:#34363A;color:#B5B1BD;}
-:root[data-theme="dark"] .dxe-dist-bar.today{background:#2F7A3B;}
-:root[data-theme="dark"] .dxe-share{background:#2F7A3B;color:#EAF7EC;}
-:root[data-theme="dark"] .dxe-share:hover{background:#358A43;}
-:root[data-theme="dark"] .dxe-copied{color:#6FCB86;}
-:root[data-theme="dark"] .dxe-card.blue{background:#1F4E6E;}
-:root[data-theme="dark"] .dxe-card.purple{background:#45386F;}
-:root[data-theme="dark"] .dxe-card,:root[data-theme="dark"] .dxe-card b{color:#EDEBF2 !important;}
-:root[data-theme="dark"] .dxe-dx{background:#24232B;}
-:root[data-theme="dark"] .dxe-more h3{border-bottom-color:#4A4752;}
-:root[data-theme="dark"] .dxe-label{border-top-color:#4A4752;}
-:root[data-theme="dark"] .dxe-hearts,:root[data-theme="dark"] .dxe-dx img{filter:brightness(.85);}
-/* game screen */
-:root[data-theme="dark"] .dx2{--dx-guess:#1B3550;--dx-guess-ink:#CFE3FB;--dx-ask:#2E2550;--dx-ask-ink:#DCD2FF;
-  --dx-bad:#33191C;--dx-bad-line:#B35A5A;--dx-good:#16301F;--dx-good-line:#3E9A5D;--dx-tint:#1F1E25;}
-:root[data-theme="dark"] .dx2-why{color:#E08A8A;box-shadow:0 0 0 1.5px #B35A5A inset;}
-:root[data-theme="dark"] .dx2-badge{background:#B38600;color:#1A1400;}
-:root[data-theme="dark"] .dx2-bulb.glow{color:#D9A100;}
-:root[data-theme="dark"] .dx2-send{background:#CFCBD6;color:#141318;}
-:root[data-theme="dark"] .dx2-ac{background:#1D1C22;}
-/* how-to popup example pictures */
-:root[data-theme="dark"] .dx2-intro-card{background:#18171D;}
-:root[data-theme="dark"] .dx2-step{background:#222128;}
-:root[data-theme="dark"] .mini-case,:root[data-theme="dark"] .mini-input,:root[data-theme="dark"] .mini-answer{background:#2C2B33;color:#DDD9E4;border-color:#5A5763;box-shadow:none;}
-:root[data-theme="dark"] .mini-line{background:#4A4752;}
-:root[data-theme="dark"] .mini-tag{color:#A9A5B3;}
-:root[data-theme="dark"] .mini-mode{background:#1B3550;color:#CFE3FB;}
-:root[data-theme="dark"] .mini-mode.ask{background:#2E2550;color:#DCD2FF;}
-:root[data-theme="dark"] .mini-pills span{background:#2C2B33;border-color:#5A5763;}
-:root[data-theme="dark"] .mini-pills .bad{background:#33191C;border-color:#B35A5A;color:#E08A8A;}
-:root[data-theme="dark"] .mini-pills .good{background:#16301F;border-color:#3E9A5D;color:#6FCB86;}
-:root[data-theme="dark"] .dx2-intro-go{background:#2F2D36;color:#F0EEF4;}
-/* brain tutor popup */
-:root[data-theme="dark"] .why-card{background:#18171D;}
-:root[data-theme="dark"] .why-bubble{background:#2E1C22;border-color:#9C5566;}
-:root[data-theme="dark"] .why-bubble::before{border-right-color:#9C5566;}
-:root[data-theme="dark"] .why-bubble::after{border-right-color:#2E1C22;}
-:root[data-theme="dark"] .why-form button{background:#9C5566;}
-:root[data-theme="dark"] .why-msg.bot{background:#2E1C22;border-color:#9C5566;}
-
-/* ===== Nov 26 pass: filled (unoutlined) guess boxes, grey wrong guesses ===== */
-.dx2{--slot-empty:#EDEDED;--slot-bad:#A9ACAE;--slot-good:#6AAA64;}
-:root[data-theme="dark"] .dx2{--slot-empty:#26252C;--slot-bad:#4E4E52;--slot-good:#538D4E;}
-/* No ✕ / ✓ marks and no slot numbers in the guess boxes */
-.dx2-slot.bad .dx2-slot-name::before,.dx2-slot.good .dx2-slot-name::before{content:none !important;}
-.dx2-slot .n{display:none !important;}
-/* Toolbar (menu + icons) sticks to the top while scrolling */
-.dx2-toolbar{position:sticky !important;top:0;z-index:90;background:var(--paper,#fff);}
-:root[data-theme="dark"] .dx2-toolbar{background:var(--paper);}
-.dx2-toolbar::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:inherit;z-index:-1;}
-/* Guess / Ask button in Neurole plum */
-.dx2-mode,.dx2-bar[data-mode="ask"] .dx2-mode,
-:root[data-theme="dark"] .dx2-mode,:root[data-theme="dark"] .dx2-bar[data-mode="ask"] .dx2-mode{background:#943166 !important;color:#fff !important;}
-.dx2-mode svg{opacity:.85;}
-.dx2-mode:hover{background:#82295A !important;}
-/* No count pills next to Questions / Guesses */
-.dx2-col-title .dx2-pill{display:none !important;}
-.dx2-slot,.dx2-slot.next{border:none !important;background:var(--slot-empty);}
-.dx2-slot.bad{background:var(--slot-bad) !important;color:#fff;}
-.dx2-slot.good{background:var(--slot-good) !important;color:#fff;}
-.dx2-slot.bad .dx2-slot-name::before,.dx2-slot.good .dx2-slot-name::before{color:inherit !important;}
-.dx2-slot.bad .dx2-slot-cat,.dx2-slot.good .dx2-slot-cat{color:rgba(255,255,255,.85);}
-/* "Why not?" question-mark icon */
-.dx2-why,:root[data-theme="dark"] .dx2-why{
-  background:none !important;box-shadow:none !important;color:#fff !important;
-  padding:0;width:36px;height:36px;margin-right:-6px;border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-}
-.dx2-why svg{width:26px;height:26px;display:block;}
-.dx2-why:hover,.dx2-why:focus-visible{background:rgba(255,255,255,.14) !important;}
-/* Roman numeral hint labels, no yellow chip */
-.dx2-case-list li .hint-label,:root[data-theme="dark"] .dx2-case-list li .hint-label{
-  background:none;color:var(--dx-soft);padding:0;border-radius:0;
-  font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:.9em;letter-spacing:.02em;
-  display:inline-block;min-width:2em;margin-right:6px;vertical-align:0;
-}
-/* Menu button sits further left */
-.dx2-toolbar .dx2-menu{margin-left:calc((100% - 100vw) / 2 + 8px);}
-@supports not (margin-left:calc((100% - 100vw) / 2)){.dx2-toolbar .dx2-menu{margin-left:-18px;}}
-/* Menu drawer opens below the line under the title */
-/* Menu drawer: opens from the toolbar row, page is locked, the menu itself scrolls */
-.mobile-nav-overlay,.mobile-nav-overlay.mnav{
-  position:fixed !important;top:var(--dx-nav-top,0px) !important;bottom:0 !important;
-  height:auto !important;overflow-y:auto !important;overflow-x:hidden !important;
-  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-}
-.mobile-nav-backdrop{top:var(--dx-nav-top,0px) !important;}
-.mobile-nav-overlay.mnav .mnav-head{padding-top:0;height:var(--dx-bar-h,56px);box-sizing:border-box;}
-.mobile-nav-overlay{transition:opacity .32s ease, transform .38s cubic-bezier(.22,.9,.32,1) !important;}
-
-</style>
-
 </head>
 <body>
-<script>
-// This page IS the game, always show it instantly, no popup ever.
-document.documentElement.style.setProperty('--start-display','none');
-document.documentElement.style.setProperty('--game-content-display','block');
-</script>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W7HJ5CWC"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-
+<header class="masthead"><div class="masthead-inner">
+  <button class="hamburger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="brand"><a href="index.html"><img src="/neurole-logo-black.png" alt="Neurole logo" style="height:40px;width:auto;display:block;"><span class="brand-wordmark">Neurole</span></a></div>
+  <div style="flex:1;"></div>
+</div></header>
 <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
 <div class="mobile-nav-overlay" id="mobile-nav-overlay">
   <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">✕</button>
   <div class="mobile-nav-brand"><img src="/play-neurole-banner.jpg" alt="Play Neurole.org" class="full-width" style="margin:0;border-radius:0;"></div>
     <ul class="mobile-nav-items">
-    <li><a href="/diagnosely.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="/daily-case-icon.png" alt=""></span>Diagnosely</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="/neuroanatomy.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="/map-brain-icon.png" alt=""></span>The Brainer</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="/synapse.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="/synapse-icon.png" alt=""></span>The Synapse</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="/archive.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#C9982F;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 13h4"/></svg></span>Case Archive</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="/about.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#5C5C66;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="0.6" fill="#fff" stroke="none"/></svg></span>About</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="/volunteer.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#B8577A;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Join Us</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="/contact.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#3A8A82;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Contact Us</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="diagnosely.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="daily-case-icon.png" alt=""></span>Diagnosely</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="neuroanatomy.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="map-brain-icon.png" alt=""></span>The Brainer</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="synapse.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="synapse-icon.png" alt=""></span>The Synapse</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="archive.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#C9982F;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 13h4"/></svg></span>Case Archive</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="about.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#5C5C66;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="0.6" fill="#fff" stroke="none"/></svg></span>About</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="volunteer.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#B8577A;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Join Us</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="contact.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#3A8A82;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Contact Us</span> <span class="nav-arrow">›</span></a></li>
     <li><button class="nav-tab-btn" data-signin><span class="nav-item-left"><span class="nav-item-icon" style="background:#2B2B38;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></span>Sign In</span> <span class="nav-arrow">›</span></button></li>
   </ul>
 </div>
 
-<main class="wrap dx2 no-enter-anim" data-mode="guess">
+<main class="wrap case-shell">
 
-  <!-- Ad space. Paste your ad code (e.g. a Google AdSense ad unit) inside this div. -->
-  <div class="ad-slot ad-slot-top" aria-label="Advertisement">
-    <!-- Dopamine! (AdSense ad unit; the AdSense script itself is loaded in <head>) -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-5461574028492984"
-         data-ad-slot="8827345140"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-
-  <!-- Title row: Diagnosely + date -->
-  <div class="dx2-title">
-    <h1 class="dx2-name">Diagnosely</h1>
-    <span class="dx2-date" id="game-date-today">Loading…</span>
-  </div>
-
-  <!-- Toolbar: AI chat · disorder list · stats · hint · how to play -->
-  <div class="dx2-toolbar" role="toolbar" aria-label="Game tools">
-    <button type="button" class="hamburger-btn dx2-tool dx2-menu" aria-label="Menu" title="Menu"><span></span><span></span><span></span></button>
-    <div class="dx2-tools">
-      <button type="button" class="dx2-tool" id="toolbar-chat-btn" aria-label="Ask the AI tutor" title="AI tutor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h16A2.5 2.5 0 0 1 22.5 6v9.5A2.5 2.5 0 0 1 20 18H10.2L5.6 21.6c-.5.4-1.1 0-1.1-.6V18H4a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 4 3.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M6.5 8h11M6.5 11h11M6.5 14h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      </button>
-      <button type="button" class="dx2-tool" id="toolbar-hints-btn" aria-label="List of disorders" title="List of disorders">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="6" r="1.7" fill="currentColor"/><circle cx="4" cy="12" r="1.7" fill="currentColor"/><circle cx="4" cy="18" r="1.7" fill="currentColor"/><path d="M8.5 6h13M8.5 12h13M8.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
-      </button>
-      <button type="button" class="dx2-tool" id="toolbar-stats-btn" aria-label="Statistics" title="Statistics">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="12" width="5" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="5" width="5" height="17" rx="1" fill="currentColor"/><rect x="16.5" y="9" width="5" height="13" rx="1" fill="currentColor"/></svg>
-      </button>
-      <button type="button" class="dx2-tool dx2-bulb" id="toolbar-bulb-btn" aria-label="Get a hint" title="Get a hint">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8a7.2 7.2 0 0 0-4.3 13c.8.6 1.3 1.5 1.3 2.5v.4h6v-.4c0-1 .5-1.9 1.3-2.5A7.2 7.2 0 0 0 12 1.8z" fill="currentColor"/><rect x="9" y="18.8" width="6" height="1.8" rx=".9" fill="currentColor"/><path d="M10 21.8h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="dx2-badge" id="hint-badge">0</span>
-      </button>
-      <button type="button" class="dx2-tool" id="how-to-play-btn" aria-label="How to play" title="How to play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 8.1a4.4 4.4 0 1 1 6.6 3.8c-1.3.8-2.2 1.6-2.2 3.3v.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="20.4" r="1.9" fill="currentColor"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Kept hidden: the old start screen elements the shared code still writes to -->
-  <div class="start-screen" id="start-screen" style="display:none !important;">
-    <button class="btn" id="start-play-btn">Play</button>
-    <div id="start-meta"></div><div id="case-num-line"></div><div id="case-author-line"></div><div id="streak-label"></div>
-  </div>
-  <div style="display:none;"><span id="case-date"></span><ul id="symptom-log"></ul></div>
-
-  <div id="game-content">
-    <div id="sheet-warning-banner" style="display:none;"></div>
-
-    <!-- Patient case: hint 1 always shown, more only from the light bulb -->
-    <section class="dx2-case" aria-live="polite">
-      <div class="dx2-case-head">
-        <span class="dx2-case-tag">Hints</span><span id="case-number" hidden></span>
-        <span class="dx2-case-count" id="hint-count" hidden></span>
+  <div class="start-screen" id="start-screen">
+    <a class="back-home" href="index.html" style="position:absolute;top:18px;left:20px;margin-bottom:0;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Home
+    </a>
+    <button id="how-to-play-btn" aria-label="How to play" style="position:absolute;top:16px;right:20px;z-index:10;width:38px;height:38px;border-radius:3px;border:1.5px solid var(--rule);background:var(--paper);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+    </button>
+    <div class="start-screen-inner">
+      <div class="start-logo">
+        <img src="daily-case-icon.png" alt="Diagnosely" width="56" height="60" style="object-fit:contain;">
       </div>
-      <ol class="dx2-case-list" id="case-brief"></ol>
-    </section>
-
-    <div class="dx2-cols">
-      <section class="dx2-col dx2-col-q">
-        <h2 class="dx2-col-title">Questions <span class="dx2-pill" id="ask-counter-pill-wrap"><span id="ask-counter-pill">0</span></span></h2>
-        <div class="dx2-qbox" id="assessment-log">
-          <p class="dx-assessment-empty dx2-empty" aria-hidden="true"></p>
-        </div>
-      </section>
-      <section class="dx2-col dx2-col-g">
-        <h2 class="dx2-col-title">Guesses <span class="dx2-pill" id="guesses-left">5 left</span></h2>
-        <div class="dx2-guesses" id="past-guesses"></div>
-      </section>
+      <h1>Diagnosely</h1>
+      <p>A new patient every day. Read the symptoms and name the diagnosis, 5 tries, then the answer is revealed.</p>
+      <div class="start-actions">
+        <button class="btn ghost" data-signin style="flex:none;padding:13px 22px;">Sign in</button>
+        <button class="btn" id="start-play-btn" style="flex:1;">Play today's case →</button>
+      </div>
+      <div class="start-meta" id="start-meta"></div>
+      <div id="case-num-line" style="display:none;font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:8px;letter-spacing:.03em;"></div>
+      <div id="case-author-line" style="display:none;font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:3px;letter-spacing:.03em;"></div>
+      <div id="streak-label" style="font-family:var(--serif-body),sans-serif;font-size:13px;font-weight:600;color:var(--neuro-blue-deep);margin-top:10px;min-height:22px;"></div>
+      <a href="archive.html" style="font-family:var(--serif-body),sans-serif;font-size:12px;color:var(--ink-soft);text-decoration:none;margin-top:16px;letter-spacing:.02em;">View case archive →</a>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--ink-soft);opacity:.7;margin-top:22px;line-height:1.6;max-width:320px;">For education only, not medical advice. Explanations may be AI-generated. <a href="terms.html" style="color:inherit;">Learn more</a></p>
     </div>
+  </div>
 
-    <div id="guess-area">
-      <div class="dx2-bar" id="dx2-bar" data-mode="guess">
-        <button type="button" id="dx-mode-toggle" class="dx2-mode" data-mode="guess" aria-label="Switch between Guess and Ask">
-          <span class="dx2-mode-label">Guess</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="dx2-input-wrap mobile-dx-input-wrap">
-          <input type="text" id="mobile-dx-input" placeholder="Type your diagnosis…" autocomplete="off" enterkeyhint="send">
-          <button type="button" id="mobile-submit-btn" class="dx2-send" aria-label="Submit">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="dx2-ac" id="mobile-autocomplete-list"></div>
+  <div id="game-content" style="display:var(--game-content-display,none);">
+    <div id="sheet-warning-banner" style="display:none;font-family:var(--mono);font-size:12px;color:#7A4F00;background:#FFF8E7;border:1px solid #F5D78E;border-radius:3px;padding:10px 14px;margin-bottom:16px;line-height:1.5;"></div>
+    <div class="case-open">
+      <div class="case-meta">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="case-number" style="font-family:var(--serif-body),sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--neuro-blue-deep);color:#fff;padding:3px 10px;border-radius:5px;"></span>
+          <span id="case-date">Loading...</span>
+        </div>
+        <div class="attempts-dots" id="attempts-dots">
+          <span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
-      <div class="closest-note dx2-note" id="closest-note"></div>
+
+      <div class="case-columns">
+        <div class="diagnosis-col">
+          <p class="col-title">Diagnosis</p>
+          <div class="diagnosis-boxes" id="diagnosis-boxes"></div>
+        </div>
+        <div class="assessment-col">
+          <p class="col-title">Assessment</p>
+          <div class="assessment-lines" id="assessment-lines">
+            <div id="assessment-hints"></div>
+            <div id="assessment-qa"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="guess-area">
+        <div class="unified-row" id="unified-row">
+          <div class="mode-toggle" id="mode-toggle" role="tablist" aria-label="Guess or ask a question">
+            <button type="button" class="mode-btn active" data-mode="guess" role="tab" aria-selected="true">Guess</button>
+            <button type="button" class="mode-btn" data-mode="ask" role="tab" aria-selected="false">Ask</button>
+          </div>
+          <form id="unified-form" autocomplete="off">
+            <div class="autocomplete-list" id="autocomplete-list"></div>
+            <input type="text" id="unified-input" placeholder="Type your diagnosis…" autocomplete="off">
+            <button class="send-btn" type="submit" aria-label="Submit" title="Submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="closest-note" id="closest-note"></div>
+      </div>
+
+      <div id="result-area"></div>
     </div>
 
-    <div id="result-area"></div>
-
-    <p class="dx2-fine">Educational use only, not medical advice.</p>
-  </div>
-
-  <!-- Toolbar modals -->
-  <div class="toolbar-modal-backdrop" id="toolbar-modal-backdrop">
-    <div class="toolbar-modal-panel">
-      <button id="toolbar-modal-close" aria-label="Close" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink-soft);">✕</button>
-      <div id="toolbar-modal-body"></div>
-    </div>
+    <p style="font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:18px;text-align:center;">
+      Educational use only, not medical advice. Assessment answers may be AI-generated.
+    </p>
   </div>
 </main>
-
-
-
-<!-- ===== End screen (after the case is solved or lost) ===== -->
-<div class="dxe" id="dx-end" role="dialog" aria-modal="true" aria-labelledby="dxe-title" hidden>
-  <div class="dxe-page">
-    <button type="button" class="dxe-back" id="dxe-back">Go back <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-
-    <img class="dxe-hearts" src="/menu/end-hearts.png" alt="" width="156" height="110">
-    <h2 class="dxe-title" id="dxe-title">Chicken Dinner!</h2>
-
-    <section class="dxe-block">
-      <h3 class="dxe-label">Statistics</h3>
-      <div class="dxe-stats">
-        <div><b id="dxe-played">0</b><span>Played</span></div>
-        <div><b id="dxe-winpct">0</b><span>Win %</span></div>
-        <div><b id="dxe-streak">0</b><span>Streak</span></div>
-        <div><b id="dxe-best">0</b><span>Highest Streak</span></div>
-      </div>
-    </section>
-
-    <a class="dxe-dx" id="dxe-dx" href="#" target="_blank" rel="noopener">
-      <img src="/menu/end-burst.png" alt="" width="93" height="92">
-      <span>What is <u id="dxe-dx-name">the diagnosis</u>?<small>Read about it on Mayo Clinic ↗</small></span>
-    </a>
-
-    <a class="dxe-outline" href="/volunteer.html#case">Create your own case</a>
-
-    <section class="dxe-block dxe-dist-wrap">
-      <h3 class="dxe-caps">Guess distribution</h3>
-      <div class="dxe-dist" id="dxe-dist"></div>
-    </section>
-
-    <section class="dxe-block" id="dxe-hints-wrap">
-      <h3 class="dxe-sub">Hints</h3>
-      <div class="dxe-row">
-        <div class="dxe-hints" id="dxe-hints"></div>
-        <b class="dxe-num" id="dxe-hints-num">0/0</b>
-      </div>
-    </section>
-
-    <section class="dxe-block">
-      <h3 class="dxe-sub">Questions</h3>
-      <div class="dxe-row">
-        <div class="dxe-qtrack"><div class="dxe-qbar" id="dxe-qbar"></div></div>
-        <b class="dxe-num" id="dxe-q-num">0</b>
-      </div>
-    </section>
-
-    <button type="button" class="dxe-share" id="dxe-share">Copy Results <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h12M10 6l6 6-6 6M20 4v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <p class="dxe-copied" id="dxe-copied" hidden>Results copied. Paste them anywhere!</p>
-    <button type="button" class="dxe-outline dxe-view" id="dxe-view">View Results</button>
-
-    <p class="dxe-next" id="dxe-next"></p>
-
-    <section class="dxe-more">
-      <h3>Play More</h3>
-      <div class="dxe-more-grid">
-        <a class="dxe-card blue" href="/neuroanatomy.html"><img src="/menu/menu-brainer.png" alt=""><span><b>The Brainer</b>Guess the brain region.</span></a>
-        <a class="dxe-card purple" href="/synapse.html"><img src="/menu/menu-synapse.png" alt=""><span><b>The Synapse</b>Connect neuroscience terms.</span></a>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- "Why not?" brain tutor popup -->
-<div class="why-pop" id="why-pop" role="dialog" aria-modal="true" aria-labelledby="why-title" hidden>
-  <div class="why-card">
-    <button type="button" class="why-x" id="why-x" aria-label="Close">✕</button>
-    <div class="why-head">
-      <img class="why-brain" src="/menu/brain-tutor.png" alt="" width="140" height="101">
-      <div class="why-bubble">
-        <p class="why-title" id="why-title"></p>
-        <p class="why-text" id="why-text"></p>
-      </div>
-    </div>
-    <div class="why-log" id="why-log"></div>
-    <form class="why-form" id="why-form" autocomplete="off">
-      <input type="text" id="why-input" placeholder="Ask the brain a follow-up…" enterkeyhint="send">
-      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </form>
-  </div>
-</div>
-
-<!-- How to play: visual popup (opens automatically the first time, and from the ? button) -->
-<div class="dx2-intro" id="dx2-intro" role="dialog" aria-modal="true" aria-labelledby="dx2-intro-title" hidden>
-  <div class="dx2-intro-card">
-    <button type="button" class="dx2-intro-x" id="dx2-intro-x" aria-label="Close">✕</button>
-    <div class="dx2-intro-top">
-      
-      <h2 id="dx2-intro-title">How to play Diagnosely</h2>
-      <p>A new patient walks in every day. Find the diagnosis in 5 guesses.</p>
-    </div>
-    <ol class="dx2-steps">
-      <li class="dx2-step">
-        <div class="dx2-step-art">
-          <div class="mini-case"><span class="mini-tag">Patient</span><span class="mini-line"></span><span class="mini-line short"></span></div>
-        </div>
-        <div><b>1. Read the patient.</b> You start with one clue about the case.</div>
-      </li>
-      <li class="dx2-step">
-        <div class="dx2-step-art">
-          <div class="mini-bar"><span class="mini-mode ask">Ask</span><span class="mini-input">Any fever?</span></div>
-          <div class="mini-answer">Temp 38.4°C</div>
-        </div>
-        <div><b>2. Ask questions.</b> Switch to <b>Ask</b> and question the patient: vitals, exam, labs, history. Asking is free.</div>
-      </li>
-      <li class="dx2-step">
-        <div class="dx2-step-art">
-          <div class="mini-bar"><span class="mini-mode">Guess</span><span class="mini-input">Migraine</span></div>
-          <div class="mini-pills"><span class="bad">✕</span><span class="bad">✕</span><span class="good">✓</span><span></span><span></span></div>
-        </div>
-        <div><b>3. Guess the diagnosis.</b> Switch to <b>Guess</b>. You have 5 tries.</div>
-      </li>
-      <li class="dx2-step">
-        <div class="dx2-step-art"><span class="mini-bulb"><svg viewBox="0 0 24 24"><path d="M12 1.8a7.2 7.2 0 0 0-4.3 13c.8.6 1.3 1.5 1.3 2.5v.4h6v-.4c0-1 .5-1.9 1.3-2.5A7.2 7.2 0 0 0 12 1.8z" fill="currentColor"/><rect x="9" y="18.8" width="6" height="1.8" rx=".9" fill="currentColor"/></svg></span></div>
-        <div><b>4. Stuck? Tap the light bulb</b> for another clue. It glows if you've been stuck for a minute.</div>
-      </li>
-    </ol>
-    <button type="button" class="dx2-intro-go" id="dx2-intro-go">Start playing</button>
-  </div>
-</div>
-
-<button class="chat-fab" id="case-chat-fab" aria-label="Explain this case">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-  </svg>
-  Explain
-</button>
-
-<div class="chat-backdrop" id="case-chat-backdrop">
-  <div class="chat-panel">
-    <div class="chat-head">
-      <h4>Ask about this case</h4>
-      <button class="close" id="case-chat-close" style="position:static;">✕</button>
-    </div>
-    <p style="font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-soft);opacity:.75;padding:8px 20px 0;margin:0;">AI-generated, may be inaccurate. Not medical advice.</p>
-    <div class="chat-body">
-      <div class="chat-log" id="case-chat-log"></div>
-    </div>
-    <form class="chat-ask-row" id="case-chat-form">
-      <input type="text" id="case-chat-input" placeholder="e.g. why does this fit the symptoms?">
-      <button class="btn" type="submit">Ask</button>
-    </form>
-  </div>
-</div>
 
 <footer id="footer-contact">
   <div class="wrap">
@@ -1529,25 +486,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="footer-col">
         <p class="footer-col-title">Games</p>
-        <a href="/diagnosely.html" style="display:flex;align-items:center;gap:6px;"><img src="/daily-case-icon.png" alt="" width="14" height="15" style="object-fit:contain;">Diagnosely</a>
-        <a href="/neuroanatomy.html" style="display:flex;align-items:center;gap:6px;"><img src="/map-brain-icon.png" alt="" width="14" height="14" style="object-fit:contain;">The Brainer</a>
-        <a href="/synapse.html" style="display:flex;align-items:center;gap:6px;"><img src="/synapse-icon.png" alt="" width="14" height="14" style="object-fit:contain;">The Synapse</a>
-        <a href="/archive.html">Case Archive</a>
+        <a href="diagnosely.html" style="display:flex;align-items:center;gap:6px;"><img src="daily-case-icon.png" alt="" width="14" height="15" style="object-fit:contain;">Diagnosely</a>
+        <a href="neuroanatomy.html" style="display:flex;align-items:center;gap:6px;"><img src="map-brain-icon.png" alt="" width="14" height="14" style="object-fit:contain;">The Brainer</a>
+        <a href="synapse.html" style="display:flex;align-items:center;gap:6px;"><img src="synapse-icon.png" alt="" width="14" height="14" style="object-fit:contain;">The Synapse</a>
+        <a href="archive.html">Case Archive</a>
       </div>
 
       <div class="footer-col">
         <p class="footer-col-title">Get Involved</p>
-        <a href="/volunteer.html">Join Us</a>
-        <a href="/volunteer.html#create-a-case">Create a Case</a>
+        <a href="volunteer.html">Join Us</a>
+        <a href="volunteer.html#create-a-case">Create a Case</a>
         <a href="mailto:neurolegames@gmail.com">Contact Us</a>
       </div>
 
       <div class="footer-col">
         <p class="footer-col-title">Learn More</p>
-        <a href="/about.html">About Neurole</a>
-        <a href="/volunteer.html">Volunteer</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Service</a>
+        <a href="about.html">About Neurole</a>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
       </div>
     </div>
 
@@ -1563,7 +520,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
       </a>
     </div>
-    <p class="footer-fine">© 2026 Neurole. Games about your brain. · <a href="/privacy.html" style="color:inherit;">Privacy</a> · <a href="/terms.html" style="color:inherit;">Terms</a></p>
+    <p class="footer-fine">© 2026 Neurole. Games about your brain. · <a href="privacy.html" style="color:inherit;">Privacy</a> · <a href="terms.html" style="color:inherit;">Terms</a></p>
   </div>
 </footer>
 
@@ -1596,7 +553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="rmodal-hero">
-      <div class="rmodal-icon" style="background:var(--paper);"><img src="/daily-case-icon.png" alt="Diagnosely" width="40" height="43" style="object-fit:contain;"></div>
+      <div class="rmodal-icon" style="background:var(--paper);"><img src="daily-case-icon.png" alt="Diagnosely" width="40" height="43" style="object-fit:contain;"></div>
       <h3 id="result-headline-text" class="rmodal-headline"></h3>
       <p id="result-stats-text" class="rmodal-sub"></p>
     </div>
@@ -1656,12 +613,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="rmodal-games">
       <p class="rmodal-section-label">Play Today's Games</p>
       <div class="rmodal-games-grid">
-        <a href="/neuroanatomy.html" class="rmodal-game-card rmodal-game-purple">
-          <img src="/map-brain-icon.png" alt="The Brainer" width="22" height="22" style="object-fit:contain;margin-bottom:10px;">
+        <a href="neuroanatomy.html" class="rmodal-game-card rmodal-game-purple">
+          <img src="map-brain-icon.png" alt="The Brainer" width="22" height="22" style="object-fit:contain;margin-bottom:10px;">
           <div class="rmodal-game-title">The Brainer</div>
           <div class="rmodal-game-sub">Identify regions</div>
         </a>
-        <a href="/archive.html" class="rmodal-game-card rmodal-game-neutral">
+        <a href="archive.html" class="rmodal-game-card rmodal-game-neutral">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--rm-soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5h6v3H9z"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/>
           </svg>
@@ -1675,45 +632,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="/config.js?v=136"></script>
-<script src="/script.js?v=147"></script>
-<script>
-// Menu drawer is attached to the toolbar: it opens from the toolbar row and
-// moves with it as the page scrolls (the toolbar itself sticks at the top).
-(function(){
-  var raf = 0;
-  function placeNav(){
-    raf = 0;
-    var bar = document.querySelector('.dx2-toolbar');
-    if(!bar) return;
-    var r = bar.getBoundingClientRect();
-    var root = document.documentElement.style;
-    root.setProperty('--dx-nav-top', Math.max(0, Math.round(r.top)) + 'px');
-    root.setProperty('--dx-bar-h', Math.round(r.height) + 'px');
-  }
-  function queue(){ if(!raf) raf = requestAnimationFrame(placeNav); }
-  document.addEventListener('click', function(e){
-    if(e.target.closest('.dx2-menu')){
-      placeNav();
-    }
-  }, true);
-  window.addEventListener('resize', queue);
-  window.addEventListener('scroll', queue, {passive:true});
-  document.addEventListener('DOMContentLoaded', function(){
-    placeNav();
-    // Lock the page while the menu is open (the menu still scrolls)
-    var ov = document.getElementById('mobile-nav-overlay');
-    if(!ov) return;
-    new MutationObserver(function(){
-      var open = ov.classList.contains('open');
-      document.documentElement.style.overflow = open ? 'hidden' : '';
-      document.body.style.overflow = open ? 'hidden' : '';
-      document.documentElement.style.overscrollBehavior = open ? 'none' : '';
-    }).observe(ov, {attributes:true, attributeFilter:['class']});
-  });
-})();
-</script>
-
+<script src="config.js?v=136"></script>
+<script src="script.js?v=147"></script>
 <script>
 document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
 document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
@@ -1825,19 +745,6 @@ function getDayIndex(){
   return Math.floor((Date.UTC(ty,tm-1,td)-Date.UTC(ly,lm-1,ld))/(864e5));
 }
 
-// Archive support: ?day=N loads a specific past case instead of today's.
-// Falls back to today's index if the param is missing, invalid, or in the future.
-function getPlayIndex(){
-  const raw = new URLSearchParams(location.search).get('day');
-  if(raw === null) return getDayIndex();
-  const n = parseInt(raw, 10);
-  if(isNaN(n)) return getDayIndex();
-  return Math.max(0, Math.min(n, getDayIndex()));
-}
-function isArchivePlay(){
-  return getPlayIndex() !== getDayIndex();
-}
-
 function startCountdown(elId){
   function tick(){
     const etNow = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
@@ -1866,21 +773,11 @@ async function loadCase(){
     }
     sessionStorage.setItem('neurole_last_play_date', etToday);
   }catch(e){}
-  const playIdx = getPlayIndex();
-  const archiveMode = isArchivePlay();
-  state.loadedIdx = playIdx;
-  state.loadedTodayIdx = getDayIndex();
-  const headerDate = archiveMode
-    ? new Date(dateStrForDayIndex(playIdx) + 'T12:00:00')
-    : new Date();
-  document.getElementById('case-date').textContent =
-    headerDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}) + (archiveMode ? ' · Archive' : '');
-  const gameDateTodayEl = document.getElementById('game-date-today');
-  if(gameDateTodayEl) gameDateTodayEl.textContent = headerDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  const caseNum = playIdx + 1;
+  document.getElementById('case-date').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const caseNum = getDayIndex() + 1;
   state.caseNum = caseNum;
   const caseNumEl = document.getElementById('case-number');
-  if(caseNumEl) caseNumEl.textContent = 'Case #' + caseNum + (archiveMode ? ' · Archive' : '');
+  if(caseNumEl) caseNumEl.textContent = 'Case #' + caseNum;
   let chosen = null;
   try{
     // Load CSV raw, read by column position
@@ -1911,48 +808,20 @@ async function loadCase(){
       allRows = allRows.slice(1);
     }
 
-    const idx = playIdx;
+    const idx = getDayIndex();
     console.log('Neurole: rows:', allRows.length, '| dayIdx:', idx);
     console.log('Neurole: row[0] =', allRows[0]?.slice(0,5));
-
-    // Collect every unique disorder that appears anywhere in the sheet, for
-    // the "all disorders" study reference (independent of which day it is).
-    try{
-      const seen = new Set();
-      const allDisorders = [];
-      allRows.forEach(r => {
-        const name = (r[6]||'').trim();
-        if(name && !seen.has(name.toLowerCase())){
-          seen.add(name.toLowerCase());
-          allDisorders.push(name);
-        }
-      });
-      // Every diagnosis in the sheet becomes a guess option, alongside the built-in list
-      mergeDisorderOptions(allDisorders);
-    }catch(e){ state.allDisorders = NEURO_DISORDERS.slice(); }
 
     if(idx >= 0 && idx < allRows.length){
       const row = allRows[idx];
       // col 0=date(skip), col 1-5=symptoms, col 6=answer, col 7=synonyms, col 8=explanation, col 9=author
-      // col 10-15=optional "ask a question" answers: vitals, exam, history, meds, labs, social
       state.symptoms    = [1,2,3,4,5].map(i => (row[i]||'').trim()).filter(Boolean);
       state.answer      = (row[6]||'').trim();
       state.synonyms    = (row[7]||'').split(/[;,]/).map(s=>s.trim().toLowerCase()).filter(Boolean);
       state.explanation = (row[8]||'').trim();
       state.author      = (row[9]||'').trim();
-      // Optional: column Q = exact Mayo Clinic article link for this diagnosis
-      state.mayoUrl     = /^https?:\/\//.test((row[16]||'').trim()) ? (row[16]||'').trim() : '';
-      state.questionAnswers = {
-        vitals:   (row[10]||'').trim(),
-        exam:     (row[11]||'').trim(),
-        history:  (row[12]||'').trim(),
-        meds:     (row[13]||'').trim(),
-        labs:     (row[14]||'').trim(),
-        social:   (row[15]||'').trim()
-      };
       console.log('Neurole ✓ symptoms:', state.symptoms.length, '| answer:', state.answer);
       if(state.symptoms.length > 0 && state.answer) chosen = true;
-      if(state.answer) mergeDisorderOptions([...(state.allDisorders || []), state.answer]);
     } else {
       console.warn('Neurole: no row for dayIdx', idx, '| rows:', allRows.length);
     }
@@ -1960,8 +829,6 @@ async function loadCase(){
 
   if(!chosen || !state.answer){
     document.getElementById('game-content').style.display='block';
-    document.querySelectorAll('.dx2-case, .dx2-cols, #guess-area').forEach(el => el.style.display='none');
-    ['toolbar-bulb-btn','toolbar-chat-btn'].forEach(id => { const b=document.getElementById(id); if(b) b.disabled=true; });
     document.getElementById('start-screen').style.display='none';
     const area = document.getElementById('result-area');
     if(area) area.innerHTML = `
@@ -1970,38 +837,15 @@ async function loadCase(){
         <h3 style="font-family:var(--serif-body),sans-serif;font-size:28px;margin:0 0 10px;">No case today</h3>
         <p style="font-family:var(--serif-body),sans-serif;color:var(--ink-soft);font-size:15px;line-height:1.7;margin:0 0 6px;">Today's case hasn't been added yet.</p>
         <p id="no-case-countdown" style="font-family:var(--serif-body),sans-serif;font-size:14px;font-weight:700;color:var(--neuro-blue-deep);margin:0 0 24px;"></p>
-        <a class="btn" href="/neuroanatomy.html" style="display:inline-flex;">Try The Brainer →</a>
+        <a class="btn" href="neuroanatomy.html" style="display:inline-flex;">Try The Brainer →</a>
       </div>`;
     startCountdown('no-case-countdown');
     return;
   }
   state.shown = 1;
   renderSymptoms();
-  renderPastGuesses();
-  initAskPanel();
 
-  const savedProgress = loadDailyProgress();
-  if(savedProgress && !state.alreadyCompletedToday){
-    state.guesses = savedProgress.guesses || [];
-    state.attemptsUsed = savedProgress.attemptsUsed || 0;
-    state.shown = savedProgress.shown || 1;
-    questionsAsked = savedProgress.questionsAsked || 0;
-    renderSymptoms();
-    renderPastGuesses();
-    updateAttemptDots();
-    updateAskCounterUI();
-    if(savedProgress.assessmentEntries && savedProgress.assessmentEntries.length){
-      savedProgress.assessmentEntries.forEach(e => renderAssessmentEntry(e.q, e.a, e.ai));
-    }
-  }
-
-  let saved = getSavedDailyCompletion();
-  // Ignore a saved result that belongs to a different case (e.g. saved by an old tab)
-  if(saved && saved.answer && state.answer && normalize(saved.answer) !== normalize(state.answer)){
-    console.warn('Neurole: ignoring saved result for a different case:', saved.answer);
-    try{ localStorage.removeItem(dailyStorageKey()); }catch(e){}
-    saved = null;
-  }
+  const saved = getSavedDailyCompletion();
   state.alreadyCompletedToday = !!saved;
   if(saved){
     // Already played today on this device, prepare the locked result view,
@@ -2011,24 +855,16 @@ async function loadCase(){
     state.author = saved.author;
     state.attemptsUsed = saved.attemptsUsed;
     state.solved = saved.won;
-    state.guesses = saved.guesses || [];
-    const shellDone = document.querySelector('main.dx2'); if(shellDone) shellDone.dataset.mode = 'done';
-    state.hintsUsed = saved.hintsUsed || 0;
-    questionsAsked = saved.questionsAsked || 0;
     state.shown = state.symptoms.length;
     renderSymptoms();
-    renderPastGuesses();
     document.getElementById('guess-area').style.display = 'none';
     const area = document.getElementById('result-area');
     const banner = document.createElement('div');
     banner.className = 'result-banner' + (saved.won ? '' : ' fail');
     banner.innerHTML = saved.won
-      ? `<button type="button" class="dxe-outline dxe-reopen" onclick="openResultPopup(true)">View results</button>`
-      : `<button type="button" class="dxe-outline dxe-reopen" onclick="openResultPopup(false)">View results</button>`;
+      ? `<h4>Correct, it's ${saved.answer}.</h4><p>${saved.explanation}</p>`
+      : `<h4>The diagnosis was ${saved.answer}.</h4><p>${saved.explanation}</p>`;
     area.appendChild(banner);
-    // Coming back to a finished case (back button, reload, revisit) should
-    // land straight on the result popup, not just the inline banner.
-    openResultPopup(saved.won);
   }
 
   updateStartScreen();
@@ -2070,328 +906,26 @@ function updateStartScreen(){
 }
 
 function renderSymptoms(){
-  const list = document.getElementById('case-brief');
-  const total = state.symptoms.length || 0;
-  const shown = Math.min(state.shown || 1, total);
-  const prevCount = list ? list.children.length : 0;
-  if(list){
-    list.innerHTML = '';
-    for(let i=0;i<shown;i++){
-      const li = document.createElement('li');
-      li.innerHTML = (i > 0 ? `<span class="hint-label" aria-label="Hint ${i}">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][i-1] || i}</span>` : '') + escapeHTML(state.symptoms[i]);
-      if(prevCount && i >= prevCount) li.className = 'new';
-      list.appendChild(li);
+  const log = document.getElementById('assessment-hints');
+  if(!log) return;
+  log.innerHTML = '';
+  const total = state.symptoms.length || 5;
+  for(let i=0;i<total;i++){
+    const row = document.createElement('div');
+    if(i < state.shown){
+      row.className = 'assessment-line';
+      row.innerHTML = `<span class="hint-num">Hint ${i+1}</span>${state.symptoms[i]}`;
+    } else {
+      row.className = 'assessment-line locked';
+      row.innerHTML = `<span class="hint-num">Hint ${i+1}</span>Locked, make a guess to reveal this hint`;
     }
+    log.appendChild(row);
   }
-  const remaining = Math.max(0, total - shown);
-  const finished = state.solved || state.attemptsUsed >= 5 || state.alreadyCompletedToday;
-  const countEl = document.getElementById('hint-count');
-  if(countEl) countEl.textContent = finished ? 'All clues shown' : (total > 1 ? `${shown - 1} of ${total - 1} hints used` : '');
-  const badge = document.getElementById('hint-badge');
-  if(badge){ const n = finished ? 0 : remaining; badge.textContent = n; badge.dataset.n = n; }
-  const bulb = document.getElementById('toolbar-bulb-btn');
-  if(bulb){
-    bulb.disabled = finished || remaining === 0;
-    bulb.title = bulb.disabled ? (finished ? 'Case finished' : 'No more hints') : `Get a hint (${remaining} left)`;
-    if(bulb.disabled) bulb.classList.remove('glow');
-  }
-}
-
-function escapeHTML(str){
-  return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-// Light bulb: the only way to reveal more of the case
-function revealHint(){
-  const total = state.symptoms.length;
-  if(state.solved || state.attemptsUsed >= 5 || state.alreadyCompletedToday) return;
-  if((state.shown || 1) >= total) return;
-  state.shown = (state.shown || 1) + 1;
-  if(window.NeuroleSound) window.NeuroleSound.hint();
-  renderSymptoms();
-  saveDailyProgress();
-  const card = document.querySelector('.dx2-case');
-  if(card && card.scrollIntoView) card.scrollIntoView({block:'nearest', behavior:'smooth'});
-}
-
-const ASK_CATEGORIES = {
-  vitals: {
-    label: 'Vitals',
-    keywords: ['vital','blood pressure','bp','heart rate','pulse','temperature','temp','respiratory rate','breathing rate','oxygen','o2 sat','saturation'],
-    example: "What are the patient's vital signs?"
-  },
-  exam: {
-    label: 'Physical Exam',
-    keywords: ['exam','physical','look like','appearance','inspection','palpation','auscultation','findings'],
-    example: 'What did the physical exam show?'
-  },
-  history: {
-    label: 'Past Medical History',
-    keywords: ['medical history','past history','pmh','prior condition','previously diagnosed','chronic condition','surgery','surgical history','preexisting'],
-    example: "What is the patient's past medical history?"
-  },
-  meds: {
-    label: 'Medications',
-    keywords: ['medication','medicine','drug','taking','prescri','dose','dosage','pills'],
-    example: 'What medications has the patient taken?'
-  },
-  labs: {
-    label: 'Labs & Imaging',
-    keywords: ['lab','test result','blood work','imaging','scan','ct','mri','x-ray','xray','ultrasound','ekg','ecg'],
-    example: 'What do the labs or imaging show?'
-  },
-  social: {
-    label: 'Social / Family History',
-    keywords: ['social','family history','smoke','smoking','alcohol','drink','drug use','occupation','job','lives with','travel'],
-    example: "What is the patient's social or family history?"
-  }
-};
-let questionsAsked = 0;
-
-function normalizeQ(s){ return ' ' + s.trim().toLowerCase().replace(/[^a-z0-9 ]/g,' ') + ' '; }
-
-// Score every category against the typed question by counting keyword hits;
-// returns the best-matching category key, or null if nothing matches at all.
-function keywordMatches(norm, kw){
-  const trimmed = kw.trim();
-  // Short keywords (abbreviations like "ct", "bp", "mri") must match as a
-  // whole word, or they false-match inside unrelated words (e.g. "ct" inside
-  // "reactive"). Longer phrases are safe to match as substrings.
-  if(trimmed.length <= 3){
-    const re = new RegExp('(^|[^a-z0-9])' + trimmed.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '([^a-z0-9]|$)');
-    return re.test(norm);
-  }
-  return norm.indexOf(kw) !== -1;
-}
-
-function matchQuestionToCategory(question){
-  const norm = normalizeQ(question);
-  let best = null, bestScore = 0;
-  Object.keys(ASK_CATEGORIES).forEach(key => {
-    const cat = ASK_CATEGORIES[key];
-    let score = 0;
-    cat.keywords.forEach(kw => { if(keywordMatches(norm, kw)) score++; });
-    if(score > bestScore){ bestScore = score; best = key; }
-  });
-  return best;
-}
-
-function buildKnownFactsSummary(){
-  const parts = [];
-  if(state.symptoms && state.symptoms.length){
-    parts.push('Presenting symptoms: ' + state.symptoms.slice(0, state.shown || 1).join('; ') + '.');
-  }
-  const qa = state.questionAnswers || {};
-  Object.keys(ASK_CATEGORIES).forEach(key => {
-    if(qa[key]) parts.push(ASK_CATEGORIES[key].label + ': ' + qa[key]);
-  });
-  return parts.join(' ');
-}
-
-// AI fallback for questions that don't match any pre-written category answer.
-// Constrained to the case's real diagnosis + already-known facts, and
-// explicitly told never to name the diagnosis, so it can't give the game away.
-async function answerFreeTextQuestion(question){
-  const knownFacts = buildKnownFactsSummary();
-  const prompt = `You are simulating a clinical case in an educational diagnostic game called Neurole. The correct diagnosis, which the player is trying to guess, is "${state.answer}". Never say or hint at this diagnosis name in your answer.
-
-Facts already established about this patient: ${knownFacts || 'None yet.'}
-
-A student asked: "${question}"
-
-In 1-2 short sentences, answer as a clinical summary would (e.g. "Labs show...", "The patient reports...", "On exam,..."). Give a confident, clinically realistic answer consistent with an actual case of this diagnosis and with the facts already given above, this is your default. Only if the question is completely unrelated to a clinical assessment (not about symptoms, history, exam, labs, or the patient at all) should you gently redirect instead of answering.`;
-
-  const answer = await askNeuroleAIRaw(prompt);
-  return answer || `Couldn't reach the AI (${askNeuroleAIRaw.lastError || 'unknown error'}). Try asking again.`;
-}
-
-function renderAssessmentEntry(questionText, answerText, isAI){
-  const log = document.getElementById('assessment-log');
-  const empty = log.querySelector('.dx-assessment-empty');
-  if(empty) empty.remove();
-  const entry = document.createElement('div');
-  entry.className = 'dx-assessment-entry';
-  entry.title = questionText;
-  entry.innerHTML = `<span class="dx2-q">${escapeHTML(questionText)}</span><span class="dx-assessment-a${isAI ? ' ai-generated' : ''}">${escapeHTML(answerText)}</span>`;
-  log.appendChild(entry);
-  log.scrollTop = log.scrollHeight;
-}
-
-function updateAskCounterUI(){
-  const pill = document.getElementById('ask-counter-pill');
-  if(pill) pill.textContent = questionsAsked;
-}
-
-function initAskPanel(){
-  questionsAsked = 0;
-  updateAskCounterUI();
-
-  // ---------- Mobile-only: Diagnosis / Assessment panel tabs ----------
-  const mobileTabs = Array.from(document.querySelectorAll('.dx-mobile-tab'));
-  mobileTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      mobileTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const panel = tab.dataset.panel;
-      document.getElementById('dx-panel-diagnosis').classList.toggle('active', panel === 'diagnosis');
-      document.getElementById('dx-panel-assessment').classList.toggle('active', panel === 'assessment');
-    });
-  });
-}
-
-async function submitQuestion(question){
-  const qa = state.questionAnswers || {};
-  if(!question) return;
-  const mobileInput = document.getElementById('mobile-dx-input');
-  if(mobileInput) mobileInput.disabled = true;
-
-  questionsAsked++;
-  updateAskCounterUI();
-
-  const matchedKey = matchQuestionToCategory(question);
-  if(matchedKey && qa[matchedKey]){
-    renderAssessmentEntry(question, qa[matchedKey], false);
-  } else {
-    renderAssessmentEntry(question, 'Thinking…', false);
-    const log = document.getElementById('assessment-log');
-    const pendingEntry = log.lastElementChild;
-    pendingEntry.querySelector('.dx-assessment-a').classList.add('thinking');
-    const answer = await answerFreeTextQuestion(question);
-    const aEl = pendingEntry.querySelector('.dx-assessment-a');
-    aEl.textContent = answer;
-    aEl.classList.remove('thinking');
-    aEl.classList.add('ai-generated');
-    log.scrollTop = log.scrollHeight;
-  }
-  if(mobileInput){ mobileInput.disabled = false; mobileInput.focus(); }
-  saveDailyProgress();
+  const dots = document.querySelectorAll('#attempts-dots span');
+  dots.forEach((d,i) => d.classList.toggle('used', i < state.attemptsUsed));
 }
 
 function normalize(s){ return s.trim().toLowerCase().replace(/[^a-z0-9 ]/g,''); }
-
-// ---------- Toolbar: Statistics / Hints / Questions ----------
-(function(){
-  const backdrop = document.getElementById('toolbar-modal-backdrop');
-  const body = document.getElementById('toolbar-modal-body');
-  const closeBtn = document.getElementById('toolbar-modal-close');
-  if(!backdrop || !body) return;
-
-  function openModal(html){
-    body.innerHTML = html;
-    backdrop.classList.add('open');
-  }
-  closeBtn.addEventListener('click', () => backdrop.classList.remove('open'));
-  backdrop.addEventListener('click', (e) => { if(e.target === backdrop) backdrop.classList.remove('open'); });
-
-  const statsBtn = document.getElementById('toolbar-stats-btn');
-  if(statsBtn) statsBtn.addEventListener('click', () => {
-    const s = getDailyStats();
-    openModal(`
-      <h3>Your Statistics</h3>
-      <div class="toolbar-stats-grid">
-        <div class="toolbar-stat-cell"><div class="toolbar-stat-num">${s.played}</div><div class="toolbar-stat-label">Played</div></div>
-        <div class="toolbar-stat-cell"><div class="toolbar-stat-num">${s.winPct}%</div><div class="toolbar-stat-label">Win %</div></div>
-        <div class="toolbar-stat-cell"><div class="toolbar-stat-num">${s.currentStreak}</div><div class="toolbar-stat-label">Streak</div></div>
-        <div class="toolbar-stat-cell"><div class="toolbar-stat-num">${s.bestStreak}</div><div class="toolbar-stat-label">Best</div></div>
-      </div>
-    `);
-  });
-
-  const hintsBtn = document.getElementById('toolbar-hints-btn');
-  if(hintsBtn) hintsBtn.addEventListener('click', () => {
-    const list = (state.allDisorders && state.allDisorders.length) ? state.allDisorders : NEURO_DISORDERS.slice().sort((a,b)=>a.localeCompare(b));
-    const listHtml = list.length
-      ? '<div class="disorder-list">' + list.map(d =>
-          `<a href="https://www.mayoclinic.org/search/search-results?q=${encodeURIComponent(d)}" target="_blank" rel="noopener" class="disorder-link">${escapeHtml(d)}</a>`
-        ).join('') + '</div>'
-      : '<p style="font-family:\'Inter\',sans-serif;font-size:13.5px;color:var(--ink-soft);">Disorder list unavailable right now.</p>';
-    openModal(`
-      <h3>All Disorders in Diagnosely</h3>
-      ${listHtml}
-    `);
-  });
-
-  const questionsBtn = document.getElementById('toolbar-questions-btn');
-  if(questionsBtn) questionsBtn.addEventListener('click', () => {
-    const items = Object.keys(ASK_CATEGORIES).map(key => {
-      const cat = ASK_CATEGORIES[key];
-      return `<div class="qcat-item"><p class="qcat-item-label">${cat.label}</p><p class="qcat-item-example">"${cat.example}"</p></div>`;
-    }).join('');
-    openModal(`
-      <h3>What can I ask?</h3>
-      <p style="font-family:var(--serif-body),sans-serif;font-size:13px;color:var(--ink-soft);margin:0 0 6px;line-height:1.6;">Ask in your own words in the Assessment panel. These are the topics with pre-written answers, anything else gets an AI-assisted answer.</p>
-      ${items}
-    `);
-  });
-
-  function escapeHtml(s){
-    const d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
-  }
-})();
-
-
-// ---------- Shared Guess/Ask bar: toggle mode + single submit ----------
-(function(){
-  const input = document.getElementById('mobile-dx-input');
-  const modeToggle = document.getElementById('dx-mode-toggle');
-  const submitBtn = document.getElementById('mobile-submit-btn');
-  if(!input || !modeToggle || !submitBtn) return;
-
-  const bar = document.getElementById('dx2-bar');
-  const help = document.getElementById('dx2-mode-help');
-  const shell = document.querySelector('main.dx2');
-  function setMode(mode){
-    modeToggle.dataset.mode = mode;
-    if(bar) bar.dataset.mode = mode;
-    if(shell) shell.dataset.mode = mode;
-    const label = modeToggle.querySelector('.dx2-mode-label');
-    if(label) label.textContent = mode === 'guess' ? 'Guess' : 'Ask';
-    input.placeholder = mode === 'guess' ? 'Type your diagnosis…' : 'Ask the patient a question…';
-    input.setAttribute('aria-label', mode === 'guess' ? 'Your diagnosis' : 'Your question');
-    if(help) help.innerHTML = mode === 'guess'
-      ? 'Guessing: type a diagnosis. Tap <b>Guess</b> to switch to asking questions.'
-      : 'Asking: question the patient, e.g. vitals, exam, labs. Tap <b>Ask</b> to switch to guessing.';
-    submitBtn.setAttribute('aria-label', mode === 'guess' ? 'Submit diagnosis' : 'Ask question');
-    submitBtn.setAttribute('title', mode === 'guess' ? 'Submit diagnosis' : 'Ask question');
-  }
-
-  modeToggle.addEventListener('click', () => {
-    const next = modeToggle.dataset.mode === 'guess' ? 'ask' : 'guess';
-    setMode(next);
-    closeAutocomplete();
-    input.focus();
-  });
-
-  async function submitCurrent(){
-    const val = input.value.trim();
-    if(!val) return;
-    if(window.NeuroleSound) window.NeuroleSound.submit();
-    if(modeToggle.dataset.mode === 'guess'){
-      submitGuess(val);
-      input.value = '';
-    } else {
-      input.value = '';
-      await submitQuestion(val);
-    }
-  }
-
-  submitBtn.addEventListener('click', submitCurrent);
-
-  input.addEventListener('keydown', (e) => {
-    if(e.key !== 'Enter') return;
-    const list = document.getElementById('mobile-autocomplete-list');
-    const hasActiveSuggestion = list && list.classList.contains('open') && list.querySelector('.active');
-    if(hasActiveSuggestion) return;
-    e.preventDefault();
-    submitCurrent();
-  });
-
-  setMode('guess');
-})();
-
-
 
 function checkAnswer(guess){
   if(!guess.trim()) return false;
@@ -2402,19 +936,6 @@ function checkAnswer(guess){
 // If the guess is reasonably close to a DIFFERENT known disorder (not the
 // answer), let the player know what we think they meant, without penalizing
 // the spelling itself.
-// One combined, de-duplicated, A–Z list: built-in disorders + every answer in the sheet.
-// Used for the guess suggestions, typo matching and the disorder-list button.
-function mergeDisorderOptions(sheetNames){
-  const key = n => String(n).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-  const byKey = new Map();
-  NEURO_DISORDERS.forEach(n => { const k = key(n); if(k && !byKey.has(k)) byKey.set(k, n); });
-  (sheetNames || []).forEach(n => { const name = String(n).trim(); const k = key(name); if(k && !byKey.has(k)) byKey.set(k, name); });
-  const merged = [...byKey.values()].sort((a,b) => a.localeCompare(b, undefined, {sensitivity:'base'}));
-  NEURO_DISORDERS.length = 0;
-  merged.forEach(n => NEURO_DISORDERS.push(n));
-  state.allDisorders = merged.slice();
-}
-
 function findClosestKnownDisorder(guess){
   const g = normalize(guess);
   if(!g) return null;
@@ -2427,70 +948,116 @@ function findClosestKnownDisorder(guess){
   return (best && bestDist <= threshold && !fuzzyMatches(guess, state.answer)) ? best : null;
 }
 
-function submitGuess(guess){
+/* ---------- Unified Guess / Ask input, toggle-driven ---------- */
+let inputMode = 'guess';
+let guessLog = []; // {text, correct} — mirrors state.guesses for the Diagnosis boxes
+
+const modeToggle = document.getElementById('mode-toggle');
+modeToggle.addEventListener('click', e => {
+  const btn = e.target.closest('.mode-btn');
+  if(!btn) return;
+  inputMode = btn.dataset.mode;
+  modeToggle.querySelectorAll('.mode-btn').forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+  });
+  const input = document.getElementById('unified-input');
+  input.placeholder = inputMode === 'ask' ? 'Ask a question about this case…' : 'Type your diagnosis…';
+  closeAutocomplete();
+  input.focus();
+});
+
+document.getElementById('unified-form').addEventListener('submit', e => {
+  e.preventDefault();
   if(state.solved) return;
-  if(!guess.trim()) return;
+  const input = document.getElementById('unified-input');
+  const text = input.value;
+  if(!text.trim()) return;
   closeAutocomplete();
 
+  if(inputMode === 'ask'){
+    input.value = '';
+    submitQuestion(text.trim());
+    return;
+  }
+
+  const guess = text;
   const note = document.getElementById('closest-note');
 
   if(checkAnswer(guess)){
-    playWinSound();
     state.solved = true;
-    state.attemptsUsed++;
-    state.guesses.push(guess);
-    renderPastGuesses();
     note.textContent = '';
-    const explBox = document.getElementById('guess-explain');
-    if(explBox) explBox.style.display = 'none';
+    guessLog.push({text: guess, correct: true});
+    renderPastGuesses();
     showResult(true);
   } else {
-    if(window.NeuroleSound) setTimeout(() => window.NeuroleSound.wrong(), 110);
     state.attemptsUsed++;
     state.guesses.push(guess);
+    guessLog.push({text: guess, correct: false});
     renderPastGuesses();
-    saveDailyProgress();
 
     // Update attempt dots
     updateAttemptDots();
 
-    // Shake the shared input bar
-    const guessRow = document.getElementById('dx2-bar');
-    if(guessRow){ guessRow.classList.add('shake'); setTimeout(()=>guessRow.classList.remove('shake'),450); }
+    // Shake the input row
+    const row = document.getElementById('unified-row');
+    if(row){ row.classList.add('shake'); setTimeout(()=>row.classList.remove('shake'),450); }
 
     // Flash the wrong answer prominently
     showWrongFlash(guess);
 
     const closest = findClosestKnownDisorder(guess);
-    note.textContent = (closest && normalize(closest) !== normalize(guess)) ? `Read as: "${closest}", not quite right.` : '';
-
+    note.textContent = closest ? `Read as: "${closest}", not quite right.` : '';
 
     if(state.attemptsUsed >= 5){
       showResult(false);
     } else {
+      state.shown = Math.min(state.shown + 1, state.symptoms.length);
       renderSymptoms();
-      saveDailyProgress();
     }
   }
-}
+  input.value = '';
+});
 
-// Brief, live-generated explanation of what the wrong guess actually is,
-// shown at the bottom of the guess area after each incorrect attempt.
-let guessExplainToken = 0;
-async function showGuessExplanation(guess){
-  const box = document.getElementById('guess-explain');
-  const textEl = document.getElementById('guess-explain-text');
-  if(!box || !textEl) return;
-  const myToken = ++guessExplainToken;
-  box.style.display = 'block';
-  textEl.textContent = 'Thinking…';
-  const explanation = await explainWrongGuess(guess, state.answer);
-  if(myToken !== guessExplainToken) return; // a newer guess has since been made, drop this stale result
-  if(explanation){
-    textEl.textContent = explanation;
+async function submitQuestion(question){
+  const qa = document.getElementById('assessment-qa');
+  const scroller = document.getElementById('assessment-lines');
+  const row = document.createElement('div');
+  row.className = 'assessment-line qa new-reveal';
+  row.innerHTML = `<div class="qa-q">${question}</div><div class="qa-a">Thinking…</div>`;
+  qa.appendChild(row);
+  scroller.scrollTop = scroller.scrollHeight;
+
+  const gameFinished = state.solved || state.attemptsUsed >= 5;
+  const shownSymptoms = state.symptoms.slice(0, state.shown).map((s,i) => `${i+1}. ${s}`).join('\n');
+
+  let prompt;
+  if(gameFinished){
+    prompt = `You are a friendly neuroscience tutor inside an educational game called Neurole.
+The player just finished a diagnostic case. The correct diagnosis was: "${state.answer}".
+Explanation given to the player: "${state.explanation}"
+The player's follow-up question is: "${question}"
+
+The case is over, so you may discuss the diagnosis, symptoms, and reasoning freely. Answer clearly and concisely (2-4 sentences), in plain language for a curious learner who isn't a medical professional.`;
   } else {
-    box.style.display = 'none';
+    prompt = `You are a friendly neuroscience tutor inside an educational diagnostic game called Neurole.
+A player is mid-way through guessing a clinical case and has NOT solved it yet. They have used ${state.attemptsUsed} of 5 guesses so far.
+Symptoms revealed to them so far:
+${shownSymptoms}
+
+The player's question is: "${question}"
+
+CRITICAL RULE: Do NOT reveal, name, confirm, deny, or strongly hint at the specific name of the diagnosis under any circumstances, even if the player asks directly or tries to trick you into confirming a guess. Instead:
+- Help them think through the symptoms they've already seen
+- Explain relevant neuroscience/anatomy/physiology concepts behind the symptoms in general terms
+- Encourage them to consider patterns, without naming or strongly implying the answer
+- If they ask "is it X?" or try to get you to confirm/deny a specific condition, politely decline and redirect them to think about the symptom pattern instead, without confirming or denying anything about X
+Keep your answer to 2-4 sentences, plain language, encouraging tone.`;
   }
+
+  const answerEl = row.querySelector('.qa-a');
+  answerEl.textContent = await askNeuroleAIRaw(prompt) || "I can't reach an AI provider right now, try again in a moment.";
+  scroller.scrollTop = scroller.scrollHeight;
 }
 
 function updateAttemptDots(won){
@@ -2531,44 +1098,20 @@ function showWrongFlash(wrongGuess){
   el._timer = setTimeout(() => { el.style.opacity = '0'; }, 1600);
 }
 
-/* ---------- autocomplete dropdown (diagnosis suggestions on the shared input) ---------- */
-const guessInput = document.getElementById('mobile-dx-input');
-const autoList = document.getElementById('mobile-autocomplete-list');
+/* ---------- autocomplete dropdown (guess mode only) ---------- */
+const guessInput = document.getElementById('unified-input');
+const autoList = document.getElementById('autocomplete-list');
 let activeIndex = -1;
 
 function closeAutocomplete(){
-  if(!autoList) return;
   autoList.classList.remove('open');
   autoList.innerHTML = '';
   activeIndex = -1;
 }
 
-// Best matches first: exact, starts with, a word starts with, then contains.
-// Every typed word must appear (any order), so "disorder panic" still finds "Panic disorder".
-function rankDisorderMatches(val){
-  const clean = t => t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-  const q = clean(val);
-  if(!q) return [];
-  const words = q.split(' ');
-  const scored = [];
-  NEURO_DISORDERS.forEach(name => {
-    const n = clean(name);
-    if(!words.every(w => n.includes(w))) return;
-    let score = 4;
-    if(n === q) score = 0;
-    else if(n.startsWith(q)) score = 1;
-    else if((' ' + n).includes(' ' + words[0])) score = 2;
-    else if(n.includes(q)) score = 3;
-    scored.push([score, name]);
-  });
-  scored.sort((a,b) => a[0] - b[0] || a[1].localeCompare(b[1]));
-  return scored.map(x => x[1]);
-}
-
 function openAutocomplete(matches){
-  if(!autoList) return;
   if(!matches.length){ closeAutocomplete(); return; }
-  autoList.innerHTML = matches.slice(0,40).map(name =>
+  autoList.innerHTML = matches.slice(0,8).map(name =>
     `<div role="option">${name}</div>`
   ).join('');
   autoList.classList.add('open');
@@ -2583,40 +1126,40 @@ function openAutocomplete(matches){
   });
 }
 
-if(guessInput){
-  guessInput.addEventListener('input', () => {
-    const val = guessInput.value.trim().toLowerCase();
-    const modeBtn = document.getElementById('dx-mode-toggle');
-    if(!val || (modeBtn && modeBtn.dataset.mode !== 'guess')){ closeAutocomplete(); return; }
-    openAutocomplete(rankDisorderMatches(val));
-  });
+guessInput.addEventListener('input', () => {
+  if(inputMode !== 'guess'){ closeAutocomplete(); return; }
+  const val = guessInput.value.trim().toLowerCase();
+  if(!val){ closeAutocomplete(); return; }
+  const matches = NEURO_DISORDERS.filter(name => name.toLowerCase().includes(val));
+  openAutocomplete(matches);
+});
 
-  guessInput.addEventListener('keydown', e => {
-    const items = autoList ? Array.from(autoList.children) : [];
-    if(!items.length) return;
-    if(e.key === 'ArrowDown'){
-      e.preventDefault();
-      activeIndex = Math.min(activeIndex + 1, items.length - 1);
-    } else if(e.key === 'ArrowUp'){
-      e.preventDefault();
-      activeIndex = Math.max(activeIndex - 1, 0);
-    } else if(e.key === 'Enter' && activeIndex >= 0){
-      e.preventDefault();
-      guessInput.value = items[activeIndex].textContent;
-      closeAutocomplete();
-      return;
-    } else if(e.key === 'Escape'){
-      closeAutocomplete();
-      return;
-    } else {
-      return;
-    }
-    items.forEach((it,i) => it.classList.toggle('active', i === activeIndex));
-  });
-}
+guessInput.addEventListener('keydown', e => {
+  if(inputMode !== 'guess') return;
+  const items = Array.from(autoList.children);
+  if(!items.length) return;
+  if(e.key === 'ArrowDown'){
+    e.preventDefault();
+    activeIndex = Math.min(activeIndex + 1, items.length - 1);
+  } else if(e.key === 'ArrowUp'){
+    e.preventDefault();
+    activeIndex = Math.max(activeIndex - 1, 0);
+  } else if(e.key === 'Enter' && activeIndex >= 0){
+    e.preventDefault();
+    guessInput.value = items[activeIndex].textContent;
+    closeAutocomplete();
+    return;
+  } else if(e.key === 'Escape'){
+    closeAutocomplete();
+    return;
+  } else {
+    return;
+  }
+  items.forEach((it,i) => it.classList.toggle('active', i === activeIndex));
+});
 
 document.addEventListener('click', e => {
-  if(!e.target.closest('.mobile-dx-input-wrap')) closeAutocomplete();
+  if(!e.target.closest('.unified-row')) closeAutocomplete();
 });
 
 // Brief neuro category labels for common wrong-guess patterns
@@ -2637,54 +1180,44 @@ function getDisorderCategory(guess){
     {label:'Sleep disorder', words:['narcolepsy','sleep apnoea','insomnia','rem','parasom']},
     {label:'Genetic / Developmental', words:['tuberous','neurofibromatosis','rett','fragile','tay','gaucher','niemann']},
   ];
-  // Short words (ms, tia, ocd...) must match as whole words, so "essential" doesn't read as "tia"
-  const hit = w => w.length <= 4 ? new RegExp('(^|[^a-z])' + w + '([^a-z]|$)').test(g) : g.includes(w);
   for(const cat of cats){
-    if(cat.words.some(hit)) return cat.label;
+    if(cat.words.some(w => g.includes(w))) return cat.label;
   }
   return 'Neurological condition';
 }
 
 function renderPastGuesses(){
-  const wrap = document.getElementById('past-guesses');
-  const prev = wrap.children.length ? wrap.querySelectorAll('.dx2-slot.bad, .dx2-slot.good').length : 99;
+  const wrap = document.getElementById('diagnosis-boxes');
+  if(!wrap) return;
   wrap.innerHTML = '';
-  const TOTAL_SLOTS = 5;
-  const finished = state.solved || state.attemptsUsed >= 5;
-  for(let i = 0; i < TOTAL_SLOTS; i++){
-    const slot = document.createElement('div');
-    const guess = state.guesses[i];
-    if(guess){
-      const isWinningSlot = state.solved && i === state.guesses.length - 1;
-      slot.className = 'dx2-slot ' + (isWinningSlot ? 'good' : 'bad') + (i >= prev ? ' pop' : '');
-      slot.innerHTML = `<span class="dx2-slot-text"><span class="dx2-slot-name">${escapeHTML(guess)}</span></span>`
-        + (isWinningSlot ? '' : `<button type="button" class="dx2-why" data-guess="${escapeHTML(guess)}" aria-label="Why isn't it ${escapeHTML(guess)}?" title="Why not?"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.4 9.6a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.1" fill="currentColor"/></svg></button>`);
+  const totalSlots = 5;
+  for(let i=0;i<totalSlots;i++){
+    const box = document.createElement('div');
+    const entry = guessLog[i];
+    if(entry){
+      box.className = 'diagnosis-box filled' + (entry.correct ? ' correct' : '');
+      const cat = entry.correct ? 'Correct' : getDisorderCategory(entry.text);
+      box.innerHTML = `
+        <span class="diagnosis-guess-name">${entry.text}</span>
+        <span class="diagnosis-guess-cat">${cat}</span>
+      `;
     } else {
-      slot.className = 'dx2-slot' + (!finished && i === state.guesses.length ? ' next' : '');
-      slot.innerHTML = `<span class="n">${i+1}</span>`;
+      box.className = 'diagnosis-box';
     }
-    wrap.appendChild(slot);
-  }
-  const left = document.getElementById('guesses-left');
-  if(left){
-    const remaining = Math.max(0, 5 - state.attemptsUsed);
-    left.textContent = state.solved ? 'Solved' : (finished ? 'Out of guesses' : `${remaining} left`);
+    wrap.appendChild(box);
   }
 }
 
 function showResult(won){
   document.getElementById('guess-area').style.display = 'none';
-  const shellEl = document.querySelector('main.dx2'); if(shellEl) shellEl.dataset.mode = 'done';
-  const glowBulb = document.getElementById('toolbar-bulb-btn'); if(glowBulb) glowBulb.classList.remove('glow');
   closeAutocomplete();
   const area = document.getElementById('result-area');
   const banner = document.createElement('div');
   banner.className = 'result-banner' + (won ? '' : ' fail');
   banner.innerHTML = won
-    ? `<button type="button" class="dxe-outline dxe-reopen" onclick="openResultPopup(${won})">View results</button>`
-    : `<button type="button" class="dxe-outline dxe-reopen" onclick="openResultPopup(${won})">View results</button>`;
+    ? `<h4>Correct, it's ${state.answer}.</h4><p>${state.explanation}</p>`
+    : `<h4>The diagnosis was ${state.answer}.</h4><p>${state.explanation}</p>`;
   area.appendChild(banner);
-  state.hintsUsed = Math.max(0, (state.shown || 1) - 1);
   state.shown = state.symptoms.length;
   renderSymptoms();
 
@@ -2693,7 +1226,7 @@ function showResult(won){
     state.attemptsUsed = Math.max(state.attemptsUsed, 1);
     updateAttemptDots(true);
     // Flash the card green briefly
-    const card = document.querySelector('.case-card');
+    const card = document.querySelector('.case-open');
     if(card){ card.classList.add('correct-flash'); setTimeout(()=>card.classList.remove('correct-flash'),600); }
   } else {
     updateAttemptDots(false);
@@ -2705,46 +1238,20 @@ function showResult(won){
 
 // ---------- One play per device per day ----------
 function dailyStorageKey(){
-  // Use the day this page was loaded for, so a tab left open past midnight
-  // can't save yesterday's case under today's date.
-  const idx = (typeof state === 'object' && Number.isInteger(state.loadedIdx)) ? state.loadedIdx : getPlayIndex();
-  return 'neurole_daily_' + dateStrForDayIndex(idx);
+  return 'neurole_daily_' + todayStr();
 }
 
 function saveDailyCompletion(won){
   try{
     localStorage.setItem(dailyStorageKey(), JSON.stringify({
-      won, attemptsUsed: state.attemptsUsed, answer: state.answer, explanation: state.explanation, author: state.author,
-      guesses: state.guesses, shown: state.shown, hintsUsed: state.hintsUsed || 0, questionsAsked: questionsAsked
+      won, attemptsUsed: state.attemptsUsed, answer: state.answer, explanation: state.explanation, author: state.author
     }));
-    localStorage.removeItem(dailyStorageKey() + '_progress');
   }catch(err){ console.warn("Neurole: couldn't save daily completion to localStorage", err.message); }
 }
 
 function getSavedDailyCompletion(){
   try{
     const raw = localStorage.getItem(dailyStorageKey());
-    return raw ? JSON.parse(raw) : null;
-  }catch(err){ return null; }
-}
-
-// ---------- In-progress save: restores guesses/hints/questions if the page is reopened mid-game ----------
-function saveDailyProgress(){
-  try{
-    const assessmentEntries = Array.from(document.querySelectorAll('#assessment-log .dx-assessment-entry')).map(el => ({
-      q: el.title, a: el.querySelector('.dx-assessment-a').textContent,
-      ai: el.querySelector('.dx-assessment-a').classList.contains('ai-generated')
-    }));
-    localStorage.setItem(dailyStorageKey() + '_progress', JSON.stringify({
-      guesses: state.guesses, attemptsUsed: state.attemptsUsed, shown: state.shown,
-      questionsAsked: questionsAsked, assessmentEntries
-    }));
-  }catch(err){}
-}
-
-function loadDailyProgress(){
-  try{
-    const raw = localStorage.getItem(dailyStorageKey() + '_progress');
     return raw ? JSON.parse(raw) : null;
   }catch(err){ return null; }
 }
@@ -2796,126 +1303,111 @@ function getStreak(){
   return { count: getDailyStats().currentStreak };
 }
 
-// Win sound (your level-up clip). Respects the Sound effects switch in Settings.
-const WIN_SOUND = new Audio('/menu/level-up.mp3');
-WIN_SOUND.preload = 'auto';
-function playWinSound(){
-  if(window.NeuroleSound && window.NeuroleSound.isOff()) return;
-  try{
-    WIN_SOUND.currentTime = 0;
-    WIN_SOUND.volume = 0.8;
-    const p = WIN_SOUND.play();
-    if(p && p.catch) p.catch(() => { if(window.NeuroleSound) window.NeuroleSound.correct(); });
-  }catch(e){ if(window.NeuroleSound) window.NeuroleSound.correct(); }
-}
-
-function mayoLinkFor(name){
-  return state.mayoUrl || ('https://www.mayoclinic.org/search/search-results?q=' + encodeURIComponent(name || ''));
-}
-
-let endCountdownStarted = false;
 function openResultPopup(won){
-  const el = id => document.getElementById(id);
-  const stats = getDailyStats();
-  const used = state.attemptsUsed || 0;
+  const headline = document.getElementById('result-headline-text');
+  const stats = document.getElementById('result-stats-text');
+  const grid = document.getElementById('result-grid');
 
-  el('dxe-title').textContent = won ? 'Chicken Dinner!' : 'So close!';
-  document.querySelector('.dxe-hearts').style.display = won ? '' : 'none';
-  el('dxe-played').textContent = stats.played;
-  el('dxe-winpct').textContent = stats.winPct;
-  el('dxe-streak').textContent = stats.currentStreak;
-  el('dxe-best').textContent = stats.bestStreak;
+  headline.textContent = won ? 'Diagnosed.' : 'Not this time.';
+  stats.textContent = won
+    ? `${state.answer}, ${state.attemptsUsed} ${state.attemptsUsed===1?'try':'tries'}`
+    : `The diagnosis was: ${state.answer}`;
 
-  el('dxe-dx-name').textContent = state.answer || 'today\'s diagnosis';
-  el('dxe-dx').href = mayoLinkFor(state.answer);
-
-  // Guess distribution: how many guesses each of your wins took
-  const dist = stats.distribution;
-  const max = Math.max(1, ...dist);
-  el('dxe-dist').innerHTML = dist.map((n, i) => {
-    const today = won && used === i + 1;
-    const pct = n ? Math.max(8, Math.round(n / max * 100)) : 0;
-    return `<div class="dxe-dist-row"><span>${i+1}</span><div class="dxe-dist-bar${today ? ' today' : ''}${n ? '' : ' zero'}" style="width:${n ? pct + '%' : 'auto'}">${n}</div></div>`;
-  }).join('');
-
-  // Hints used in this game
-  const totalHints = Math.max(0, (state.symptoms.length || 1) - 1);
-  const hintsUsed = Math.min(state.hintsUsed || 0, totalHints);
-  el('dxe-hints-wrap').style.display = totalHints ? '' : 'none';
-  el('dxe-hints').innerHTML = Array.from({length: totalHints}, (_, i) => `<i class="${i < hintsUsed ? 'on' : ''}"></i>`).join('');
-  el('dxe-hints-num').textContent = `${hintsUsed}/${totalHints}`;
-
-  // Questions asked in this game (bar fills up to 10)
-  el('dxe-q-num').textContent = questionsAsked;
-  el('dxe-qbar').style.width = '0';
-  requestAnimationFrame(() => { el('dxe-qbar').style.width = Math.min(100, questionsAsked * 10) + '%'; });
-
-  // Next case countdown / back to archive
-  if(isArchivePlay()){
-    el('dxe-next').innerHTML = '<a href="/archive.html">← Back to the archive</a>';
-  } else if(!endCountdownStarted){
-    endCountdownStarted = true;
-    startCountdown('dxe-next');
-  }
-
-  el('dxe-copied').hidden = true;
-  const ov = el('dx-end');
-  ov.hidden = false;
-  ov.scrollTop = 0;
-  ov.classList.remove('show'); void ov.offsetWidth; ov.classList.add('show');
-  document.documentElement.style.overflow = 'hidden';
-
-  // Still count this result toward the all-players numbers
-  try{
-    if(!state._submittedGlobal){
-      state._submittedGlobal = true;
-      submitGlobalDailyResult(dateStrForDayIndex(getPlayIndex()), won ? used : null);
+  const explSection = document.getElementById('result-explanation-section');
+  const explText = document.getElementById('result-explanation-text');
+  const authorLine = document.getElementById('result-author-line');
+  if(explSection && explText){
+    if(state.explanation && state.explanation.trim()){
+      explText.textContent = state.explanation;
+      explSection.style.display = 'block';
+    } else {
+      explSection.style.display = 'none';
     }
-  }catch(e){}
-}
-
-function closeEndScreen(){
-  document.getElementById('dx-end').hidden = true;
-  document.documentElement.style.overflow = '';
-}
-document.getElementById('dxe-back').addEventListener('click', closeEndScreen);
-document.getElementById('dxe-view').addEventListener('click', closeEndScreen);
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && !document.getElementById('dx-end').hidden) closeEndScreen(); });
-
-function buildFullShareText(){
-  const stats = getDailyStats();
-  const won = state.solved;
-  const used = state.attemptsUsed || 0;
-  let grid = '';
-  for(let i = 0; i < 5; i++){
-    if(i < used - (won ? 1 : 0)) grid += '🟥';
-    else if(i === used - 1 && won) grid += '🟩';
-    else grid += '⬜';
   }
-  const totalHints = Math.max(0, (state.symptoms.length || 1) - 1);
-  const hintsUsed = Math.min(state.hintsUsed || 0, totalHints);
-  const date = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'});
-  const dist = stats.distribution.map((n,i) => `${i+1}: ${n}`).join('  ');
-  return [
-    `Neurole Diagnosely, ${date}${isArchivePlay() ? ' (archive)' : ''}`,
-    `${won ? `Solved in ${used}/5` : 'X/5'} ${grid}`,
-    `💡 Hints: ${hintsUsed}/${totalHints}   ❓ Questions: ${questionsAsked}`,
-    `📊 Played ${stats.played} · Win ${stats.winPct}% · Streak ${stats.currentStreak} · Best ${stats.bestStreak}`,
-    `Guesses to win: ${dist}`,
-    'neurole.org/diagnosely.html'
-  ].join('\n');
-}
-document.getElementById('dxe-share').addEventListener('click', () => copyShareText());
-async function copyShareText(){
-  const text = buildFullShareText();
-  try{ await navigator.clipboard.writeText(text); }
-  catch(e){
-    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
-    try{ document.execCommand('copy'); }catch(_){}
-    t.remove();
+  if(authorLine){
+    if(state.author && state.author.trim()){
+      authorLine.textContent = 'By ' + state.author.trim();
+      authorLine.style.display = 'block';
+      if(explSection) explSection.style.display = 'block';
+    } else {
+      authorLine.style.display = 'none';
+    }
   }
-  const c = document.getElementById('dxe-copied'); c.hidden = false;
-  setTimeout(() => { c.hidden = true; }, 3000);
+
+  // Emoji grid
+  const total=5, used=state.attemptsUsed||0;
+  let g='';
+  for(let i=0;i<total;i++){
+    if(i<used-(won?1:0)) g+='🟥';
+    else if(i===used-1&&won) g+='🟩';
+    else g+='⬜';
+  }
+  if(grid){ grid.textContent=g; }
+
+  // Stats row + guess distribution
+  const dailyStats = getDailyStats();
+  const setStat = (id, val) => {
+    const el = document.querySelector('#'+id+' .rmodal-stat-val');
+    if(el) el.textContent = val;
+  };
+  setStat('stat-played', dailyStats.played);
+  setStat('stat-win', dailyStats.winPct + '%');
+  setStat('stat-streak', dailyStats.currentStreak);
+  setStat('stat-maxstreak', dailyStats.bestStreak);
+
+  const labelEl = document.getElementById('result-distribution-label');
+  const distEl = document.getElementById('result-distribution');
+  function renderDistribution(dist, label){
+    if(!distEl) return;
+    if(labelEl) labelEl.textContent = label;
+    const maxCount = Math.max(1, ...dist);
+    distEl.innerHTML = dist.map((count, i) => {
+      const pct = count ? Math.max(10, Math.round((count/maxCount)*100)) : 0;
+      const isThisGame = won && used === i+1;
+      return `
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+          <span style="width:12px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--rm-soft);">${i+1}</span>
+          <div style="flex:1;background:var(--rm-track);border-radius:4px;overflow:hidden;height:18px;">
+            <div style="width:${pct}%;min-width:${count?'22px':'0'};background:${isThisGame?'#8B2635':'var(--rm-soft)'};height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-sizing:border-box;">
+              ${count ? `<span style="font-family:var(--mono);font-size:10.5px;font-weight:700;color:#fff;">${count}</span>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+  renderDistribution(dailyStats.distribution, 'Guess Distribution, Your History');
+
+  startCountdown('next-case-countdown');
+  document.getElementById('result-modal').classList.add('open');
+  renderGoogleSignIn('result-google-container', () => {
+    document.getElementById('result-google-container').innerHTML =
+      `<p class="rmodal-signed">✓ Signed in, streak saved!</p>`;
+  });
+
+  // Contribute this result and swap in the global distribution once it's
+  // back, fire-and-forget, doesn't block the popup opening above.
+  const dateKey = dateStrForDayIndex(getDayIndex());
+  submitGlobalDailyResult(dateKey, won ? used : null);
+  fetchGlobalDailyDistribution(dateKey).then(global => {
+    if(!global || !global.total) return;
+    renderDistribution(global.d, `Guess Distribution, All Players (${global.total.toLocaleString()})`);
+    const compareEl = document.getElementById('result-compare-line');
+    const solved = global.d.reduce((a,b) => a+b, 0);
+    if(compareEl){
+      if(won){
+        const worse = global.d.slice(used).reduce((a,b) => a+b, 0) + global.fail;
+        const pct = Math.round((worse / global.total) * 100);
+        compareEl.textContent = `You solved it in ${used} ${used===1?'try':'tries'}, faster than ${pct}% of today's players.`;
+      } else {
+        const pct = Math.round((solved / global.total) * 100);
+        compareEl.textContent = `${pct}% of today's players solved it, you'll get the next one.`;
+      }
+    }
+    const totalEl = document.getElementById('compare-total-players');
+    const winEl = document.getElementById('compare-win-rate');
+    if(totalEl) totalEl.textContent = global.total.toLocaleString();
+    if(winEl) winEl.textContent = Math.round((solved / global.total) * 100) + '%';
+  });
 }
 
 document.getElementById('result-tab-btn-dist').addEventListener('click', () => {
@@ -2956,11 +1448,10 @@ document.getElementById('share-btn').addEventListener('click', async () => {
     : `X/${total}`;
 
   const today = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'});
-  const hintLine = '💡 ' + (state.hintsUsed || 0) + ' ' + ((state.hintsUsed||0) === 1 ? 'hint' : 'hints');
 
   const shareText = won
-    ? `Neurole Diagnosely, ${today}\n${tries} · ${hintLine}\n\n${grid}\n\nI diagnosed it in ${used} ${used===1?'try':'tries'}. Can you beat that?\nneurole.org/diagnosely.html`
-    : `Neurole Diagnosely, ${today}\n${tries} · ${hintLine}\n\n${grid}\n\nThis one stumped me. Think you can crack it?\nneurole.org/diagnosely.html`;
+    ? `Neurole Diagnosely, ${today}\n${tries}\n\n${grid}\n\nI diagnosed it in ${used} ${used===1?'try':'tries'}. Can you beat that?\nneurole.org/diagnosely.html`
+    : `Neurole Diagnosely, ${today}\n${tries}\n\n${grid}\n\nThis one stumped me. Think you can crack it?\nneurole.org/diagnosely.html`;
 
   const shareBtn = document.getElementById('share-btn');
   try{
@@ -2975,77 +1466,102 @@ document.getElementById('share-btn').addEventListener('click', async () => {
   }catch(err){}
 });
 
-// start-play-btn is unreachable on this page (start screen is never shown here),
-// left as a no-op safety fallback in case it's ever revealed.
 document.getElementById('start-play-btn').addEventListener('click', () => {
-  document.getElementById('start-screen').style.display = 'none';
-  document.getElementById('game-content').style.display = 'block';
+  window.location.href = 'play/diagnosely.html';
 });
 
-loadCase();
+// Lightweight landing check, no sheet fetch needed here, just today's local completion status.
+state.alreadyCompletedToday = !!getSavedDailyCompletion();
+state.caseNum = getDayIndex() + 1; // pure date math, doesn't need the sheet
+const savedForByline = getSavedDailyCompletion();
+if(savedForByline && savedForByline.author) state.author = savedForByline.author;
+updateStartScreen();
 
-/* ---------- AI chat modal ---------- */
-document.getElementById('case-chat-fab').addEventListener('click', () => {
-  document.getElementById('case-chat-backdrop').classList.add('open');
-});
-document.getElementById('case-chat-close').addEventListener('click', () => {
-  document.getElementById('case-chat-backdrop').classList.remove('open');
-});
-document.getElementById('case-chat-backdrop').addEventListener('click', (e) => {
-  if(e.target.id === 'case-chat-backdrop') e.currentTarget.classList.remove('open');
-});
+// Fill in the "By [author]" byline in the background without delaying the
+// page, the landing page intentionally skips the full sheet fetch for
+// speed, so this fetches just enough to read today's author column.
+(async function loadByline(){
+  if(state.author) return; // already have it from a saved completion above
+  try{
+    let csvText = null;
+    try{
+      const age = Date.now() - (parseInt(sessionStorage.getItem('neurole_csv_time')||'0'));
+      if(age < 1800000) csvText = sessionStorage.getItem('neurole_csv_cache');
+    }catch(e){}
+    if(!csvText){
+      const res = await fetch(window.NEUROLE_CONFIG.DAILY_CASE_SHEET_CSV + '&_cb=' + Date.now(), {cache:'no-store'});
+      if(!res.ok) return;
+      csvText = await res.text();
+      try{
+        sessionStorage.setItem('neurole_csv_cache', csvText);
+        sessionStorage.setItem('neurole_csv_time', String(Date.now()));
+      }catch(e){}
+    }
+    let allRows = parseCSV(csvText).filter(r => r.some(c => c.trim()));
+    const col0 = (allRows[0]?.[0]||'').trim();
+    const col1 = (allRows[0]?.[1]||'').trim();
+    const isDataRow = /^\d+$/.test(col0) || /^\d{4}-/.test(col0) || /^\d{4}-/.test(col1);
+    if(!isDataRow && allRows.length > 1) allRows = allRows.slice(1);
+    const idx = getDayIndex();
+    if(idx >= 0 && idx < allRows.length){
+      state.author = (allRows[idx][9]||'').trim();
+      updateStartScreen();
+    }
+  }catch(e){ console.warn('Neurole: could not load byline', e.message); }
+})();
 
-document.getElementById('case-chat-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const input = document.getElementById('case-chat-input');
-  const question = input.value.trim();
-  if(!question) return;
-  const log = document.getElementById('case-chat-log');
-
-  const userMsg = document.createElement('div');
-  userMsg.className = 'chat-msg user';
-  userMsg.textContent = question;
-  log.appendChild(userMsg);
-  input.value = '';
-
-  const aiMsg = document.createElement('div');
-  aiMsg.className = 'chat-msg ai';
-  aiMsg.textContent = 'Thinking…';
-  log.appendChild(aiMsg);
-  log.scrollTop = log.scrollHeight;
-
-  const gameFinished = state.solved || state.attemptsUsed >= 5;
-  const shownSymptoms = state.symptoms.slice(0, state.shown).map((s,i) => `${i+1}. ${s}`).join('\n');
-
-  let prompt;
-  if(gameFinished){
-    prompt = `You are a friendly neuroscience tutor inside an educational game called Neurole.
-The player just finished a diagnostic case. The correct diagnosis was: "${state.answer}".
-Explanation given to the player: "${state.explanation}"
-The player's follow-up question is: "${question}"
-
-The case is over, so you may discuss the diagnosis, symptoms, and reasoning freely. Answer clearly and concisely (2-4 sentences), in plain language for a curious learner who isn't a medical professional.`;
-  } else {
-    prompt = `You are a friendly neuroscience tutor inside an educational diagnostic game called Neurole.
-A player is mid-way through guessing a clinical case and has NOT solved it yet. They have used ${state.attemptsUsed} of 5 guesses so far.
-Symptoms revealed to them so far:
-${shownSymptoms}
-
-The player's question is: "${question}"
-
-CRITICAL RULE: Do NOT reveal, name, confirm, deny, or strongly hint at the specific name of the diagnosis under any circumstances, even if the player asks directly or tries to trick you into confirming a guess. Instead:
-- Help them think through the symptoms they've already seen
-- Explain relevant neuroscience/anatomy/physiology concepts behind the symptoms in general terms
-- Encourage them to consider patterns, without naming or strongly implying the answer
-- If they ask "is it X?" or try to get you to confirm/deny a specific condition, politely decline and redirect them to think about the symptom pattern instead, without confirming or denying anything about X
-Keep your answer to 2-4 sentences, plain language, encouraging tone.`;
-  }
-
-  aiMsg.textContent = await askNeuroleAIRaw(prompt) || "I can't reach an AI provider right now, try again in a moment.";
-});
+/* Assessment Q&A now lives inline (see submitQuestion() above), replacing the old floating chat modal. */
 </script>
 <!-- Subscribe modal -->
-
+<!-- How to Play slide-out panel -->
+<div class="htp-backdrop" id="htp-backdrop">
+  <div class="htp-panel" id="htp-panel">
+    <button class="htp-close" id="htp-close" aria-label="Close">✕</button>
+    <div class="htp-brand"><img src="daily-case-icon.png" alt="" width="24" height="26" style="object-fit:contain;"><span>Diagnosely</span></div>
+    <div class="htp-section">
+      <p class="htp-section-title">How to Play</p>
+      <p class="htp-line">A new patient case appears every morning.</p>
+      <p class="htp-line">Read the symptoms and type your diagnosis.</p>
+      <p class="htp-line">You get five tries, each wrong guess reveals one more symptom to help narrow it down.</p>
+    </div>
+    <div class="htp-section">
+      <p class="htp-section-title">Tips</p>
+      <p class="htp-line">Use the AI tutor after a wrong guess to understand why it wasn't the answer.</p>
+      <p class="htp-line">Come back tomorrow for the next case..</p>
+    </div>
+  </div>
+</div>
+<style>
+.htp-backdrop{position:fixed;inset:0;background:transparent;pointer-events:none;z-index:199;display:none;opacity:0;transition:opacity .3s ease;}
+.htp-backdrop .htp-panel{pointer-events:auto;}
+.htp-backdrop.open{display:block;opacity:1;}
+.htp-panel{
+  position:fixed;top:0;right:0;bottom:0;width:100%;max-width:380px;
+  background:var(--paper);z-index:200;
+  transform:translateX(24px);opacity:0;pointer-events:none;
+  transition:opacity .32s ease, transform .38s cubic-bezier(.22,.9,.32,1);
+  overflow-y:auto;padding:26px 26px 40px;
+}
+.htp-backdrop.open .htp-panel{transform:translateX(0);opacity:1;pointer-events:auto;}
+.htp-close{position:absolute;top:18px;right:18px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink-soft);}
+.htp-brand{display:flex;align-items:center;gap:10px;margin:6px 0 26px;}
+.htp-brand span{font-family:var(--serif-body),sans-serif;font-size:20px;font-weight:700;color:var(--ink);}
+.htp-section{margin-bottom:24px;}
+.htp-section-title{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px;}
+.htp-line{font-family:var(--serif-body),sans-serif;font-size:14px;line-height:1.65;color:var(--ink);margin:0 0 8px;}
+@media(prefers-reduced-motion: reduce){.htp-panel{transition:opacity .15s ease !important;transform:none !important;}}
+</style>
+<script>
+(function(){
+  var btn = document.getElementById('how-to-play-btn');
+  var backdrop = document.getElementById('htp-backdrop');
+  var close = document.getElementById('htp-close');
+  if(!btn || !backdrop) return;
+  btn.addEventListener('click', function(){ backdrop.classList.add('open'); });
+  close.addEventListener('click', function(){ backdrop.classList.remove('open'); });
+  backdrop.addEventListener('click', function(e){ if(e.target === backdrop) backdrop.classList.remove('open'); });
+})();
+</script>
 
 <div id="reminder-signup-modal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="sub-card">
@@ -3085,202 +1601,6 @@ Keep your answer to 2-4 sentences, plain language, encouraging tone.`;
       else{btn.textContent='Continue';btn.disabled=false;}
     }).catch(function(){btn.textContent='Continue';btn.disabled=false;});
   });
-})();
-</script>
-
-<script>
-/* ---------- New toolbar: AI chat, hint bulb (+ idle glow), how-to-play popup ---------- */
-(function(){
-  const chatBtn = document.getElementById('toolbar-chat-btn');
-  if(chatBtn) chatBtn.addEventListener('click', () => {
-    document.getElementById('case-chat-backdrop').classList.add('open');
-    setTimeout(() => { const i = document.getElementById('case-chat-input'); if(i) i.focus(); }, 50);
-  });
-
-  const bulb = document.getElementById('toolbar-bulb-btn');
-  if(bulb) bulb.addEventListener('click', () => { bulb.classList.remove('glow'); revealHint(); restartIdle(); });
-
-  // Glow the bulb after 60 seconds with no taps or typing
-  const IDLE_MS = 60000;
-  let idleTimer = null;
-  function canGlow(){
-    return bulb && !bulb.disabled && !state.solved && state.attemptsUsed < 5 && !state.alreadyCompletedToday
-      && document.getElementById('dx2-intro').hidden;
-  }
-  function restartIdle(){
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { if(canGlow()) bulb.classList.add('glow'); }, IDLE_MS);
-  }
-  ['pointerdown','keydown','input'].forEach(ev => document.addEventListener(ev, (e) => {
-    if(bulb && e.target !== bulb && !bulb.contains(e.target)) bulb.classList.remove('glow');
-    restartIdle();
-  }, {passive:true}));
-  document.addEventListener('visibilitychange', () => { if(!document.hidden) restartIdle(); });
-
-  // How to play popup
-  const intro = document.getElementById('dx2-intro');
-  const SEEN_KEY = 'neurole_dx_intro_seen';
-  function openIntro(){
-    intro.hidden = false;
-    intro.classList.remove('show'); void intro.offsetWidth; intro.classList.add('show');
-    clearTimeout(idleTimer);
-    setTimeout(() => document.getElementById('dx2-intro-go').focus(), 50);
-  }
-  function closeIntro(){
-    intro.hidden = true;
-    try{ localStorage.setItem(SEEN_KEY, '1'); }catch(e){}
-    restartIdle();
-    if(!state.solved && state.attemptsUsed < 5){ const i = document.getElementById('mobile-dx-input'); if(i && window.matchMedia('(min-width:700px)').matches) i.focus(); }
-  }
-  document.getElementById('how-to-play-btn').addEventListener('click', openIntro);
-  document.getElementById('dx2-intro-go').addEventListener('click', closeIntro);
-  document.getElementById('dx2-intro-x').addEventListener('click', closeIntro);
-  intro.addEventListener('click', e => { if(e.target === intro) closeIntro(); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !intro.hidden) closeIntro(); });
-
-  // Show the instructions on every load (including refreshes), unless today's case is already done
-  const doneToday = (() => { try{ return !!localStorage.getItem(dailyStorageKey()); }catch(e){ return false; } })();
-  if(doneToday) restartIdle(); else openIntro();
-})();
-</script>
-
-<script>
-/* ---------- "Why?" on wrong guesses: brain tutor explains and chats ---------- */
-(function(){
-  const pop = document.getElementById('why-pop');
-  const titleEl = document.getElementById('why-title');
-  const textEl = document.getElementById('why-text');
-  const log = document.getElementById('why-log');
-  const form = document.getElementById('why-form');
-  const input = document.getElementById('why-input');
-  const cache = {};       // guess -> first explanation
-  const threads = {};     // guess -> [{who, text}]
-  let current = null;
-
-  function addMsg(who, text){
-    const d = document.createElement('div');
-    d.className = 'why-msg ' + who;
-    d.textContent = text;
-    log.appendChild(d);
-    log.scrollTop = log.scrollHeight;
-    return d;
-  }
-
-  async function open(guess){
-    current = guess;
-    titleEl.textContent = `Why isn't it ${guess}?`;
-    log.innerHTML = '';
-    (threads[guess] || []).forEach(m => addMsg(m.who, m.text));
-    pop.hidden = false;
-    pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show');
-    if(cache[guess]){ textEl.classList.remove('thinking'); textEl.textContent = cache[guess]; return; }
-    textEl.textContent = 'Thinking'; textEl.classList.add('thinking');
-    const expl = await explainWrongGuess(guess, state.answer);
-    const text = expl || "I couldn't reach my brain cells just now. Try again in a moment.";
-    if(expl) cache[guess] = text;
-    if(current === guess){ textEl.classList.remove('thinking'); textEl.textContent = text; }
-  }
-  function close(){ pop.hidden = true; current = null; }
-
-  document.getElementById('past-guesses').addEventListener('click', e => {
-    const b = e.target.closest('.dx2-why');
-    if(b) open(b.dataset.guess);
-  });
-  document.getElementById('why-x').addEventListener('click', close);
-  pop.addEventListener('click', e => { if(e.target === pop) close(); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !pop.hidden) close(); });
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const q = input.value.trim();
-    if(!q || !current) return;
-    const guess = current;
-    input.value = '';
-    threads[guess] = threads[guess] || [];
-    threads[guess].push({who:'me', text:q});
-    addMsg('me', q);
-    const pending = addMsg('bot', 'Thinking…');
-    const finished = state.solved || state.attemptsUsed >= 5;
-    const history = threads[guess].slice(-6).map(m => (m.who === 'me' ? 'Student: ' : 'Tutor: ') + m.text).join('\n');
-    const prompt = `You are Neuro, a friendly cartoon-brain tutor in an educational diagnosis game called Neurole.
-The student guessed "${guess}" for today's case, and that guess was wrong. ${finished ? `The case is over; the correct diagnosis was "${state.answer}", so you may discuss it openly.` : `The correct diagnosis is "${state.answer}". The case is NOT finished: never name, confirm, deny or strongly hint at the correct diagnosis, even if asked directly.`}
-Clues revealed so far: ${state.symptoms.slice(0, state.shown || 1).join(' ')}
-Your first explanation to them was: "${cache[guess] || ''}"
-Conversation so far:
-${history}
-
-Reply to the student's last message in 1-3 short, plain-language sentences. Focus on what ${guess} is and why it doesn't fit this patient.`;
-    const reply = await askNeuroleAIRaw(prompt);
-    const text = reply || "I couldn't reach my brain cells just now. Try again in a moment.";
-    pending.textContent = text;
-    threads[guess].push({who:'bot', text});
-  });
-})();
-</script>
-
-<script>
-/* ---------- New case at midnight (Eastern) even if the tab stays open ---------- */
-(function(){
-  if(new URLSearchParams(location.search).get('day') !== null) return; // archive games stay put
-  function checkNewDay(){
-    if(Number.isInteger(state.loadedTodayIdx) && getDayIndex() !== state.loadedTodayIdx){
-      try{
-        sessionStorage.removeItem('neurole_csv_cache');
-        sessionStorage.removeItem('neurole_csv_time');
-      }catch(e){}
-      location.reload();
-    }
-  }
-  setInterval(checkNewDay, 30000);
-  document.addEventListener('visibilitychange', () => { if(!document.hidden) checkNewDay(); });
-  window.addEventListener('focus', checkNewDay);
-  window.addEventListener('pageshow', checkNewDay);
-})();
-</script>
-
-<style id="nl-popup-fade">
-/* Popups fade out slowly when closed (any way: X, back, outside click, Escape) */
-@keyframes nlPopFadeOut{from{opacity:1;}to{opacity:0;}}
-:root body .nl-closing.nl-closing{animation:nlPopFadeOut .5s ease forwards !important;pointer-events:none !important;}
-@media (prefers-reduced-motion: reduce){:root body .nl-closing.nl-closing{animation-duration:.15s !important;}}
-</style>
-<script>
-// Fade every Diagnosely popup out slowly when it closes, however it is closed.
-// Popups close either by gaining the "hidden" attribute or by losing the
-// "open" class; this keeps them on screen for a moment and fades them out.
-(function(){
-  const POPUPS = ['#toolbar-modal-backdrop', '#dx-end', '#why-pop', '#dx2-intro', '#case-chat-backdrop',
-                  '#signin-modal', '#result-modal', '#reminder-signup-modal'];
-  const FADE_MS = 500;
-  function isShown(el){ return el.hasAttribute('hidden') ? false : (el.dataset.nlMode === 'class' ? el.classList.contains('open') : true); }
-  function watch(el){
-    const mode = el.hasAttribute('hidden') || el.classList.contains('why-pop') || el.classList.contains('dxe') || el.classList.contains('dx2-intro') ? 'hidden' : 'class';
-    el.dataset.nlMode = mode;
-    let wasShown = isShown(el), lastDisplay = '', timer = null;
-    function remember(){ const d = getComputedStyle(el).display; if(d && d !== 'none') lastDisplay = d; }
-    if(wasShown) remember();
-    function finish(){
-      clearTimeout(timer); timer = null;
-      el.classList.remove('nl-closing');
-      el.style.removeProperty('display');
-    }
-    new MutationObserver(function(){
-      const shown = isShown(el);
-      if(shown === wasShown) return;
-      wasShown = shown;
-      if(shown){                         // opened (again): cancel any fade in progress
-        finish();
-        requestAnimationFrame(remember);
-      } else if(lastDisplay){           // just closed: keep it visible and fade it out
-        el.style.setProperty('display', lastDisplay, 'important');
-        el.classList.add('nl-closing');
-        clearTimeout(timer);
-        timer = setTimeout(finish, FADE_MS + 50);
-      }
-    }).observe(el, { attributes: true, attributeFilter: ['hidden', 'class'] });
-  }
-  function init(){ POPUPS.forEach(function(sel){ const el = document.querySelector(sel); if(el) watch(el); }); }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>

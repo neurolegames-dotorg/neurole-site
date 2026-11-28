@@ -232,26 +232,30 @@ async function loadArchive(){
     const text = await res.text();
     let rows = parseCSV(text).filter(r => r.some(c => c.trim()));
 
-    // Skip header if first cell isn't a date
-    const c0 = (rows[0]?.[0]||'').trim();
-    if(!/^\d{4}-/.test(c0) && rows.length > 1) rows = rows.slice(1);
-
-    // Only show cases up to today
+    // Each case is shown on the date in column A (year-month-day, e.g. 2026-11-28).
+    // List every case dated today or earlier, newest first.
+    const norm = raw => {
+      const v = String(raw || '').trim();
+      let m = v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+      if(m) return m[1] + '-' + m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0');
+      m = v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+      if(m) return m[3] + '-' + m[1].padStart(2,'0') + '-' + m[2].padStart(2,'0');
+      return '';
+    };
+    const todayStr = new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
     const [ly,lm,ld] = LAUNCH.split('-').map(Number);
-    const etToday = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
-    const todayUTC = Date.UTC(etToday.getFullYear(),etToday.getMonth(),etToday.getDate());
-    const launchUTC = Date.UTC(ly,lm-1,ld);
-    const daysElapsed = Math.floor((todayUTC - launchUTC) / 864e5);
-    const published = rows.slice(0, daysElapsed + 1).reverse(); // newest first
-
+    const daysSinceLaunch = ymd => { const [y,mo,d] = ymd.split('-').map(Number); return Math.round((Date.UTC(y,mo-1,d) - Date.UTC(ly,lm-1,ld)) / 864e5); };
+    const seen = new Set();
+    const published = rows
+      .map(r => norm(r[0]))
+      .filter(d => d && d <= todayStr && !seen.has(d) && seen.add(d))
+      .sort().reverse();   // newest first
     if(!published.length){ grid.innerHTML = '<div class="loading-state">No cases published yet.</div>'; return; }
 
-    grid.innerHTML = published.map((row, i) => {
-      const caseNum = published.length - i;
-      const dayIdx = caseNum - 1;
-      const dateRaw = (row[0]||'').trim();
-      const dateDisplay = dateRaw ? new Date(dateRaw + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
-      return `<a class="archive-card" href="play/diagnosely.html?day=${dayIdx}">
+    grid.innerHTML = published.map(date => {
+      const caseNum = daysSinceLaunch(date) + 1;
+      const dateDisplay = new Date(date + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+      return `<a class="archive-card" href="play/diagnosely.html?date=${date}">
         <div class="case-num-badge">Case #${caseNum}</div>
         <div class="archive-date">${dateDisplay}</div>
         <div class="archive-arrow">Play →</div>

@@ -84,10 +84,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .masthead .hamburger-btn span{background:#fff !important;}
 
 /* ---------- purple hero ---------- */
-.jp-hero{background:var(--jp-purple);color:var(--jp-yellow);padding:34px 0 0;position:relative;}
+.jp-hero{background:var(--jp-purple);color:var(--jp-yellow);padding:clamp(48px,6vw,84px) 0 0;position:relative;}
 .jp-hero h1{font-size:clamp(42px,7vw,66px);line-height:1;color:var(--jp-yellow);}
 .jp-hero-rule{height:2px;background:#E5D58F;max-width:600px;margin:14px 0 0;opacity:.9;}
-.jp-tabs{display:flex;flex-wrap:wrap;gap:8px 46px;margin:18px 0 0;padding:0 0 10px;}
+.jp-tabs{display:flex;flex-wrap:wrap;gap:8px 46px;margin:18px 0 0;padding:0 0 4px;}
 .jp-tab{position:relative;background:none;border:0;padding:0 0 12px;cursor:pointer;color:#fff;
   font:700 clamp(17px,2.2vw,22px)/1.2 var(--jp-body);}
 @media (max-width:560px){.jp-tabs{gap:8px 20px;flex-wrap:nowrap;}.jp-tab{font-size:15px;white-space:nowrap;}}
@@ -99,13 +99,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .jp-tabs:hover .jp-tab.active:not(:hover)::after{visibility:hidden;}
 .jp-tab:focus-visible{outline:2px dashed var(--jp-yellow);outline-offset:4px;}
 /* halftone dots fading into the cream */
-.jp-dots{position:relative;height:clamp(190px,24vw,330px);background:var(--jp-cream);margin-top:-1px;}
+.jp-dots{position:relative;height:clamp(150px,18vw,250px);background:var(--jp-cream);margin-top:-1px;}
 .jp-dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 
 /* ---------- cream section ---------- */
-.jp-cream{background:var(--jp-cream);padding:0 0 40px;border-bottom:1px solid #BDBDBD;}
+.jp-cream{background:var(--jp-cream);padding:24px 0 40px;border-bottom:1px solid #BDBDBD;}
 .jp-h2{color:var(--jp-purple);font-size:clamp(26px,3.2vw,32px);line-height:1.1;}
-.jp-mission p{font:400 clamp(19px,2.4vw,24px)/1.45 var(--jp-body);max-width:760px;margin:10px 0 0;}
+.jp-mission .jp-h2{font-size:clamp(32px,4.2vw,44px);}
+.jp-mission p{font:400 clamp(20px,2.6vw,27px)/1.45 var(--jp-body);max-width:860px;margin:12px 0 0;}
 
 .jp-review{display:grid;grid-template-columns:auto minmax(0,600px);justify-content:start;align-items:start;gap:20px 40px;margin:70px 0 0;}
 .jp-review h2{font-size:clamp(34px,4.6vw,50px);line-height:1;color:var(--jp-purple);margin-top:16px;}
@@ -593,19 +594,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = PURPLE;
       const p = w < 700 ? 6 : 7.5;          // dot spacing
-      const maxR = p * 0.56;                // big enough that full dots merge into solid colour
+      const maxR = p * 0.46;                // dots start just touching, so the fade begins straight away
       // where the dots fade out: a wavy line made of a few overlapping waves
-      const edge = x => h * (0.42 + 0.12 * Math.sin(x / 210 + 1.3) + 0.06 * Math.sin(x / 101 + 0.4) + 0.03 * Math.sin(x / 47 + 2.1));
-      const band = h * 0.78;
-      ctx.fillRect(0, 0, w, h * 0.06);
+      const edge = () => h * 0.48;          // straight, even fade across the page
+      const band = h * 0.96;
+
       for(let j = 0, y = 0; y < h + p; j++, y = j * p / 2){
         const off = (j % 2) * p / 2;
         for(let x = -p + off; x < w + p; x += p){
           const e = edge(x);
-          let d = 1 - smooth(e - band * 0.5, e + band * 0.5, y);
-          d *= 1 - smooth(h * 0.86, h * 1.0, y);           // nothing at the very bottom
-          if(y < h * 0.06) d = 1;
-          const r = maxR * Math.sqrt(d);
+          let d = 1 - Math.min(1, Math.max(0, y / (h * 0.96)));   // even, straight fade from top to bottom
+          const r = maxR * Math.pow(d, 0.85);
           if(r < 0.3) continue;
           ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
         }

@@ -718,7 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function getTheme(){
     const current = document.documentElement.dataset.theme;
     if(current === 'light' || current === 'dark') return current;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'light';   // light mode by default (no longer follows the device setting)
   }
 
   function applyTheme(theme, persist){
@@ -753,10 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTheme(getTheme(), false);
 
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-    const syncSystemTheme = event => {
-      try{ if(localStorage.getItem(storageKey)) return; }catch(e){}
-      applyTheme(event.matches ? 'dark' : 'light', false);
-    };
+    const syncSystemTheme = () => {};   // stay in light mode when the device switches to dark
     if(systemTheme.addEventListener) systemTheme.addEventListener('change', syncSystemTheme);
     else systemTheme.addListener(syncSystemTheme);
 

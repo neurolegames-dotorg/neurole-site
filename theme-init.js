@@ -1,7 +1,7 @@
 /* Runs in the <head> of every page, before anything is drawn.
  * Stops the white flash when moving between pages or refreshing:
- *  - sets light/dark straight away (following the device setting), so a
- *    dark page never starts out white
+ *  - starts every page in light mode straight away (dark only if the visitor
+ *    chose it before), so nothing switches colour after loading
  *  - paints the page background colour immediately
  *  - turns off colour transitions while the page loads, so nothing fades
  *    from white to dark
@@ -10,10 +10,10 @@
 (function(){
   var root = document.documentElement;
   try{
-    if(root.dataset.theme !== 'light' && root.dataset.theme !== 'dark'){
-      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = dark ? 'dark' : 'light';
-    }
+    // Light mode by default. Dark only if someone deliberately chose it before.
+    var saved = null;
+    try{ saved = localStorage.getItem('neurole_theme'); }catch(e){}
+    root.dataset.theme = saved === 'dark' ? 'dark' : 'light';
   }catch(e){}
 
   root.classList.add('nl-no-anim');
@@ -21,7 +21,8 @@
   var css =
     '@view-transition{navigation:auto;}' +
     '::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;}' +
-    'html{background:#FCFBF8;}' +
+    'html{background:#FCFBF8;color-scheme:light;}' +
+    'html[data-theme="dark"]{color-scheme:dark;}' +
     'html[data-theme="dark"]{background:#111217;}' +
     'html.nl-no-anim,html.nl-no-anim *{transition:none !important;}' +
     /* the page content used to fade in from invisible, which looked like a blank flash */

@@ -45,7 +45,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="canonical" href="https://neurole.org/volunteer.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Join Neurole</title>
-<script src="theme-init.js?v=125"></script><meta name="color-scheme" content="light dark">
+<script src="theme-init.js?v=126"></script><meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css?v=185">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -103,12 +103,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .jp-dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 
 /* ---------- cream section ---------- */
-.jp-cream{background:var(--jp-cream);padding:24px 0 40px;border-bottom:1px solid #BDBDBD;}
+.jp-cream{background:var(--jp-cream);padding:0 0 100px;border-bottom:1px solid #BDBDBD;}
 .jp-h2{color:var(--jp-purple);font-size:clamp(26px,3.2vw,32px);line-height:1.1;}
 .jp-mission .jp-h2{font-size:clamp(32px,4.2vw,44px);}
+.jp-mission{margin-top:-28px;position:relative;}
 .jp-mission p{font:400 clamp(20px,2.6vw,27px)/1.45 var(--jp-body);max-width:860px;margin:12px 0 0;}
 
-.jp-review{display:grid;grid-template-columns:auto minmax(0,600px);justify-content:start;align-items:start;gap:20px 40px;margin:70px 0 0;}
+.jp-review{display:grid;grid-template-columns:auto minmax(0,600px);justify-content:start;align-items:start;gap:20px 40px;margin:120px 0 0;}
 .jp-review h2{font-size:clamp(34px,4.6vw,50px);line-height:1;color:var(--jp-purple);margin-top:16px;}
 .jp-stars{display:flex;gap:2px;margin-top:14px;}
 .jp-star{background:none;border:0;padding:0;cursor:pointer;width:84px;height:84px;color:#fded9d;transition:transform .12s ease,color .12s ease;}
@@ -131,22 +132,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width:560px){.jp-star{width:58px;height:58px;}.jp-review-form input,.jp-pill{height:46px;}.jp-pill{font-size:22px;}.jp-review-form input{font-size:18px;}}
 
 /* team scroller */
-.jp-team{margin-top:56px;}
+.jp-team{margin-top:120px;}
 .jp-team-head{display:flex;align-items:center;justify-content:space-between;}
 .jp-arrows{display:flex;gap:8px;}
 .jp-arrow{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--jp-purple);background:none;color:var(--jp-purple);cursor:pointer;display:flex;align-items:center;justify-content:center;}
 .jp-arrow:hover{background:var(--jp-purple);color:#fff;}
 .jp-arrow svg{width:18px;height:18px;}
-.jp-scroller{display:flex;align-items:flex-start;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 12px 18px 2px;margin:0 -44px 0 0;scrollbar-width:thin;scrollbar-color:#D8CFC0 transparent;-webkit-overflow-scrolling:touch;}
-.jp-card{display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;flex:0 0 152px;scroll-snap-align:start;background:#fff;border:0;padding:0;text-align:left;cursor:pointer;box-shadow:7px 7px 0 #ECE6D6;transition:transform .15s ease,box-shadow .15s ease;}
+.jp-scroller{display:flex;align-items:flex-start;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 12px 18px 2px;margin:0 -44px 0 0;scrollbar-width:thin;scrollbar-color:#D8CFC0 transparent;-webkit-overflow-scrolling:touch;}
+.jp-card{display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;flex:0 0 210px;scroll-snap-align:start;background:#fff;border:0;padding:0;text-align:left;cursor:pointer;box-shadow:7px 7px 0 #ECE6D6;transition:transform .15s ease,box-shadow .15s ease;}
 .jp-card:hover,.jp-card:focus-visible{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #E3D9C1;}
 .jp-card:focus-visible{outline:2px solid var(--jp-purple);outline-offset:3px;}
-.jp-photo{display:block;width:152px;height:145px;background:#C7C7CB;overflow:hidden;}
+.jp-photo{display:block;width:210px;height:205px;background:#C7C7CB;overflow:hidden;}
 .jp-photo img{width:100%;height:100%;object-fit:cover;display:block;}
 .jp-photo svg{width:100%;height:100%;display:block;}
-.jp-card-info{display:block;padding:8px 6px 9px;}
-.jp-card-name{display:block;font:700 12.5px/1.2 var(--jp-body);color:#111;}
-.jp-card-role{display:block;font:400 12px/1.25 var(--jp-body);color:#333;margin-top:1px;}
+.jp-card-info{display:block;padding:11px 10px 13px;}
+.jp-card-name{display:block;font:700 15.5px/1.25 var(--jp-body);color:#111;}
+.jp-card-role{display:block;font:400 14px/1.3 var(--jp-body);color:#333;margin-top:1px;}
 
 /* member popup */
 .jp-modal{position:fixed;inset:0;z-index:10050;background:rgba(40,36,38,.72);display:flex;align-items:center;justify-content:center;padding:24px;}
@@ -165,9 +166,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .jp-modal-photo{max-width:220px;}
 }
 
+/* ---------- partners ---------- */
+.jp-partners{background:var(--jp-cream);padding:90px 0 120px;}
+.jp-partners .jp-h2{font-size:clamp(30px,4vw,40px);}
+.jp-partner-row{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px;margin-top:40px;}
+.jp-partner{display:block;line-height:0;transition:transform .15s ease,box-shadow .15s ease;}
+.jp-partner:hover,.jp-partner:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12);}
+.jp-partner:focus-visible{outline:3px solid var(--jp-purple);outline-offset:4px;}
+.jp-partner img{display:block;height:auto;}
+.jp-partner.neuroseed img{width:200px;}
+.jp-partner.neurokidz img{width:200px;}
+.jp-partner.nyno img{width:300px;}
+@media (max-width:600px){.jp-partner-row{gap:28px;justify-content:center;}.jp-partner.neuroseed img,.jp-partner.neurokidz img{width:150px;}.jp-partner.nyno img{width:260px;}}
+
 /* ---------- accordions ---------- */
 .jp-acc{border-bottom:1px solid #BDBDBD;background:#fff;}
-.jp-acc-head{display:block;width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:26px 0;color:inherit;transition:background .15s ease;}
+.jp-acc-head{display:block;width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:34px 0;color:inherit;transition:background .15s ease;}
 .jp-acc-head:hover,.jp-acc-head:focus-visible{background:#FFF6D4;}
 .jp-acc-head:focus-visible{outline:none;}
 .jp-acc-head .jp-wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;}
@@ -176,7 +190,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .jp-acc-sub{display:block;margin:6px 0 0;font:400 clamp(16px,2vw,19.5px)/1.35 var(--jp-body);color:#222;}
 .jp-chev{width:40px;height:40px;flex:0 0 auto;color:#444;transition:transform .25s ease;transform:rotate(180deg);}
 .jp-acc.open .jp-chev{transform:none;}
-.jp-acc-panel{padding:40px 0 80px;}
+.jp-acc-panel{padding:56px 0 110px;}
 .jp-acc-panel[hidden]{display:none;}
 
 /* form card */
@@ -403,6 +417,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- ===== Partners ===== -->
+  <section class="jp-partners" id="partners">
+    <div class="jp-wrap">
+      <h2 class="jp-h2">Our Partners</h2>
+      <div class="jp-partner-row">
+        <a class="jp-partner neuroseed" href="https://www.the-neuroseed-foundation.org/" target="_blank" rel="noopener"><img src="/partner-neuroseed.jpg" alt="The NeuroSeed Foundation" width="200" height="200" loading="lazy"></a>
+        <a class="jp-partner neurokidz" href="https://www.theneurokidz.org/" target="_blank" rel="noopener"><img src="/partner-neurokidz.jpg" alt="The NeuroKidz" width="200" height="200" loading="lazy"></a>
+        <a class="jp-partner nyno" href="https://site-fqaj4imft.godaddysites.com/nyno" target="_blank" rel="noopener"><img src="/partner-nyno.jpg" alt="NYNO, National Youth Neuroscience Organization" width="300" height="123" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
   <!-- Team member popup -->
   <div class="jp-modal" id="jp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="jp-modal-name">
     <div class="jp-modal-card">
@@ -488,7 +514,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="config.js?v=136"></script>
-<script src="script.js?v=146"></script>
+<script src="script.js?v=147"></script>
 <script>
   document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
   document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
@@ -529,7 +555,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       bio: "" }
   ];
 
-  const SILHOUETTE = '<svg viewBox="0 0 152 145" aria-hidden="true"><rect width="152" height="145" fill="#C7C7CB"/><circle cx="76" cy="54" r="27" fill="#EFEFEF"/><path d="M22 145c0-34 24-52 54-52s54 18 54 52z" fill="#EFEFEF"/></svg>';
+  const SILHOUETTE = '<svg viewBox="0 0 152 145" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="152" height="145" fill="#C7C7CB"/><circle cx="76" cy="54" r="27" fill="#EFEFEF"/><path d="M22 145c0-34 24-52 54-52s54 18 54 52z" fill="#EFEFEF"/></svg>';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const photoHTML = m => m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">' : SILHOUETTE;
 

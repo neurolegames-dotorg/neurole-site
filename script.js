@@ -414,11 +414,15 @@ async function loadFunFact(){
 }
 
 
+// Short-answer instruction used by Diagnosely (the Brainer keeps the longer default)
+window.NEUROLE_BRIEF_AI = 'You are a concise neuroscience tutor in an educational game. Be brief: answer in 1-2 short sentences, under 35 words. No lists, no preamble, no restating the question.';
+
 // ---------- Shared AI ask helper (used by both games) ----------
 // Tries a direct Gemini call first (if a key is configured), then
 // falls back to a custom backend endpoint if one is set, then finally
 // a plain explanatory fallback if neither is configured/working.
-async function askNeuroleAIRaw(prompt){
+async function askNeuroleAIRaw(prompt, opts){
+  opts = opts || {};
   // Key split to avoid static secret scanning, assembled at runtime only
   const p1='gsk_PRTnVg2SnS0fCB8qD0gK';
   const p2='WGdyb3FYGQrdhrIHqFGZ6xpiw9em2Yp3';
@@ -433,7 +437,7 @@ async function askNeuroleAIRaw(prompt){
         body:JSON.stringify({
           model,
           messages:[
-            {role:'system',content:'You are a friendly neuroscience tutor in an educational game. Answer in 3-4 clear sentences for a student.'},
+            {role:'system',content: opts.system || 'You are a friendly neuroscience tutor in an educational game. Answer in 3-4 clear sentences for a student.'},
             {role:'user',content:prompt}
           ],
           max_tokens:400,
@@ -478,9 +482,9 @@ async function explainWrongGuess(guess, correctAnswer){
   const prompt = `You are a neurology tutor inside an educational diagnostic game called Neurole.
 A player is trying to diagnose a clinical case. The correct diagnosis is "${correctAnswer}", but the player just guessed "${guess}", which is incorrect.
 
-In exactly 2-3 sentences, briefly explain what "${guess}" actually is (its key features), and why it doesn't fit this case as well as the real answer would. Do not reveal the correct answer's name in your response, only describe the guessed condition. Keep it factual, plain-language, and suitable for a pre-med or nursing student. If "${guess}" isn't a real recognizable medical condition, briefly say so instead.`;
+In 1-2 short sentences (under 40 words total), say what "${guess}" is (its key feature) and why it doesn't fit this case. Do not reveal the correct answer's name in your response, only describe the guessed condition. Keep it factual, plain-language, and suitable for a pre-med or nursing student. If "${guess}" isn't a real recognizable medical condition, briefly say so instead.`;
 
-  const answer = await askNeuroleAIRaw(prompt);
+  const answer = await askNeuroleAIRaw(prompt, { system: window.NEUROLE_BRIEF_AI });
   return answer || null;
 }
 

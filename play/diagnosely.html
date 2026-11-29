@@ -273,11 +273,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     cursor:default;
   }
   .dx-assessment-a{margin:0;}
-  .dx-assessment-a.ai-generated::after{
-    content:'AI';display:inline-block;margin-left:7px;font-family:var(--mono);font-size:8.5px;
-    font-weight:700;letter-spacing:.05em;color:var(--ink-soft);
-    background:var(--paper-deep);padding:2px 6px;border-radius:5px;vertical-align:middle;
-  }
+  /* No "AI" tag after answers; the disclaimer under the game covers it */
+  .dx-assessment-a.ai-generated::after{content:none;display:none;}
 
   #guess-area{position:relative;z-index:65;}
 
@@ -1330,7 +1327,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div id="result-area"></div>
 
-    <p class="dx2-fine">Educational use only, not medical advice.</p>
+    <p class="dx2-fine">Educational use only, not medical advice. Some patient answers and explanations are AI-generated and may be inaccurate.</p>
   </div>
 
   <!-- Toolbar modals -->
@@ -1646,7 +1643,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="/config.js?v=136"></script>
-<script src="/script.js?v=147"></script>
+<script src="/script.js?v=148"></script>
 <script>
 // Menu drawer is attached to the toolbar: it opens from the toolbar row and
 // moves with it as the page scrolls (the toolbar itself sticks at the top).
@@ -2194,9 +2191,9 @@ Facts already established about this patient: ${knownFacts || 'None yet.'}
 
 A student asked: "${question}"
 
-In 1-2 short sentences, answer as a clinical summary would (e.g. "Labs show...", "The patient reports...", "On exam,..."). Give a confident, clinically realistic answer consistent with an actual case of this diagnosis and with the facts already given above, this is your default. Only if the question is completely unrelated to a clinical assessment (not about symptoms, history, exam, labs, or the patient at all) should you gently redirect instead of answering.`;
+In ONE short sentence (under 20 words), answer as a clinical summary would (e.g. "Labs show...", "The patient reports...", "On exam,..."). Give a confident, clinically realistic answer consistent with an actual case of this diagnosis and with the facts already given above, this is your default. Only if the question is completely unrelated to a clinical assessment (not about symptoms, history, exam, labs, or the patient at all) should you gently redirect instead of answering.`;
 
-  const answer = await askNeuroleAIRaw(prompt);
+  const answer = await askNeuroleAIRaw(prompt, { system: window.NEUROLE_BRIEF_AI });
   return answer || `Couldn't reach the AI (${askNeuroleAIRaw.lastError || 'unknown error'}). Try asking again.`;
 }
 
@@ -3019,7 +3016,7 @@ The player just finished a diagnostic case. The correct diagnosis was: "${state.
 Explanation given to the player: "${state.explanation}"
 The player's follow-up question is: "${question}"
 
-The case is over, so you may discuss the diagnosis, symptoms, and reasoning freely. Answer clearly and concisely (2-4 sentences), in plain language for a curious learner who isn't a medical professional.`;
+The case is over, so you may discuss the diagnosis, symptoms, and reasoning freely. Answer in 1-2 short sentences (under 40 words), in plain language for a curious learner who isn't a medical professional.`;
   } else {
     prompt = `You are a friendly neuroscience tutor inside an educational diagnostic game called Neurole.
 A player is mid-way through guessing a clinical case and has NOT solved it yet. They have used ${state.attemptsUsed} of 5 guesses so far.
@@ -3033,10 +3030,10 @@ CRITICAL RULE: Do NOT reveal, name, confirm, deny, or strongly hint at the speci
 - Explain relevant neuroscience/anatomy/physiology concepts behind the symptoms in general terms
 - Encourage them to consider patterns, without naming or strongly implying the answer
 - If they ask "is it X?" or try to get you to confirm/deny a specific condition, politely decline and redirect them to think about the symptom pattern instead, without confirming or denying anything about X
-Keep your answer to 2-4 sentences, plain language, encouraging tone.`;
+Keep your answer to 1-2 short sentences (under 40 words), plain language, encouraging tone.`;
   }
 
-  aiMsg.textContent = await askNeuroleAIRaw(prompt) || "I can't reach an AI provider right now, try again in a moment.";
+  aiMsg.textContent = await askNeuroleAIRaw(prompt, { system: window.NEUROLE_BRIEF_AI }) || "I can't reach an AI provider right now, try again in a moment.";
 });
 </script>
 <!-- Subscribe modal -->
@@ -3204,8 +3201,8 @@ Your first explanation to them was: "${cache[guess] || ''}"
 Conversation so far:
 ${history}
 
-Reply to the student's last message in 1-3 short, plain-language sentences. Focus on what ${guess} is and why it doesn't fit this patient.`;
-    const reply = await askNeuroleAIRaw(prompt);
+Reply to the student's last message in 1-2 short, plain-language sentences (under 35 words). Focus on what ${guess} is and why it doesn't fit this patient.`;
+    const reply = await askNeuroleAIRaw(prompt, { system: window.NEUROLE_BRIEF_AI });
     const text = reply || "I couldn't reach my brain cells just now. Try again in a moment.";
     pending.textContent = text;
     threads[guess].push({who:'bot', text});

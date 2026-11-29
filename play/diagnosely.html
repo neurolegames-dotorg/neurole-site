@@ -273,7 +273,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     cursor:default;
   }
   .dx-assessment-a{margin:0;}
-  /* No "AI" tag after answers; the disclaimer under the game covers it */
+  /* Page background */
+:root:not([data-theme="dark"]){--paper:#FFFFFF;}
+:root:not([data-theme="dark"]) body,:root:not([data-theme="dark"]){background:#FFFFFF !important;}
+.dx2{--dx-bg:#FFFFFF;}
+:root[data-theme="dark"] .dx2{--dx-bg:#1A1920;}
+
+/* No "AI" tag after answers; the disclaimer under the game covers it */
   .dx-assessment-a.ai-generated::after{content:none;display:none;}
 
   #guess-area{position:relative;z-index:65;}
@@ -645,7 +651,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 .dx2-badge[data-n="0"]{display:none;}
 /* Idle glow on the hint bulb */
-.dx2-bulb.glow{color:#E0A100;animation:dxGlow 1.6s ease-in-out infinite;}
+.dx2-bulb.glow{color:#F5B400 !important;animation:none !important;background:none !important;box-shadow:none !important;}
 @keyframes dxGlow{
   0%,100%{background:rgba(255,200,40,.10);box-shadow:0 0 0 0 rgba(255,190,0,.0);}
   50%{background:rgba(255,200,40,.28);box-shadow:0 0 18px 4px rgba(255,190,0,.55);}
@@ -1101,7 +1107,7 @@ html,body{overflow-x:clip;}
 .mini-pills span{width:18px;height:14px;border:1.5px solid #555;border-radius:6px;font:700 9px/11px 'Outfit',sans-serif;text-align:center;background:#fff;}
 .mini-pills .bad{background:#FBE4E4;border-color:#C94545;color:#C94545;}
 .mini-pills .good{background:#DDF5E3;border-color:#2E9A57;color:#2E9A57;}
-.mini-bulb{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#E0A100;animation:dxGlow 1.6s ease-in-out infinite;}
+.mini-bulb{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F5B400;animation:none;}
 .mini-bulb svg{width:28px;height:28px;}
 .dx2-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:16px 0 4px;font-size:13px;color:#5A5A5A;}
 :root[data-theme="dark"] .dx2-legend{color:#B5B1BD;}
@@ -1114,7 +1120,7 @@ html,body{overflow-x:clip;}
 :root[data-theme="dark"] .dx2-intro-go{background:#F2F0F5;color:#151515;}
 @media (prefers-reduced-motion: reduce){
   .dx2 *, .dx2-intro, .dx2-intro *{animation:none !important;}
-  .dx2-bulb.glow{background:rgba(255,200,40,.3);}
+
 }
 /* ===== Dark mode: deeper, darker colours ===== */
 :root[data-theme="dark"] .dxe{background:#141318;}
@@ -1141,7 +1147,7 @@ html,body{overflow-x:clip;}
   --dx-bad:#33191C;--dx-bad-line:#B35A5A;--dx-good:#16301F;--dx-good-line:#3E9A5D;--dx-tint:#1F1E25;}
 :root[data-theme="dark"] .dx2-why{color:#E08A8A;box-shadow:0 0 0 1.5px #B35A5A inset;}
 :root[data-theme="dark"] .dx2-badge{background:#B38600;color:#1A1400;}
-:root[data-theme="dark"] .dx2-bulb.glow{color:#D9A100;}
+:root[data-theme="dark"] .dx2-bulb.glow{color:#F5B400 !important;}
 :root[data-theme="dark"] .dx2-send{background:#CFCBD6;color:#141318;}
 :root[data-theme="dark"] .dx2-ac{background:#1D1C22;}
 /* how-to popup example pictures */
@@ -1454,7 +1460,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </li>
       <li class="dx2-step">
         <div class="dx2-step-art"><span class="mini-bulb"><svg viewBox="0 0 24 24"><path d="M12 1.8a7.2 7.2 0 0 0-4.3 13c.8.6 1.3 1.5 1.3 2.5v.4h6v-.4c0-1 .5-1.9 1.3-2.5A7.2 7.2 0 0 0 12 1.8z" fill="currentColor"/><rect x="9" y="18.8" width="6" height="1.8" rx=".9" fill="currentColor"/></svg></span></div>
-        <div><b>4. Stuck? Tap the light bulb</b> for another clue. It glows if you've been stuck for a minute.</div>
+        <div><b>4. Stuck? Tap the light bulb</b> for another clue. It turns yellow if you've been stuck for a minute.</div>
       </li>
     </ol>
     <button type="button" class="dx2-intro-go" id="dx2-intro-go">Start playing</button>
@@ -2437,7 +2443,7 @@ function submitGuess(guess){
     if(explBox) explBox.style.display = 'none';
     showResult(true);
   } else {
-    if(window.NeuroleSound) setTimeout(() => window.NeuroleSound.wrong(), 110);
+    playWrongSound();
     state.attemptsUsed++;
     state.guesses.push(guess);
     renderPastGuesses();
@@ -2450,8 +2456,6 @@ function submitGuess(guess){
     const guessRow = document.getElementById('dx2-bar');
     if(guessRow){ guessRow.classList.add('shake'); setTimeout(()=>guessRow.classList.remove('shake'),450); }
 
-    // Flash the wrong answer prominently
-    showWrongFlash(guess);
 
     const closest = findClosestKnownDisorder(guess);
     note.textContent = (closest && normalize(closest) !== normalize(guess)) ? `Read as: "${closest}", not quite right.` : '';
@@ -2788,6 +2792,19 @@ function getStreak(){
   return { count: getDailyStats().currentStreak };
 }
 
+// Wrong-guess sound (your error clip). Respects the Sound effects switch in Settings.
+const WRONG_SOUND = new Audio('/menu/wrong.mp3');
+WRONG_SOUND.preload = 'auto';
+function playWrongSound(){
+  if(window.NeuroleSound && window.NeuroleSound.isOff()) return;
+  try{
+    WRONG_SOUND.currentTime = 0;
+    WRONG_SOUND.volume = 0.8;
+    const p = WRONG_SOUND.play();
+    if(p && p.catch) p.catch(() => {});
+  }catch(e){}
+}
+
 // Win sound (your level-up clip). Respects the Sound effects switch in Settings.
 const WIN_SOUND = new Audio('/menu/level-up.mp3');
 WIN_SOUND.preload = 'auto';
@@ -3116,13 +3133,13 @@ Keep your answer to 1-2 short sentences (under 40 words), plain language, encour
     intro.hidden = false;
     intro.classList.remove('show'); void intro.offsetWidth; intro.classList.add('show');
     clearTimeout(idleTimer);
-    setTimeout(() => document.getElementById('dx2-intro-go').focus(), 50);
+    setTimeout(() => document.getElementById('dx2-intro-go').focus({preventScroll:true}), 50);
   }
   function closeIntro(){
     intro.hidden = true;
     try{ localStorage.setItem(SEEN_KEY, '1'); }catch(e){}
     restartIdle();
-    if(!state.solved && state.attemptsUsed < 5){ const i = document.getElementById('mobile-dx-input'); if(i && window.matchMedia('(min-width:700px)').matches) i.focus(); }
+    if(!state.solved && state.attemptsUsed < 5){ const i = document.getElementById('mobile-dx-input'); if(i && window.matchMedia('(min-width:700px)').matches) i.focus({preventScroll:true}); }
   }
   document.getElementById('how-to-play-btn').addEventListener('click', openIntro);
   document.getElementById('dx2-intro-go').addEventListener('click', closeIntro);

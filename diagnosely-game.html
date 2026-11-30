@@ -620,15 +620,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ====== LOOK SETTINGS: change these to restyle the game ======
      --dx-lw      line width of the text box, Questions box and guess outlines
      --dx-r       corner rounding of the text box, buttons and Questions box
-     --dx-outline colour of the guess outlines                              */
+     Guess box colours (--slot-empty, --slot-line, --slot-bad, --slot-good)
+     and the flip time (--dx-flip) are in the "Diagnosely fonts" styles. */
   --dx-lw:1px;
   --dx-r:3px;
-  --dx-outline:#151515;
   max-width:760px;margin:0 auto;padding:clamp(14px,3vw,26px) clamp(14px,4vw,28px) 70px;
   color:var(--dx-ink);font-family:'Outfit',system-ui,sans-serif;
 }
 :root[data-theme="dark"] .dx2{
-  --dx-outline:#8A8794;
   --dx-ink:#F2F0F5; --dx-soft:#B5B1BD; --dx-line:#8A8794; --dx-rule:#3C3A44; --dx-bg:#1A1920; --dx-tint:#22212A;
   --dx-guess:#1F3B5C; --dx-guess-ink:#D6E8FF; --dx-ask:#352A5C; --dx-ask-ink:#E4DCFF;
   --dx-bad:#3A1F22; --dx-bad-line:#E07575; --dx-good:#1C3626; --dx-good-line:#5CCB86;
@@ -709,7 +708,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .dx2-guesses{display:flex;flex-direction:column;gap:12px;}
 .dx2-slot{
   height:calc((var(--dx-colh, 330px) - 48px) / 5);min-height:48px;
-  border:var(--dx-lw) solid var(--dx-outline);border-radius:0;background:var(--dx-bg);
+  border:var(--dx-lw) solid var(--slot-line);border-radius:0;background:var(--dx-bg);
   display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0;
   transition:background .2s ease,border-color .2s ease;
 }
@@ -1171,8 +1170,8 @@ html,body{overflow-x:clip;}
 :root[data-theme="dark"] .why-msg.bot{background:#2E1C22;border-color:#9C5566;}
 
 /* ===== Nov 26 pass: filled (unoutlined) guess boxes, grey wrong guesses ===== */
-.dx2{--slot-empty:#EDEDED;--slot-bad:#A9ACAE;--slot-good:#6AAA64;}
-:root[data-theme="dark"] .dx2{--slot-empty:#26252C;--slot-bad:#4E4E52;--slot-good:#538D4E;}
+.dx2{--slot-empty:#FFFFFF;--slot-line:#D4D4D4;--slot-bad:#A9ACAE;--slot-good:#6AAA64;}
+:root[data-theme="dark"] .dx2{--slot-empty:#1A1920;--slot-line:#4A4752;--slot-bad:#4E4E52;--slot-good:#538D4E;}
 /* No ✕ / ✓ marks and no slot numbers in the guess boxes */
 .dx2-slot.bad .dx2-slot-name::before,.dx2-slot.good .dx2-slot-name::before{content:none !important;}
 .dx2-slot .n{display:none !important;}
@@ -1190,9 +1189,9 @@ html,body{overflow-x:clip;}
 
 /* No count pills next to Questions / Guesses */
 .dx2-col-title .dx2-pill{display:none !important;}
-.dx2-slot{background:var(--slot-empty);}
-.dx2-slot.bad{background:var(--slot-bad) !important;color:#fff;}
-.dx2-slot.good{background:var(--slot-good) !important;color:#fff;}
+.dx2-slot{background:var(--slot-empty);border-color:var(--slot-line);}
+.dx2-slot.bad{--slot-final:var(--slot-bad);background:var(--slot-bad);border-color:var(--slot-bad);color:#fff;}
+.dx2-slot.good{--slot-final:var(--slot-good);background:var(--slot-good);border-color:var(--slot-good);color:#fff;}
 .dx2-slot.bad .dx2-slot-name::before,.dx2-slot.good .dx2-slot-name::before{color:inherit !important;}
 .dx2-slot.bad .dx2-slot-cat,.dx2-slot.good .dx2-slot-cat{color:rgba(255,255,255,.85);}
 /* "Why not?" question-mark icon */
@@ -1244,6 +1243,27 @@ html body .dx2 .dx2-case-tag.dx2-case-tag.dx2-case-tag.dx2-case-tag.dx2-case-tag
   font-family:'Lora',Georgia,serif !important;font-weight:400 !important;
   text-transform:none !important;letter-spacing:0 !important;font-size:14px;
 }
+/* "Questions" / "Guesses" headings in black */
+.dx2 .dx2-col-title{color:#000 !important;}
+:root[data-theme="dark"] .dx2 .dx2-col-title{color:#fff !important;}
+/* Guesses (correct and incorrect) in bold */
+html body .dx2 .dx2-slot .dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name{font-weight:700 !important;}
+
+/* A new guess flips over slowly, like a Wordle tile: the blank box turns
+   edge-on, then comes back showing the guess in grey (or green if correct). */
+.dx2{--dx-flip:3s;}
+.dx2-guesses{perspective:900px;}
+.dx2-slot.flip{animation:dxFlip var(--dx-flip) ease-in-out both;}
+.dx2-slot.flip > *{animation:dxFlipText var(--dx-flip) linear both;}
+@keyframes dxFlip{
+  0%   {transform:rotateX(0);    background:var(--slot-empty);border-color:var(--slot-line);}
+  50%  {transform:rotateX(90deg);background:var(--slot-empty);border-color:var(--slot-line);}
+  50.1%{transform:rotateX(90deg);background:var(--slot-final);border-color:var(--slot-final);}
+  100% {transform:rotateX(0);    background:var(--slot-final);border-color:var(--slot-final);}
+}
+@keyframes dxFlipText{0%,50%{opacity:0;}50.1%,100%{opacity:1;}}
+@media (prefers-reduced-motion: reduce){.dx2-slot.flip,.dx2-slot.flip > *{animation-duration:.01s !important;}}
+
 /* Big statistics numbers on the end screen stay bold */
 html body .dxe.dxe.dxe.dxe .dxe-stats.dxe-stats.dxe-stats.dxe-stats b{font-weight:700 !important;}
 </style>
@@ -2130,7 +2150,7 @@ function revealHint(){
   if(state.solved || state.attemptsUsed >= 5 || state.alreadyCompletedToday) return;
   if((state.shown || 1) >= total) return;
   state.shown = (state.shown || 1) + 1;
-  if(window.NeuroleSound) window.NeuroleSound.hint();
+  playHintSound();
   renderSymptoms();
   saveDailyProgress();
   const card = document.querySelector('.dx2-case');
@@ -2390,11 +2410,11 @@ function normalize(s){ return s.trim().toLowerCase().replace(/[^a-z0-9 ]/g,''); 
   async function submitCurrent(){
     const val = input.value.trim();
     if(!val) return;
-    if(window.NeuroleSound) window.NeuroleSound.submit();
     if(modeToggle.dataset.mode === 'guess'){
       submitGuess(val);
       input.value = '';
     } else {
+      if(window.NeuroleSound) window.NeuroleSound.submit();   // small beep for questions only
       input.value = '';
       await submitQuestion(val);
     }
@@ -2450,15 +2470,17 @@ function findClosestKnownDisorder(guess){
   return (best && bestDist <= threshold && !fuzzyMatches(guess, state.answer)) ? best : null;
 }
 
+// How long a new guess takes to flip over (keep in step with --dx-flip in the styles)
+const FLIP_MS = 3000;
+
 function submitGuess(guess){
-  if(state.solved) return;
+  if(state.solved || state.attemptsUsed >= 5) return;
   if(!guess.trim()) return;
   closeAutocomplete();
 
   const note = document.getElementById('closest-note');
 
   if(checkAnswer(guess)){
-    playWinSound();
     state.solved = true;
     state.attemptsUsed++;
     state.guesses.push(guess);
@@ -2466,7 +2488,8 @@ function submitGuess(guess){
     note.textContent = '';
     const explBox = document.getElementById('guess-explain');
     if(explBox) explBox.style.display = 'none';
-    showResult(true);
+    // let the guess finish flipping, then celebrate
+    setTimeout(() => { playWinSound(); showResult(true); }, FLIP_MS);
   } else {
     playWrongSound();
     state.attemptsUsed++;
@@ -2487,7 +2510,7 @@ function submitGuess(guess){
 
 
     if(state.attemptsUsed >= 5){
-      showResult(false);
+      setTimeout(() => showResult(false), FLIP_MS);
     } else {
       renderSymptoms();
       saveDailyProgress();
@@ -2651,7 +2674,7 @@ function renderPastGuesses(){
     const guess = state.guesses[i];
     if(guess){
       const isWinningSlot = state.solved && i === state.guesses.length - 1;
-      slot.className = 'dx2-slot ' + (isWinningSlot ? 'good' : 'bad') + (i >= prev ? ' pop' : '');
+      slot.className = 'dx2-slot ' + (isWinningSlot ? 'good' : 'bad') + (i >= prev ? ' flip' : '');
       slot.innerHTML = `<span class="dx2-slot-text"><span class="dx2-slot-name">${escapeHTML(guess)}</span></span>`
         + (isWinningSlot ? '' : `<button type="button" class="dx2-why" data-guess="${escapeHTML(guess)}" aria-label="Why isn't it ${escapeHTML(guess)}?" title="Why not?"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.4 9.6a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.1" fill="currentColor"/></svg></button>`);
     } else {
@@ -2794,6 +2817,19 @@ function getStreak(){
 // Wrong-guess sound (your error clip). Respects the Sound effects switch in Settings.
 const WRONG_SOUND = new Audio('/wrong.mp3');
 WRONG_SOUND.preload = 'auto';
+// Hint sound (your short beep). Respects the Sound effects switch in Settings.
+const HINT_SOUND = new Audio('/hint.mp3');
+HINT_SOUND.preload = 'auto';
+function playHintSound(){
+  if(window.NeuroleSound && window.NeuroleSound.isOff()) return;
+  try{
+    HINT_SOUND.currentTime = 0;
+    HINT_SOUND.volume = 0.8;
+    const p = HINT_SOUND.play();
+    if(p && p.catch) p.catch(() => {});
+  }catch(e){}
+}
+
 function playWrongSound(){
   if(window.NeuroleSound && window.NeuroleSound.isOff()) return;
   try{

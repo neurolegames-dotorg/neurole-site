@@ -10,7 +10,7 @@
 const CACHE = 'neurole-offline-v2';
 const PRECACHE = [
   '/diagnosely-game.html',
-  '/wrong.mp3',
+  '/wrong.mp3', '/hint.mp3',
   '/synapse.html',
   '/neuroanatomy-play.html',
   '/style.css',

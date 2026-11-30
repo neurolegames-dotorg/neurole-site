@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="shortcut icon" href="/diagnosely-favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/diagnosely-apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-<title>Diagnosely, Neurole</title>
+<title>Diagnosely - Neurole</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
@@ -1249,10 +1249,8 @@ html body .dx2 .dx2-case-tag.dx2-case-tag.dx2-case-tag.dx2-case-tag.dx2-case-tag
 /* Guesses (correct and incorrect) in bold */
 html body .dx2 .dx2-slot .dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name{font-weight:700 !important;}
 
-/* A new guess flips like a Wordle tile: the guess shows on the blank box,
-   the box folds flat (edge-on), and unfolds in its colour (grey, or green
-   if correct). Same timing as Wordle: 250ms down, 250ms back up. */
-.dx2{--dx-flip:.5s;}
+/* Flip box */
+.dx2{--dx-flip:1s;}
 .dx2-slot.flip{animation:dxFlip var(--dx-flip) both;}
 .dx2-slot.flip > *{animation:dxFlipText var(--dx-flip) both;}
 @keyframes dxFlip{
@@ -1479,29 +1477,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" class="dx2-intro-x" id="dx2-intro-x" aria-label="Close">✕</button>
     <div class="dx2-intro-top">
       
-      <h2 id="dx2-intro-title">How to play Diagnosely</h2>
-      <p>A new patient walks in every day. Find the diagnosis in 5 guesses.</p>
+      <h2 id="dx2-intro-title">How to play</h2>
+      <p>Guess the patient's diagnosis in 5 tries.</p>
     </div>
     <ol class="dx2-steps">
       <li class="dx2-step">
         <div class="dx2-step-art">
           <div class="mini-case"><span class="mini-tag">Patient</span><span class="mini-line"></span><span class="mini-line short"></span></div>
         </div>
-        <div><b>1. Read the patient.</b> You start with one clue about the case.</div>
+        <div><b>1. Read initial hint</b> Click the lightbulb for additional hints.</div>
       </li>
       <li class="dx2-step">
         <div class="dx2-step-art">
           <div class="mini-bar"><span class="mini-mode ask">Ask</span><span class="mini-input">Any fever?</span></div>
-          <div class="mini-answer">Temp 38.4°C</div>
+          <div class="mini-answer">Temp: 38.4°C</div>
         </div>
-        <div><b>2. Ask questions.</b> Switch to <b>Ask</b> and question the patient: vitals, exam, labs, history. Asking is free.</div>
+        <div><b>2. Ask questions.</b> Switch to ask and question the patient. You can ask about past medical history, temperature ,etc.</div>
       </li>
       <li class="dx2-step">
         <div class="dx2-step-art">
           <div class="mini-bar"><span class="mini-mode">Guess</span><span class="mini-input">Migraine</span></div>
           <div class="mini-pills"><span class="bad">✕</span><span class="bad">✕</span><span class="good">✓</span><span></span><span></span></div>
         </div>
-        <div><b>3. Guess the diagnosis.</b> Switch to <b>Guess</b>. You have 5 tries.</div>
+        <div><b>3. Guess the diagnosis in 5 tries.</div>
       </li>
       <li class="dx2-step">
         <div class="dx2-step-art"><span class="mini-bulb"><svg viewBox="0 0 24 24"><path d="M12 1.8a7.2 7.2 0 0 0-4.3 13c.8.6 1.3 1.5 1.3 2.5v.4h6v-.4c0-1 .5-1.9 1.3-2.5A7.2 7.2 0 0 0 12 1.8z" fill="currentColor"/><rect x="9" y="18.8" width="6" height="1.8" rx=".9" fill="currentColor"/></svg></span></div>

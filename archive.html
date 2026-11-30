@@ -255,7 +255,7 @@ async function loadArchive(){
     grid.innerHTML = published.map(date => {
       const caseNum = daysSinceLaunch(date) + 1;
       const dateDisplay = new Date(date + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-      return `<a class="archive-card" href="play/diagnosely.html?date=${date}">
+      return `<a class="archive-card" href="diagnosely-game.html?date=${date}">
         <div class="case-num-badge">Case #${caseNum}</div>
         <div class="archive-date">${dateDisplay}</div>
         <div class="archive-arrow">Play →</div>

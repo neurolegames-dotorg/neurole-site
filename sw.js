@@ -7,9 +7,10 @@
  *
  * To force everyone onto a fresh cache, bump CACHE below.
  */
-const CACHE = 'neurole-offline-v1';
+const CACHE = 'neurole-offline-v2';
 const PRECACHE = [
-  '/play/diagnosely.html',
+  '/diagnosely-game.html',
+  '/wrong.mp3',
   '/synapse.html',
   '/neuroanatomy-play.html',
   '/style.css',

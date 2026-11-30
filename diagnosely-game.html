@@ -1249,19 +1249,19 @@ html body .dx2 .dx2-case-tag.dx2-case-tag.dx2-case-tag.dx2-case-tag.dx2-case-tag
 /* Guesses (correct and incorrect) in bold */
 html body .dx2 .dx2-slot .dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-name{font-weight:700 !important;}
 
-/* A new guess flips over slowly, like a Wordle tile: the blank box turns
-   edge-on, then comes back showing the guess in grey (or green if correct). */
-.dx2{--dx-flip:3s;}
-.dx2-guesses{perspective:900px;}
-.dx2-slot.flip{animation:dxFlip var(--dx-flip) ease-in-out both;}
-.dx2-slot.flip > *{animation:dxFlipText var(--dx-flip) linear both;}
+/* A new guess flips like a Wordle tile: the guess shows on the blank box,
+   the box folds flat (edge-on), and unfolds in its colour (grey, or green
+   if correct). Same timing as Wordle: 250ms down, 250ms back up. */
+.dx2{--dx-flip:.5s;}
+.dx2-slot.flip{animation:dxFlip var(--dx-flip) both;}
+.dx2-slot.flip > *{animation:dxFlipText var(--dx-flip) both;}
 @keyframes dxFlip{
-  0%   {transform:rotateX(0);    background:var(--slot-empty);border-color:var(--slot-line);}
-  50%  {transform:rotateX(90deg);background:var(--slot-empty);border-color:var(--slot-line);}
-  50.1%{transform:rotateX(90deg);background:var(--slot-final);border-color:var(--slot-final);}
-  100% {transform:rotateX(0);    background:var(--slot-final);border-color:var(--slot-final);}
+  0%   {transform:rotateX(0);     background:var(--slot-empty);border-color:var(--slot-line);animation-timing-function:ease-in;}
+  50%  {transform:rotateX(-90deg);background:var(--slot-empty);border-color:var(--slot-line);}
+  50.1%{transform:rotateX(-90deg);background:var(--slot-final);border-color:var(--slot-final);animation-timing-function:ease-out;}
+  100% {transform:rotateX(0);     background:var(--slot-final);border-color:var(--slot-final);}
 }
-@keyframes dxFlipText{0%,50%{opacity:0;}50.1%,100%{opacity:1;}}
+@keyframes dxFlipText{0%,50%{color:var(--dx-ink,#121212);}50.1%,100%{color:#fff;}}
 @media (prefers-reduced-motion: reduce){.dx2-slot.flip,.dx2-slot.flip > *{animation-duration:.01s !important;}}
 
 /* Big statistics numbers on the end screen stay bold */
@@ -2471,7 +2471,7 @@ function findClosestKnownDisorder(guess){
 }
 
 // How long a new guess takes to flip over (keep in step with --dx-flip in the styles)
-const FLIP_MS = 3000;
+const FLIP_MS = 500;
 
 function submitGuess(guess){
   if(state.solved || state.attemptsUsed >= 5) return;

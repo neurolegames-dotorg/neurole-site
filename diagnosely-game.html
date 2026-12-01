@@ -643,13 +643,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .dx2-case-no{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:13px;color:var(--dx-soft);letter-spacing:.03em;}
 .dx2-tools{display:flex;align-items:center;gap:clamp(2px,1.5vw,10px);}
 .dx2-tool{
-  position:relative;width:44px;height:44px;border:none;background:none;border-radius:12px;cursor:pointer;
+  position:relative;width:44px;height:44px;border:none;background:none;border-radius:3px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;color:var(--dx-ink);
   -webkit-tap-highlight-color:transparent;transition:background .15s ease;
 }
-.dx2-tool svg{width:26px;height:26px;display:block;}
-.dx2-tool:hover,.dx2-tool:focus-visible{background:var(--dx-tint);}
-.dx2-tool:active{background:var(--dx-rule);}
+.dx2-tool svg{width:26px;height:26px;display:block;shape-rendering:geometricPrecision;}
+:root:not([data-theme="dark"]) .dx2-tool{color:#000;}
+:root:not([data-theme="dark"]) .dx2-menu span{background:#000;}
+.dx2-tool,.dx2-tool:hover,.dx2-tool:active{background:none;}
+.dx2-tool:focus-visible{background:none;outline:2px solid currentColor;outline-offset:2px;}
 .dx2-tool:disabled{opacity:.35;cursor:default;background:none;}
 .dx2-badge{
   position:absolute;top:3px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;
@@ -771,7 +773,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 body{padding-top:0 !important;}
 .dx2{padding-top:clamp(14px,3vw,30px);}
 .dx2-menu{flex-direction:column;justify-content:center;align-items:center;gap:5px;}
-.dx2-menu span{display:block;width:22px;height:2.6px;border-radius:2px;background:var(--dx-ink);}
+.dx2-menu span{display:block;width:22px;height:3px;border-radius:0;background:var(--dx-ink);}
 .dx2-toolbar .dx2-menu{margin-left:-8px;}
 .dx2-case-no{color:var(--dx-soft);font-weight:600;letter-spacing:.04em;}
 .dx2-case-no:empty{display:none;}
@@ -1307,20 +1309,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" class="hamburger-btn dx2-tool dx2-menu" aria-label="Menu" title="Menu"><span></span><span></span><span></span></button>
     <div class="dx2-tools">
       <button type="button" class="dx2-tool" id="toolbar-chat-btn" aria-label="Ask the AI tutor" title="AI tutor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h16A2.5 2.5 0 0 1 22.5 6v9.5A2.5 2.5 0 0 1 20 18H10.2L5.6 21.6c-.5.4-1.1 0-1.1-.6V18H4a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 4 3.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M6.5 8h11M6.5 11h11M6.5 14h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h19v13.5H10.5L5 21.5V17H2.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/><path d="M6.5 8.3h11M6.5 12.3h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"/></svg>
       </button>
       <button type="button" class="dx2-tool" id="toolbar-hints-btn" aria-label="List of disorders" title="List of disorders">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="6" r="1.7" fill="currentColor"/><circle cx="4" cy="12" r="1.7" fill="currentColor"/><circle cx="4" cy="18" r="1.7" fill="currentColor"/><path d="M8.5 6h13M8.5 12h13M8.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.3" width="3.6" height="3.6" fill="currentColor"/><rect x="2" y="10.2" width="3.6" height="3.6" fill="currentColor"/><rect x="2" y="16.1" width="3.6" height="3.6" fill="currentColor"/><path d="M8.5 6.1h13.5M8.5 12h13.5M8.5 17.9h13.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></svg>
       </button>
       <button type="button" class="dx2-tool" id="toolbar-stats-btn" aria-label="Statistics" title="Statistics">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="12" width="5" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="5" width="5" height="17" rx="1" fill="currentColor"/><rect x="16.5" y="9" width="5" height="13" rx="1" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="12" width="5" height="10" fill="currentColor"/><rect x="9.5" y="4" width="5" height="18" fill="currentColor"/><rect x="16.5" y="8.5" width="5" height="13.5" fill="currentColor"/></svg>
       </button>
       <button type="button" class="dx2-tool dx2-bulb" id="toolbar-bulb-btn" aria-label="Get a hint" title="Get a hint">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8a7.2 7.2 0 0 0-4.3 13c.8.6 1.3 1.5 1.3 2.5v.4h6v-.4c0-1 .5-1.9 1.3-2.5A7.2 7.2 0 0 0 12 1.8z" fill="currentColor"/><rect x="9" y="18.8" width="6" height="1.8" rx=".9" fill="currentColor"/><path d="M10 21.8h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a7.3 7.3 0 0 0-4.4 13.1c.9.7 1.4 1.6 1.4 2.6v.6h6v-.6c0-1 .5-1.9 1.4-2.6A7.3 7.3 0 0 0 12 1.5z" fill="currentColor"/><rect x="9" y="19" width="6" height="1.9" fill="currentColor"/><rect x="10" y="21.6" width="4" height="1.9" fill="currentColor"/></svg>
         <span class="dx2-badge" id="hint-badge">0</span>
       </button>
       <button type="button" class="dx2-tool" id="how-to-play-btn" aria-label="How to play" title="How to play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 8.1a4.4 4.4 0 1 1 6.6 3.8c-1.3.8-2.2 1.6-2.2 3.3v.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="20.4" r="1.9" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6V5.8L10 3.2h4L16.6 5.8v3.3L12 12.6v3.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt" stroke-linejoin="miter"/><rect x="10.4" y="18.4" width="3.2" height="3.2" fill="currentColor"/></svg>
       </button>
     </div>
   </div>
@@ -2674,7 +2676,7 @@ function renderPastGuesses(){
       const isWinningSlot = state.solved && i === state.guesses.length - 1;
       slot.className = 'dx2-slot ' + (isWinningSlot ? 'good' : 'bad') + (i >= prev ? ' flip' : '');
       slot.innerHTML = `<span class="dx2-slot-text"><span class="dx2-slot-name">${escapeHTML(guess)}</span></span>`
-        + (isWinningSlot ? '' : `<button type="button" class="dx2-why" data-guess="${escapeHTML(guess)}" aria-label="Why isn't it ${escapeHTML(guess)}?" title="Why not?"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.4 9.6a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.1" fill="currentColor"/></svg></button>`);
+        + (isWinningSlot ? '' : `<button type="button" class="dx2-why" data-guess="${escapeHTML(guess)}" aria-label="Why isn't it ${escapeHTML(guess)}?" title="Why not?"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.3 9.8V8.3l1.5-1.5h2.4l1.5 1.5v1.9L12 12.4v1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter"/><rect x="10.9" y="15.9" width="2.2" height="2.2" fill="currentColor"/></svg></button>`);
     } else {
       slot.className = 'dx2-slot' + (!finished && i === state.guesses.length ? ' next' : '');
       slot.innerHTML = `<span class="n">${i+1}</span>`;

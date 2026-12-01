@@ -1261,6 +1261,23 @@ html body .dx2 .dx2-slot .dx2-slot-name.dx2-slot-name.dx2-slot-name.dx2-slot-nam
   50.1%{transform:rotateX(-90deg);background:var(--slot-final);border-color:var(--slot-final);animation-timing-function:ease-out;}
   100% {transform:rotateX(0);     background:var(--slot-final);border-color:var(--slot-final);}
 }
+/* Send a Review (end screen) */
+.dxe-review{max-width:460px;margin:40px auto 0;text-align:left;}
+.dxe-review .dxe-sub{margin:0 0 6px;}
+.dxe-stars{display:flex;gap:6px;margin:0 0 12px -2px;}
+.dxe-star{background:none;border:0;padding:0;cursor:pointer;font-size:46px !important;line-height:1;color:#C9D0DA !important;font-family:Arial,sans-serif !important;}
+.dxe-star.on{color:#F5C518 !important;}
+.dxe-star:focus-visible{outline:2px solid #000;outline-offset:2px;}
+.dxe-review-row{display:flex;gap:12px;align-items:stretch;margin-bottom:8px;}
+.dxe-review input[type=text],.dxe-review textarea{flex:1;min-width:0;width:100%;box-sizing:border-box;border:1px solid #000;border-radius:0;background:#fff;color:#000;font-size:16px !important;padding:9px 10px;}
+.dxe-review textarea{display:block;resize:vertical;min-height:70px;}
+.dxe-review-submit{flex:0 0 auto;background:#943166;color:#fff !important;border:0;border-radius:999px;padding:0 24px;font-size:17px !important;font-weight:700 !important;cursor:pointer;}
+.dxe-review-submit:disabled{opacity:.6;cursor:default;}
+.dxe-review-note{margin:8px 0 0;font-size:14px;color:#555;min-height:1em;}
+.dxe-review-note.err{color:#B3261E;}
+.dxe-review-done{font-size:17px;color:#333;margin:4px 0 0;}
+:root[data-theme="dark"] .dxe-review input[type=text],:root[data-theme="dark"] .dxe-review textarea{background:#1A1920;color:#F2F0F5;border-color:#6A6672;}
+:root[data-theme="dark"] .dxe-review-done,:root[data-theme="dark"] .dxe-review-note{color:#CFCBD6;}
 @keyframes dxFlipText{0%,50%{color:var(--dx-ink,#121212);}50.1%,100%{color:#fff;}}
 @media (prefers-reduced-motion: reduce){.dx2-slot.flip,.dx2-slot.flip > *{animation-duration:.01s !important;}}
 
@@ -1443,6 +1460,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" class="dxe-outline dxe-view" id="dxe-view">View Results</button>
 
     <p class="dxe-next" id="dxe-next"></p>
+
+    <section class="dxe-review" id="dxe-review">
+      <h3 class="dxe-sub">Send a Review</h3>
+      <form id="dxe-review-form" action="https://formspree.io/f/maqgkjlr" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Diagnosely review">
+        <input type="hidden" name="form" value="Diagnosely review">
+        <input type="hidden" name="case_date" id="dxe-review-date">
+        <input type="hidden" name="diagnosis" id="dxe-review-dx">
+        <input type="hidden" name="rating" id="dxe-review-rating">
+        <div class="dxe-stars" role="radiogroup" aria-label="Rating out of 5 stars">
+          <button type="button" class="dxe-star" data-v="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+          <button type="button" class="dxe-star" data-v="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+          <button type="button" class="dxe-star" data-v="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+          <button type="button" class="dxe-star" data-v="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+          <button type="button" class="dxe-star" data-v="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+        </div>
+        <div class="dxe-review-row">
+          <input type="text" name="name" id="dxe-review-name" placeholder="Name" autocomplete="name" maxlength="80">
+          <button type="submit" class="dxe-review-submit" id="dxe-review-submit">Submit</button>
+        </div>
+        <textarea name="message" id="dxe-review-msg" placeholder="Leave a Message (Optional)" rows="3" maxlength="1500"></textarea>
+        <p class="dxe-review-note" id="dxe-review-note" aria-live="polite"></p>
+      </form>
+    </section>
 
     <section class="dxe-more">
       <h3>Play More</h3>
@@ -2830,6 +2871,40 @@ function playHintSound(){
   }catch(e){}
 }
 
+// ---- Send a Review (end screen) -> Formspree ----
+(function(){
+  const form = document.getElementById('dxe-review-form');
+  if(!form) return;
+  const stars = Array.from(form.querySelectorAll('.dxe-star'));
+  const ratingIn = document.getElementById('dxe-review-rating');
+  const note = document.getElementById('dxe-review-note');
+  const btn = document.getElementById('dxe-review-submit');
+  let rating = 0;
+  function paint(n){ stars.forEach(s => s.classList.toggle('on', +s.dataset.v <= n)); }
+  stars.forEach(s => {
+    s.addEventListener('click', () => {
+      rating = +s.dataset.v; ratingIn.value = rating; paint(rating);
+      stars.forEach(x => x.setAttribute('aria-checked', String(x === s)));
+      note.textContent = ''; note.classList.remove('err');
+    });
+    s.addEventListener('mouseenter', () => paint(+s.dataset.v));
+    s.addEventListener('mouseleave', () => paint(rating));
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if(!rating){ note.textContent = 'Tap a star to rate today\'s case.'; note.classList.add('err'); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try{
+      const r = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{ Accept:'application/json' } });
+      if(!r.ok) throw new Error('bad');
+      form.innerHTML = '<p class="dxe-review-done">Thanks for your review!</p>';
+    }catch(err){
+      btn.disabled = false; btn.textContent = 'Submit';
+      note.textContent = 'Couldn\'t send. Check your connection and try again.'; note.classList.add('err');
+    }
+  });
+})();
+
 function playWrongSound(){
   if(window.NeuroleSound && window.NeuroleSound.isOff()) return;
   try{
@@ -2871,6 +2946,10 @@ function openResultPopup(won){
   el('dxe-best').textContent = stats.bestStreak;
 
   el('dxe-dx-name').textContent = state.answer || 'today\'s diagnosis';
+  try{
+    el('dxe-review-dx').value = state.answer || '';
+    el('dxe-review-date').value = dateStrForDayIndex(getPlayIndex());
+  }catch(e){}
   el('dxe-dx').href = mayoLinkFor(state.answer);
 
   // Guess distribution: how many guesses each of your wins took

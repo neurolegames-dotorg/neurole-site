@@ -46,6 +46,8 @@
     '.nl-loading i{font-style:normal;display:inline-block;margin-left:.18em;animation:nlDot 1.4s ease-in-out infinite;}' +
     '.nl-loading i:nth-child(2){animation-delay:.2s;}.nl-loading i:nth-child(3){animation-delay:.4s;}' +
     '@keyframes nlDot{0%,60%,100%{opacity:1;}30%{opacity:.25;}}' +
+    '.nl-home{margin-top:26px;font:400 16px/1.2 Arial,Helvetica,sans-serif;color:#5C305C;text-decoration:underline;text-underline-offset:3px;opacity:0;transition:opacity .6s ease;}' +
+    '.nl-home.nl-show{opacity:1;}' +
     ':root[data-theme="dark"] .nl-mol.nl-ink{filter:invert(1);}' +
     ':root[data-theme="dark"] .nl-loading{color:#D9A9CF;}' +
     '@media (prefers-reduced-motion:reduce){.nl-loading i{animation:none;}}' +
@@ -184,12 +186,23 @@
   }
 
   // ---------- run ----------
-  // reason: 'offline' (no internet) or 'nocase' (no puzzle in the sheet for today)
+  // reason: 'offline' (no internet), 'nocase' (no puzzle in the sheet for today)
+  // or 'notfound' (the 404 page)
   var started = false;
   function begin(reason){
     if(started) return; started = true;
     reason = reason || 'offline';
     var loader = buildLoader();
+
+    // Missing page (404): the neuron screen stays, and a link home fades in
+    if(reason === 'notfound'){
+      var home = document.createElement('a');
+      home.className = 'nl-home'; home.href = '/'; home.textContent = 'Go to the homepage';
+      loader.el.appendChild(home);
+      setTimeout(function(){ home.classList.add('nl-show'); }, 2500);
+      return;
+    }
+
     var timer = setTimeout(function(){
       if(reason === 'offline' && navigator.onLine) return;   // reload handles it
       root.classList.add('nl-offline');

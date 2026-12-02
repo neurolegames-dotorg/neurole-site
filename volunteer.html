@@ -139,8 +139,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .jp-arrow:hover{background:var(--jp-purple);color:#fff;}
 .jp-arrow svg{width:18px;height:18px;}
 .jp-scroller{display:flex;align-items:flex-start;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 12px 18px 2px;margin:0 -44px 0 0;scrollbar-width:thin;scrollbar-color:#D8CFC0 transparent;-webkit-overflow-scrolling:touch;}
-.jp-card{display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;flex:0 0 210px;scroll-snap-align:start;background:#fff;border:0;padding:0;text-align:left;cursor:pointer;box-shadow:7px 7px 0 #ECE6D6;transition:transform .15s ease,box-shadow .15s ease;}
-.jp-card:hover,.jp-card:focus-visible{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #E3D9C1;}
+.jp-card{display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;flex:0 0 210px;scroll-snap-align:start;background:#fff;border:0;padding:0;text-align:left;cursor:pointer;box-shadow:7px 7px 0 #ECE6D6;}
 .jp-card:focus-visible{outline:2px solid var(--jp-purple);outline-offset:3px;}
 .jp-photo{display:block;width:210px;height:205px;background:#C7C7CB;overflow:hidden;}
 .jp-photo img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -148,6 +147,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .jp-card-info{display:block;padding:11px 10px 13px;}
 .jp-card-name{display:block;font:700 15.5px/1.25 var(--jp-body);color:#111;}
 .jp-card-role{display:block;font:400 14px/1.3 var(--jp-body);color:#333;margin-top:1px;}
+
+/* no-photo mode: name cards only, popup is text only */
+.jp-nophotos .jp-card{min-height:92px;}
+.jp-nophotos .jp-card-info{padding:18px 16px 18px;}
+.jp-nophotos .jp-modal-photo{display:none;}
+.jp-nophotos .jp-modal-card{grid-template-columns:1fr;max-width:720px;}
 
 /* member popup */
 .jp-modal{position:fixed;inset:0;z-index:10050;background:rgba(40,36,38,.72);display:flex;align-items:center;justify-content:center;padding:24px;}
@@ -170,8 +175,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .jp-partners{background:var(--jp-cream);padding:90px 0 120px;}
 .jp-partners .jp-h2{font-size:clamp(30px,4vw,40px);}
 .jp-partner-row{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px;margin-top:40px;}
-.jp-partner{display:block;line-height:0;transition:transform .15s ease,box-shadow .15s ease;}
-.jp-partner:hover,.jp-partner:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12);}
+.jp-partner{display:block;line-height:0;}
+.jp-partner:focus-visible{outline:2px solid #000;outline-offset:3px;}
 .jp-partner:focus-visible{outline:3px solid var(--jp-purple);outline-offset:4px;}
 .jp-partner img{display:block;height:auto;}
 .jp-partner.neuroseed img{width:200px;}
@@ -561,12 +566,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   const SILHOUETTE = '<svg viewBox="0 0 152 145" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="152" height="145" fill="#C7C7CB"/><circle cx="76" cy="54" r="27" fill="#EFEFEF"/><path d="M22 145c0-34 24-52 54-52s54 18 54 52z" fill="#EFEFEF"/></svg>';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const photoHTML = m => m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">' : SILHOUETTE;
+  // Team photos are switched off for now: no photo or grey box is shown.
+  // To bring photos back, change SHOW_PHOTOS to true.
+  const SHOW_PHOTOS = false;
+  if(!SHOW_PHOTOS) document.documentElement.classList.add('jp-nophotos');
+  const photoHTML = m => (SHOW_PHOTOS && m.photo) ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">' : SILHOUETTE;
 
   const scroller = $('#jp-team');
   scroller.innerHTML = TEAM.map((m, i) =>
     '<button type="button" class="jp-card" data-i="' + i + '" aria-label="About ' + esc(m.name) + '">' +
-      '<span class="jp-photo">' + photoHTML(m) + '</span>' +
+      (SHOW_PHOTOS ? '<span class="jp-photo">' + photoHTML(m) + '</span>' : '') +
       '<span class="jp-card-info"><span class="jp-card-name">' + esc(m.name) + '</span><span class="jp-card-role">' + esc(m.role) + '</span></span>' +
     '</button>').join('');
   $$('.jp-arrow').forEach(b => b.addEventListener('click', () => {

@@ -37,12 +37,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="https://neurole.org/neurole-logo-black.png">
 
 <!-- Canonical URL -->
-<link rel="canonical" href="https://neurole.org/Mapthebrain.html">
+<link rel="canonical" href="https://neurole.org/neuroanatomy.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" type="image/png" href="/mtb-favicon-32x32.png" sizes="32x32">
-  <link rel="icon" type="image/png" href="/mtb-favicon-16x16.png" sizes="16x16">
-  <link rel="shortcut icon" href="/mtb-favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/mtb-apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/mtb-android-chrome-192x192.png" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-MapTheBrain.png">
   <link rel="manifest" href="/site.webmanifest">
 <title>The Brainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,23 +62,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* --- Fun game typography & visuals --- */
   :root{
     --game-font:'Outfit',sans-serif;
-    --neuro-blue-deep:#153F66;
-    --neuro-blue:#2B72B8;
-    --neuro-blue-bright:#5C9FDB;
-    --plum:#0F2E4A;
+    --neuro-blue-deep:#5E4496;
+    --neuro-blue:#8A6FC4;
+    --neuro-blue-bright:#B9A6E3;
+    --plum:#432F70;
   }
   :root[data-theme="dark"]{
-    --neuro-blue-deep:#12438F;
-    --neuro-blue:#3C66A8;
-    --neuro-blue-bright:#678AC1;
-    --plum:#3A7CB8;
+    --neuro-blue-deep:#C4AFE9;
+    --neuro-blue:#B7A5E0;
+    --neuro-blue-bright:#D4C2F2;
+    --plum:#8D74C9;
   }
   :root[data-theme="dark"] .btn:not(.ghost){
-    background:#153F66 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
+    background:#5E4496 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
   }
-  :root[data-theme="dark"] .btn:not(.ghost):hover{background:#0F2E4A !important;}
+  :root[data-theme="dark"] .btn:not(.ghost):hover{background:#432F70 !important;}
   :root[data-theme="dark"] .score-tag{
-    background:#153F66 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
+    background:#5E4496 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
   }
 
   /* Score bar, vivid pill style */
@@ -722,7 +720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <button class="learn-tab-toggle" id="neuropsych-toggle" aria-expanded="false"
+      </div>
 
       <p style="font-family:var(--mono);font-size:10px;color:var(--ink-soft);opacity:.7;margin:22px 0 0;line-height:1.6;max-width:320px;">For education only. Explanations may be AI-generated. <a href="terms.html" style="color:inherit;">Learn more</a></p>
     </div>
@@ -743,7 +741,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="game-row">
         <div class="game-col-left">
           <div class="specimen">
-            <img id="specimen-img" src="" alt="Brain region to identify"
+            <img id="specimen-img" alt="Brain region to identify"
                  onerror="console.error('Neurole: image failed ->', this.src);"
                  onload="console.log('Neurole: image loaded ->', this.src);">
           </div>
@@ -780,10 +778,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="modal-backdrop" id="neuro-result-modal">
   <div class="modal" style="max-width:400px;padding:0;overflow:hidden;border-radius:3px;">
-    <div style="background:#153F66;padding:28px 28px 26px;text-align:center;position:relative;">
+    <div style="background:#5E4496;padding:28px 28px 26px;text-align:center;position:relative;">
       <p style="font-family:var(--serif-body),sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:0 0 14px;">Neurole · The Brainer</p>
       <div id="neuro-score-ring" style="width:96px;height:96px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);">
-        <div style="width:78px;height:78px;border-radius:50%;background:#2B72B8;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <div style="width:78px;height:78px;border-radius:50%;background:#8A6FC4;display:flex;flex-direction:column;align-items:center;justify-content:center;">
           <span id="neuro-score-pct" style="font-family:var(--serif-body),sans-serif;font-size:26px;font-weight:700;color:#fff;line-height:1;"></span>
           <span style="font-family:var(--serif-body),sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:2px;">Correct</span>
         </div>
@@ -916,7 +914,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="config.js?v=136"></script>
-<script src="script.js?v=148"></script>
+<script src="script.js?v=149"></script>
 <script>
 document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
 document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
@@ -1007,6 +1005,14 @@ async function loadBank(){
       fullBank = dataRows.map(row => {
         const obj = {};
         headers.forEach((h,i) => obj[h] = (row[i]||'').trim());
+        // The sheet's headers get renamed now and then ("Image URL (steps)",
+        // "function_text (explaination of function)"), so map any header that
+        // starts with a known name back onto that name.
+        ['imageurl','functiontext','correctchoice'].forEach(base => {
+          if(obj[base]) return;
+          const k = headers.find(h => h.startsWith(base) && obj[h]);
+          if(k) obj[base] = obj[k];
+        });
         return obj;
       }).filter(r => Object.values(r).some(v => v));
       console.log('Neurole: loaded', fullBank.length, 'questions | sample image:', fullBank[0]?.imageurl || fullBank[0]?.image || 'check headers above');
@@ -1460,9 +1466,9 @@ function setupAccordion(toggleId, bodyId, loadFn){
 setupAccordion('learn-toggle', 'learn-tab-body', () => {
   if(!learnRegions.length) loadLearnRegions();
 });
-setupAccordion('neuropsych-toggle', 'neuropsych-tab-body', null);
+if(document.getElementById('neuropsych-toggle')) setupAccordion('neuropsych-toggle', 'neuropsych-tab-body', null);
 
-document.getElementById('start-neuropsych-btn').addEventListener('click', () => {
+document.getElementById('start-neuropsych-btn')?.addEventListener('click', () => {
   window.location.href = 'neuroanatomy-play.html?' + new URLSearchParams({
     category: 'Neuropsychology', difficulty: 'all', count: '10'
   }).toString();

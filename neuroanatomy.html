@@ -37,12 +37,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="https://neurole.org/neurole-logo-black.png">
 
 <!-- Canonical URL -->
-<link rel="canonical" href="https://neurole.org/Mapthebrain.html">
+<link rel="canonical" href="https://neurole.org/neuroanatomy.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" type="image/png" href="/mtb-favicon-32x32.png" sizes="32x32">
-  <link rel="icon" type="image/png" href="/mtb-favicon-16x16.png" sizes="16x16">
-  <link rel="shortcut icon" href="/mtb-favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/mtb-apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/mtb-android-chrome-192x192.png" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-MapTheBrain.png">
   <link rel="manifest" href="/site.webmanifest">
 <title>The Brainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -722,7 +720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <button class="learn-tab-toggle" id="neuropsych-toggle" aria-expanded="false"
+      </div>
 
       <p style="font-family:var(--mono);font-size:10px;color:var(--ink-soft);opacity:.7;margin:22px 0 0;line-height:1.6;max-width:320px;">For education only. Explanations may be AI-generated. <a href="terms.html" style="color:inherit;">Learn more</a></p>
     </div>
@@ -743,7 +741,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="game-row">
         <div class="game-col-left">
           <div class="specimen">
-            <img id="specimen-img" src="" alt="Brain region to identify"
+            <img id="specimen-img" alt="Brain region to identify"
                  onerror="console.error('Neurole: image failed ->', this.src);"
                  onload="console.log('Neurole: image loaded ->', this.src);">
           </div>
@@ -916,7 +914,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="config.js?v=136"></script>
-<script src="script.js?v=148"></script>
+<script src="script.js?v=149"></script>
 <script>
 document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
 document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
@@ -1007,6 +1005,14 @@ async function loadBank(){
       fullBank = dataRows.map(row => {
         const obj = {};
         headers.forEach((h,i) => obj[h] = (row[i]||'').trim());
+        // The sheet's headers get renamed now and then ("Image URL (steps)",
+        // "function_text (explaination of function)"), so map any header that
+        // starts with a known name back onto that name.
+        ['imageurl','functiontext','correctchoice'].forEach(base => {
+          if(obj[base]) return;
+          const k = headers.find(h => h.startsWith(base) && obj[h]);
+          if(k) obj[base] = obj[k];
+        });
         return obj;
       }).filter(r => Object.values(r).some(v => v));
       console.log('Neurole: loaded', fullBank.length, 'questions | sample image:', fullBank[0]?.imageurl || fullBank[0]?.image || 'check headers above');
@@ -1460,9 +1466,9 @@ function setupAccordion(toggleId, bodyId, loadFn){
 setupAccordion('learn-toggle', 'learn-tab-body', () => {
   if(!learnRegions.length) loadLearnRegions();
 });
-setupAccordion('neuropsych-toggle', 'neuropsych-tab-body', null);
+if(document.getElementById('neuropsych-toggle')) setupAccordion('neuropsych-toggle', 'neuropsych-tab-body', null);
 
-document.getElementById('start-neuropsych-btn').addEventListener('click', () => {
+document.getElementById('start-neuropsych-btn')?.addEventListener('click', () => {
   window.location.href = 'neuroanatomy-play.html?' + new URLSearchParams({
     category: 'Neuropsychology', difficulty: 'all', count: '10'
   }).toString();

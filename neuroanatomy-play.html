@@ -39,10 +39,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Canonical URL -->
 <link rel="canonical" href="https://neurole.org/neuroanatomy.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" type="image/png" href="/mtb-favicon-32x32.png" sizes="32x32">
-  <link rel="icon" type="image/png" href="/mtb-favicon-16x16.png" sizes="16x16">
-  <link rel="shortcut icon" href="/mtb-favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/mtb-apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/mtb-android-chrome-192x192.png" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-MapTheBrain.png">
   <link rel="manifest" href="/site.webmanifest">
 <title>The Brainer, Neurole</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,9 +159,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .streak-chip.show{display:inline-block;animation:streakPop .35s cubic-bezier(.3,1.6,.5,1);}
   @keyframes streakPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-  .key-hint{font-family:var(--game-font);font-size:12px;color:var(--ink-soft);margin:10px 0 0;}
+  .key-hint{flex-basis:100%;width:100%;text-align:center;font-family:var(--game-font);font-size:12px;color:var(--ink-soft);margin:12px 0 0;}
   .key-hint kbd{font-family:var(--game-font);font-size:11px;font-weight:700;border:1.5px solid var(--rule);border-bottom-width:2.5px;border-radius:4px;padding:0 5px;background:var(--paper);color:var(--ink);}
-  @media (hover:none){.key-hint{display:none;}}
+  @media (hover:none), (max-width:640px){.key-hint{display:none;}}
+  :root[data-theme="dark"] .difficulty-badge.easy{color:#8FD3A9 !important;border-color:rgba(143,211,169,.35) !important;background:rgba(143,211,169,.08) !important;}
+  :root[data-theme="dark"] .difficulty-badge.medium{color:#F0CF7A !important;border-color:rgba(240,207,122,.35) !important;background:rgba(240,207,122,.08) !important;}
+  :root[data-theme="dark"] .difficulty-badge.hard{color:#F09A8E !important;border-color:rgba(240,154,142,.35) !important;background:rgba(240,154,142,.08) !important;}
   @media (prefers-reduced-motion: reduce){.streak-chip.show{animation:none;}}
 
   /* Next button */
@@ -764,7 +765,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="game-row">
         <div class="game-col-left">
           <div class="specimen" id="specimen">
-            <img id="specimen-img" src="" alt="Brain region to identify"
+            <img id="specimen-img" alt="Brain region to identify"
                  decoding="async" fetchpriority="high"
                  onerror="console.error('Neurole: image failed ->', this.src);"
                  onload="console.log('Neurole: image loaded ->', this.src);">
@@ -986,7 +987,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="config.js?v=136"></script>
-<script src="script.js?v=148"></script>
+<script src="script.js?v=149"></script>
 <script>
 document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
 document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
@@ -1079,6 +1080,14 @@ async function loadBank(){
       fullBank = dataRows.map(row => {
         const obj = {};
         headers.forEach((h,i) => obj[h] = (row[i]||'').trim());
+        // The sheet's headers get renamed now and then ("Image URL (steps)",
+        // "function_text (explaination of function)"), so map any header that
+        // starts with a known name back onto that name.
+        ['imageurl','functiontext','correctchoice'].forEach(base => {
+          if(obj[base]) return;
+          const k = headers.find(h => h.startsWith(base) && obj[h]);
+          if(k) obj[base] = obj[k];
+        });
         return obj;
       }).filter(r => Object.values(r).some(v => v));
       console.log('Neurole: loaded', fullBank.length, 'questions | sample image:', fullBank[0]?.imageurl || fullBank[0]?.image || 'check headers above');
@@ -1318,7 +1327,8 @@ function showQuestion(){
     // column, in case it isn't spelled exactly "Correct" in the sheet.
     let rawCorrect = findField(current,'Correct') || findField(current,'Correct Choice')
       || findField(current,'Correct Answer') || findField(current,'correct_choice') || '';
-    let correctLetter = rawCorrect.trim().toUpperCase().replace(/[^A-D]/g, '');
+    let correctLetter = rawCorrect.trim().toUpperCase();
+    correctLetter = ({K:'A',L:'B',M:'C',N:'D'})[correctLetter] || correctLetter.replace(/[^A-D]/g, '');
     // Last resort: scan every column in this row for one whose value is
     // literally just "A", "B", "C", or "D" on its own (ignoring the
     // Function A-D columns themselves, whose values are full sentences).
@@ -1439,7 +1449,9 @@ function selectChoice(btn){
     const explanationText = findField(current,'function_text') || '';
     if(current.qMode === 'function'){
       if(wrongExplainLabel) wrongExplainLabel.textContent = 'Which region?';
-      document.getElementById('wrong-explain-region').textContent = explanationText ? (correctText + ':') : (correctText + '.');
+      // Name the region (sheet column "Location") rather than repeating the function sentence
+      const regionName = (findField(current,'location') || '').trim() || correctText;
+      document.getElementById('wrong-explain-region').textContent = explanationText ? (regionName + ':') : (regionName + '.');
       document.getElementById('wrong-explain-text').textContent = explanationText;
       wrongExplain.style.display = 'block';
     } else {
@@ -1741,7 +1753,7 @@ setupAccordion('learn-toggle', 'learn-tab-body', () => {
 });
 setupAccordion('neuropsych-toggle', 'neuropsych-tab-body', null);
 
-document.getElementById('start-neuropsych-btn').addEventListener('click', () => {
+document.getElementById('start-neuropsych-btn')?.addEventListener('click', () => {
   selectedCategory = 'Neuropsychology';
   selectedDifficulty = 'all';
   document.querySelectorAll('.category-btn[data-difficulty]').forEach(b => b.classList.toggle('active', b.dataset.difficulty === 'all'));

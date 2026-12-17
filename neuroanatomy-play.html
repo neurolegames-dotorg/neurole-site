@@ -39,10 +39,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Canonical URL -->
 <link rel="canonical" href="https://neurole.org/neuroanatomy.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" type="image/png" href="/mtb-favicon-32x32.png" sizes="32x32">
-  <link rel="icon" type="image/png" href="/mtb-favicon-16x16.png" sizes="16x16">
-  <link rel="shortcut icon" href="/mtb-favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/mtb-apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/mtb-android-chrome-192x192.png" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-MapTheBrain.png">
   <link rel="manifest" href="/site.webmanifest">
 <title>The Brainer, Neurole</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,23 +63,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* --- Fun game typography & visuals --- */
   :root{
     --game-font:'Outfit',sans-serif;
-    --neuro-blue-deep:#153F66;
-    --neuro-blue:#2B72B8;
-    --neuro-blue-bright:#5C9FDB;
-    --plum:#0F2E4A;
+    --neuro-blue-deep:#5E4496;
+    --neuro-blue:#8A6FC4;
+    --neuro-blue-bright:#B9A6E3;
+    --plum:#432F70;
+    --mtb-yellow:#FBF1C4;
+    --mtb-yellow-deep:#E6C65A;
+    --mtb-yellow-ink:#5C4A0E;
   }
   :root[data-theme="dark"]{
-    --neuro-blue-deep:#5C9FDB;
-    --neuro-blue:#8FC1E8;
-    --neuro-blue-bright:#B8D9F2;
-    --plum:#3A7CB8;
+    --neuro-blue-deep:#C4AFE9;
+    --neuro-blue:#B7A5E0;
+    --neuro-blue-bright:#D4C2F2;
+    --plum:#8D74C9;
+    --mtb-yellow:rgba(240,214,120,.16);
+    --mtb-yellow-deep:#E8CB6A;
+    --mtb-yellow-ink:#F3DE93;
   }
   :root[data-theme="dark"] .btn:not(.ghost){
-    background:#153F66 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
+    background:#5E4496 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
   }
-  :root[data-theme="dark"] .btn:not(.ghost):hover{background:#0F2E4A !important;}
+  :root[data-theme="dark"] .btn:not(.ghost):hover{background:#432F70 !important;}
   :root[data-theme="dark"] .score-tag{
-    background:#153F66 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
+    background:#5E4496 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
   }
 
   /* Score bar, vivid pill style */
@@ -98,8 +102,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .score-pill{
     font-family:var(--game-font) !important;font-size:13px !important;font-weight:700;
-    background:var(--paper);color:var(--ink) !important;
-    border:1.5px solid var(--rule) !important;
+    background:var(--mtb-yellow);color:var(--mtb-yellow-ink) !important;
+    border:1.5px solid var(--mtb-yellow-deep) !important;
     padding:5px 14px !important;border-radius:5px !important;
     letter-spacing:.02em;text-transform:none !important;
   }
@@ -145,6 +149,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:#F5E4E1 !important;
     border-color:var(--signal-red) !important;
   }
+
+  /* Answer streak chip (light-yellow accent) */
+  .streak-chip{
+    font-family:var(--game-font);font-size:12.5px;font-weight:700;
+    background:var(--mtb-yellow);color:var(--mtb-yellow-ink);
+    border:1.5px solid var(--mtb-yellow-deep);border-radius:5px;padding:4px 11px;
+    display:none;
+  }
+  .streak-chip.show{display:inline-block;animation:streakPop .35s cubic-bezier(.3,1.6,.5,1);}
+  @keyframes streakPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+  .key-hint{flex-basis:100%;width:100%;text-align:center;font-family:var(--game-font);font-size:12px;color:var(--ink-soft);margin:12px 0 0;}
+  .key-hint kbd{font-family:var(--game-font);font-size:11px;font-weight:700;border:1.5px solid var(--rule);border-bottom-width:2.5px;border-radius:4px;padding:0 5px;background:var(--paper);color:var(--ink);}
+  @media (hover:none), (max-width:640px){.key-hint{display:none;}}
+  :root[data-theme="dark"] .difficulty-badge.easy{color:#8FD3A9 !important;border-color:rgba(143,211,169,.35) !important;background:rgba(143,211,169,.08) !important;}
+  :root[data-theme="dark"] .difficulty-badge.medium{color:#F0CF7A !important;border-color:rgba(240,207,122,.35) !important;background:rgba(240,207,122,.08) !important;}
+  :root[data-theme="dark"] .difficulty-badge.hard{color:#F09A8E !important;border-color:rgba(240,154,142,.35) !important;background:rgba(240,154,142,.08) !important;}
+  @media (prefers-reduced-motion: reduce){.streak-chip.show{animation:none;}}
 
   /* Next button */
   .next-row{margin-top:20px;}
@@ -552,7 +573,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .progress-bar-fill{
     height:100%;border-radius:3px;
-    background:var(--neuro-blue-deep);
+    background:linear-gradient(90deg,var(--neuro-blue-deep) 0%,var(--neuro-blue) 80%,var(--mtb-yellow-deep) 100%);
     transition:width .5s cubic-bezier(.4,0,.2,1);
   }
 
@@ -735,6 +756,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="game-stats-left">
           <span class="score-tag" id="score-tag">Question 1 of 10</span>
           <span class="score-pill" id="score-pill">Score: 0/0</span>
+          <span class="streak-chip" id="streak-chip" aria-live="polite"></span>
         </div>
         <span class="difficulty-badge" id="difficulty-badge" style="display:none;">...</span>
       </div>
@@ -743,7 +765,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="game-row">
         <div class="game-col-left">
           <div class="specimen" id="specimen">
-            <img id="specimen-img" src="" alt="Brain region to identify"
+            <img id="specimen-img" alt="Brain region to identify"
                  decoding="async" fetchpriority="high"
                  onerror="console.error('Neurole: image failed ->', this.src);"
                  onload="console.log('Neurole: image loaded ->', this.src);">
@@ -761,6 +783,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="next-row">
             <button class="btn ghost" id="next-btn" style="display:none;">Next region →</button>
+            <p class="key-hint">Keys: <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> for the next region.</p>
           </div>
         </div>
 
@@ -964,7 +987,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="config.js?v=136"></script>
-<script src="script.js?v=148"></script>
+<script src="script.js?v=149"></script>
 <script>
 document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
 document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
@@ -1057,6 +1080,14 @@ async function loadBank(){
       fullBank = dataRows.map(row => {
         const obj = {};
         headers.forEach((h,i) => obj[h] = (row[i]||'').trim());
+        // The sheet's headers get renamed now and then ("Image URL (steps)",
+        // "function_text (explaination of function)"), so map any header that
+        // starts with a known name back onto that name.
+        ['imageurl','functiontext','correctchoice'].forEach(base => {
+          if(obj[base]) return;
+          const k = headers.find(h => h.startsWith(base) && obj[h]);
+          if(k) obj[base] = obj[k];
+        });
         return obj;
       }).filter(r => Object.values(r).some(v => v));
       console.log('Neurole: loaded', fullBank.length, 'questions | sample image:', fullBank[0]?.imageurl || fullBank[0]?.image || 'check headers above');
@@ -1126,6 +1157,7 @@ document.querySelectorAll('.category-btn[data-qtype]').forEach(btn => {
 });
 
 async function startRound(countOption){
+  answerStreak = 0; updateStreakChip();
   // Wait for bank to load if it hasn't yet
   if(!bankReady){
     if(!bankLoading) loadBank();
@@ -1295,7 +1327,8 @@ function showQuestion(){
     // column, in case it isn't spelled exactly "Correct" in the sheet.
     let rawCorrect = findField(current,'Correct') || findField(current,'Correct Choice')
       || findField(current,'Correct Answer') || findField(current,'correct_choice') || '';
-    let correctLetter = rawCorrect.trim().toUpperCase().replace(/[^A-D]/g, '');
+    let correctLetter = rawCorrect.trim().toUpperCase();
+    correctLetter = ({K:'A',L:'B',M:'C',N:'D'})[correctLetter] || correctLetter.replace(/[^A-D]/g, '');
     // Last resort: scan every column in this row for one whose value is
     // literally just "A", "B", "C", or "D" on its own (ignoring the
     // Function A-D columns themselves, whose values are full sentences).
@@ -1343,6 +1376,33 @@ function showQuestion(){
   });
 }
 
+// ---- Sound effects + answer streak ----
+// Uses the site-wide Sound effects switch (window.NeuroleSound, in script.js).
+let answerStreak = 0;
+const MTB_WRONG_SOUND = new Audio('/wrong.mp3');
+MTB_WRONG_SOUND.preload = 'auto';
+const MTB_WIN_SOUND = new Audio('/menu/level-up.mp3');
+MTB_WIN_SOUND.preload = 'auto';
+function playMTBClip(clip, fallback){
+  if(window.NeuroleSound && window.NeuroleSound.isOff()) return;
+  try{
+    clip.currentTime = 0;
+    clip.volume = 0.8;
+    const p = clip.play();
+    if(p && p.catch) p.catch(() => { if(fallback) fallback(); });
+  }catch(e){ if(fallback) fallback(); }
+}
+function updateStreakChip(){
+  const chip = document.getElementById('streak-chip');
+  if(!chip) return;
+  if(answerStreak >= 2){
+    chip.textContent = '🔥 ' + answerStreak + ' in a row';
+    chip.classList.remove('show'); void chip.offsetWidth; chip.classList.add('show');
+  } else {
+    chip.classList.remove('show');
+  }
+}
+
 function selectChoice(btn){
   if(answered) return;
   answered = true;
@@ -1350,6 +1410,10 @@ function selectChoice(btn){
   const gotItRight = btn.dataset.correct === 'true';
   if(gotItRight) correctCount++;
   roundResults.push(gotItRight);
+  answerStreak = gotItRight ? answerStreak + 1 : 0;
+  updateStreakChip();
+  if(gotItRight){ if(window.NeuroleSound) window.NeuroleSound.correct(); }
+  else playMTBClip(MTB_WRONG_SOUND, () => window.NeuroleSound && window.NeuroleSound.wrong());
   const pill = document.getElementById('score-pill');
   if(pill){
     pill.textContent = 'Score: ' + correctCount + '/' + (qIndex+1);
@@ -1385,7 +1449,9 @@ function selectChoice(btn){
     const explanationText = findField(current,'function_text') || '';
     if(current.qMode === 'function'){
       if(wrongExplainLabel) wrongExplainLabel.textContent = 'Which region?';
-      document.getElementById('wrong-explain-region').textContent = explanationText ? (correctText + ':') : (correctText + '.');
+      // Name the region (sheet column "Location") rather than repeating the function sentence
+      const regionName = (findField(current,'location') || '').trim() || correctText;
+      document.getElementById('wrong-explain-region').textContent = explanationText ? (regionName + ':') : (regionName + '.');
       document.getElementById('wrong-explain-text').textContent = explanationText;
       wrongExplain.style.display = 'block';
     } else {
@@ -1439,6 +1505,28 @@ function recordMTBPlay(){
   try{ localStorage.setItem('neurole_neuro_streak', JSON.stringify(streak)); }catch(e){}
   return streak;
 }
+
+// Keyboard: 1-4 (or A-D) answers, Enter / Space / → goes to the next region
+document.addEventListener('keydown', (e) => {
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  const play = document.getElementById('game-play');
+  if(!play || play.style.display === 'none') return;
+  if(document.querySelector('.modal-backdrop.open, .htp-backdrop.open')) return;
+  const k = e.key.toLowerCase();
+  const idx = ['1','2','3','4'].indexOf(k) >= 0 ? ['1','2','3','4'].indexOf(k) : ['a','b','c','d'].indexOf(k);
+  if(idx >= 0 && !answered){
+    const btns = document.querySelectorAll('#choices .choice-btn:not(.choice-btn-placeholder)');
+    if(btns[idx]){ e.preventDefault(); selectChoice(btns[idx]); }
+    return;
+  }
+  const next = document.getElementById('next-btn');
+  if(answered && next && next.style.display !== 'none' && (k === 'enter' || k === ' ' || k === 'arrowright')){
+    if(t && t.tagName === 'BUTTON' && t !== next && k !== 'arrowright') return; // let focused buttons handle their own Enter
+    e.preventDefault(); next.click();
+  }
+});
 
 document.getElementById('next-btn').addEventListener('click', () => {
   qIndex++;
@@ -1499,6 +1587,7 @@ document.getElementById('next-btn').addEventListener('click', () => {
     setNeuroStat('neuro-stat-best', bestPct + '%');
 
     document.getElementById('neuro-result-modal').classList.add('open');
+    if(pct >= 50) playMTBClip(MTB_WIN_SOUND, () => window.NeuroleSound && window.NeuroleSound.correct());
     renderGoogleSignIn('neuro-google-container', () => {
       document.getElementById('neuro-google-container').innerHTML =
         `<p class="rmodal-signed">✓ Signed in as ${googleSignInState.email}, progress saved!</p>`;
@@ -1664,7 +1753,7 @@ setupAccordion('learn-toggle', 'learn-tab-body', () => {
 });
 setupAccordion('neuropsych-toggle', 'neuropsych-tab-body', null);
 
-document.getElementById('start-neuropsych-btn').addEventListener('click', () => {
+document.getElementById('start-neuropsych-btn')?.addEventListener('click', () => {
   selectedCategory = 'Neuropsychology';
   selectedDifficulty = 'all';
   document.querySelectorAll('.category-btn[data-difficulty]').forEach(b => b.classList.toggle('active', b.dataset.difficulty === 'all'));
@@ -1734,6 +1823,8 @@ document.getElementById('start-beginner-btn').addEventListener('click', () => {
     <div class="htp-section">
       <p class="htp-section-title">Tips</p>
       <p class="htp-line">Start with "Easy" difficulty if you're new to neuroanatomy.</p>
+      <p class="htp-line">On a keyboard, press <strong>1–4</strong> to answer and <strong>Enter</strong> for the next region.</p>
+      <p class="htp-line">Chain correct answers to build a 🔥 streak. Sounds can be switched off in the menu's Settings.</p>
       <p class="htp-line">Every wrong answer gets explained, read it before moving on.</p>
     </div>
   </div>

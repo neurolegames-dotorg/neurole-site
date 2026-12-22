@@ -11,6 +11,10 @@
  *      greyed-out, empty version of the game.
  *   3. As soon as the internet comes back, the page reloads by itself.
  *
+ * Diagnosely is different: it never shows the synapse screen. The empty,
+ * greyed-out outline of the game shows from the moment the page opens and
+ * is swapped for the real case as soon as it has loaded.
+ *
  * It also registers /sw.js, which keeps a copy of the game pages so they
  * can open at all without wifi.
  */
@@ -31,8 +35,12 @@
 
   var OFFLINE = navigator.onLine === false;
 
+  // Diagnosely: the outline of the game IS the loading screen
+  var OUTLINE_ONLY = GAME === 'diagnosely';
+  if(OUTLINE_ONLY) root.classList.add('nl-offline', 'nl-boot');
+
   // Offline: hide the page straight away so the broken game never flashes
-  if(OFFLINE) root.classList.add('nl-wait');
+  if(OFFLINE && !OUTLINE_ONLY) root.classList.add('nl-wait');
 
   var css = '' +
     'html.nl-wait body > *:not(#nl-loader){visibility:hidden !important;}' +
@@ -57,16 +65,16 @@
     'html.nl-offline button:not(.hamburger-btn):not(.mobile-nav-close):not(.theme-toggle-btn),html.nl-offline input{pointer-events:none;}' +
 
     /* Diagnosely */
-    'html.nl-offline .dx2-case,html.nl-offline #result-area,html.nl-offline #sheet-warning-banner,html.nl-offline #closest-note,' +
-    'html.nl-offline .dx2-intro,html.nl-offline .dx2-fine,html.nl-offline .dxe,html.nl-offline .why-pop,html.nl-offline .dx2-ac{display:none !important;}' +
+    'html.nl-offline #result-area,html.nl-offline #sheet-warning-banner,html.nl-offline #closest-note,' +
+    'html.nl-offline:not(.nl-boot) .dx2-intro,html.nl-offline .dxe,html.nl-offline .why-pop,html.nl-offline .dx2-ac{display:none !important;}' +
+    'html.nl-boot .dx2-intro button{pointer-events:auto;}' +
     'html.nl-offline #game-content{display:block !important;}' +
     'html.nl-offline .dx2-cols{display:grid !important;}' +
     'html.nl-offline #guess-area{display:block !important;}' +
-    'html.nl-offline .dx2-qbox{min-height:420px;}' +
+    // same boxes in the same places as the real game, so nothing jumps
+    'html.nl-offline .dx2-case{display:block !important;min-height:88px;}' +
+    'html.nl-offline .dx2-case > *,html.nl-offline #hint-badge{visibility:hidden;}' +
     'html.nl-offline .dx2-qbox > *:not(.dx2-empty){display:none !important;}' +
-    'html.nl-offline .dx2-slot{min-height:64px;}' +
-    'html.nl-offline .dx2-qbox{background:#F4F4F4 !important;border:none !important;border-radius:22px !important;}' +
-    ':root[data-theme="dark"].nl-offline .dx2-qbox{background:#26252C !important;}' +
     'html.nl-offline .syn-dot{background:#C9C9C9 !important;border-color:#C9C9C9 !important;}' +
     'html.nl-offline .choice-btn-placeholder{background:#EDEDED !important;border:none !important;min-height:52px;border-radius:12px !important;}' +
     'html.nl-offline .choice-btn-placeholder::before,html.nl-offline .choice-btn-placeholder::after{display:none !important;}' +
@@ -192,6 +200,16 @@
   function begin(reason){
     if(started) return; started = true;
     reason = reason || 'offline';
+
+    // Diagnosely: no synapse screen, just keep the empty outline up
+    if(OUTLINE_ONLY){
+      root.classList.add('nl-offline');
+      root.classList.remove('nl-boot');
+      skeleton();
+      if(reason === 'offline') window.addEventListener('online', function(){ location.reload(); });
+      return;
+    }
+
     var loader = buildLoader();
 
     // Missing page (404): the neuron screen stays, and a link home fades in
@@ -225,7 +243,25 @@
 
   // Games can show the same screen themselves, e.g. when there is no case today:
   //   window.NeuroleLoader.show('nocase')
-  window.NeuroleLoader = { show: function(reason){ begin(reason || 'nocase'); } };
+  // Diagnosely also calls outline() when it starts loading a case and ready()
+  // once the case is in, which swaps the outline for the real game.
+  var oldPlaceholder = null;
+  window.NeuroleLoader = {
+    show: function(reason){ begin(reason || 'nocase'); },
+    outline: function(){
+      var input = document.getElementById('mobile-dx-input');
+      if(input && oldPlaceholder === null) oldPlaceholder = input.placeholder;
+      skeleton();
+    },
+    ready: function(){
+      if(OFFLINE || started) return;
+      root.classList.remove('nl-offline', 'nl-boot');
+      var input = document.getElementById('mobile-dx-input');
+      if(input){ input.disabled = false; if(oldPlaceholder !== null) input.placeholder = oldPlaceholder; }
+      var g = document.getElementById('past-guesses');
+      if(g) g.innerHTML = '';
+    }
+  };
 
   if(OFFLINE){
     if(document.body) begin('offline');

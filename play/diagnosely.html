@@ -49,7 +49,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
 <script src="/theme-init.js?v=126"></script>
-<script src="/offline-loader.js?v=2" data-game="diagnosely"></script><meta name="color-scheme" content="light dark">
+<script src="/offline-loader.js?v=4" data-game="diagnosely"></script><meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/style.css?v=185">
 <style>
 
@@ -1875,6 +1875,8 @@ async function loadCase(){
   state.caseNum = caseNum;
   const caseNumEl = document.getElementById('case-number');
   if(caseNumEl) caseNumEl.textContent = 'Case #' + caseNum + (archiveMode ? ' · Archive' : '');
+  // The empty outline of the game is the loading screen
+  if(window.NeuroleLoader && window.NeuroleLoader.outline) window.NeuroleLoader.outline();
   let chosen = null;
   try{
     // Load CSV raw, read by column position
@@ -1931,7 +1933,21 @@ async function loadCase(){
     const byDate = {};
     allRows.forEach(r => { const d = normalizeSheetDate(r[0]); if(d && !byDate[d]) byDate[d] = r; });
     const hasDates = Object.keys(byDate).length > 0;
-    const row = hasDates ? byDate[targetDate] : (idx >= 0 ? allRows[idx] : null);
+    const playable = r => !!r && [1,2,3,4,5].some(i => (r[i]||'').trim()) && !!(r[6]||'').trim();
+    let row = hasDates ? byDate[targetDate] : (idx >= 0 ? allRows[idx] : null);
+    state.caseDate = targetDate;
+    // No finished case for this date: use the last one before it. Cases dated
+    // later are skipped so an upcoming case is never given away early.
+    if(!playable(row)){
+      if(hasDates){
+        const last = Object.keys(byDate).filter(d => d < targetDate && playable(byDate[d])).sort().pop();
+        row = last ? byDate[last] : null;
+        if(last) state.caseDate = last;
+      } else {
+        row = allRows.slice(0, Math.max(0, idx)).filter(playable).pop() || null;
+      }
+      if(row) console.warn('Neurole: no case for', targetDate, '- using the last one:', state.caseDate);
+    }
     console.log('Neurole: looking for', hasDates ? 'date ' + targetDate : 'row ' + idx, '→', row ? 'found' : 'none');
     if(row){
       // col 0=date(skip), col 1-5=symptoms, col 6=answer, col 7=synonyms, col 8=explanation, col 9=author
@@ -1964,8 +1980,7 @@ async function loadCase(){
     document.querySelectorAll('.dx2-case, .dx2-cols, #guess-area').forEach(el => el.style.display='none');
     ['toolbar-bulb-btn','toolbar-chat-btn'].forEach(id => { const b=document.getElementById(id); if(b) b.disabled=true; });
     document.getElementById('start-screen').style.display='none';
-    // No case in the sheet for this date: show the synapse loading screen,
-    // which then settles into the greyed-out empty board.
+    // Nothing could be loaded at all: leave the empty outline up.
     if(window.NeuroleLoader){ window.NeuroleLoader.show('nocase'); }
     else {
       const area = document.getElementById('result-area');
@@ -1973,12 +1988,16 @@ async function loadCase(){
     }
     return;
   }
+  if(window.NeuroleLoader && window.NeuroleLoader.ready) window.NeuroleLoader.ready();
   state.shown = 1;
   renderSymptoms();
   renderPastGuesses();
   initAskPanel();
 
-  const savedProgress = loadDailyProgress();
+  let savedProgress = loadDailyProgress();
+  // Guesses made on a different case (e.g. today's case was added to the sheet
+  // after someone had started the stand-in) don't carry over.
+  if(savedProgress && savedProgress.answer && normalize(savedProgress.answer) !== normalize(state.answer)) savedProgress = null;
   if(savedProgress && !state.alreadyCompletedToday){
     state.guesses = savedProgress.guesses || [];
     state.attemptsUsed = savedProgress.attemptsUsed || 0;
@@ -2732,7 +2751,7 @@ function saveDailyProgress(){
       ai: el.querySelector('.dx-assessment-a').classList.contains('ai-generated')
     }));
     localStorage.setItem(dailyStorageKey() + '_progress', JSON.stringify({
-      guesses: state.guesses, attemptsUsed: state.attemptsUsed, shown: state.shown,
+      answer: state.answer, guesses: state.guesses, attemptsUsed: state.attemptsUsed, shown: state.shown,
       questionsAsked: questionsAsked, assessmentEntries
     }));
   }catch(err){}

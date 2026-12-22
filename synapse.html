@@ -19,7 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Synapse, Connect Neuroscience Terms | Neurole</title>
 <script src="theme-init.js?v=126"></script>
-<script src="/offline-loader.js?v=2" data-game="synapse"></script><meta name="color-scheme" content="light dark">
+<script src="/offline-loader.js?v=4" data-game="synapse"></script><meta name="color-scheme" content="light dark">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=185">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -571,25 +571,32 @@ body{animation:none;}
   function normalizeSynDate(s){
     const parts = String(s || '').trim().split(/[-\/]/).map(Number);
     if(parts.length !== 3 || parts.some(isNaN)) return '';
+    if(parts[0] > 31) return parts[1] + '-' + parts[2] + '-' + parts[0];   // 2026-9-4 style
     return parts[0] + '-' + parts[1] + '-' + parts[2];
   }
 
-  // NEW: used only when the sheet has NO row for today.
-  // Instead of always showing the last row (which got stuck on one old puzzle),
-  // we restart the sheet from the FIRST puzzle on the first day after the sheet runs out,
-  // then walk forward one puzzle per day (second, third, ...), looping forever.
+  // True when a row has all four themes and all sixteen words.
+  function isCompleteRow(row){
+    return GROUP_ORDER.every(function(color){
+      return (findField(row, 'Theme ' + color) || '').trim() &&
+        [1,2,3,4].every(function(n){ return (findField(row, color + n) || '').trim(); });
+    });
+  }
+
+  // Used only when the sheet has no finished puzzle for today: use the last one,
+  // meaning the newest puzzle dated before today. Puzzles dated later are skipped
+  // so an upcoming one is never given away early. No dates at all: the last row.
   function pickFallbackRow(rows, todayStr){
     const today = parseSynDateStr(todayStr);
-    let lastDate = null;                       // date of the newest puzzle in the sheet
-    rows.forEach(function(r){
+    const complete = rows.filter(isCompleteRow);
+    let best = null, bestDate = null, anyDates = false;
+    complete.forEach(function(r){
       const d = parseSynDateStr(normalizeSynDate(findField(r, 'Date')));
-      if(!isNaN(d.getTime()) && (!lastDate || d > lastDate)) lastDate = d;
+      if(isNaN(d.getTime())) return;
+      anyDates = true;
+      if(d < today && (!bestDate || d >= bestDate)){ best = r; bestDate = d; }
     });
-    if(lastDate && today > lastDate){
-      const daysPast = Math.round((today - lastDate) / 86400000);   // days since the sheet ran out
-      return rows[(daysPast - 1) % rows.length];                    // 1 day past -> first row
-    }
-    return rows[0];                            // gap inside the sheet, or no dates at all
+    return best || (anyDates ? null : complete[complete.length - 1]) || null;
   }
 
   async function loadSynapsePuzzle(){
@@ -601,10 +608,10 @@ body{animation:none;}
     // CHANGED: compare normalised dates, so "9/4/2026" and "09-04-2026" still match.
     let row = rows.find(r => normalizeSynDate(findField(r, 'Date')) === todayStr);
     let usedFallback = false;
-    if(!row){
+    if(!row || !isCompleteRow(row)){
       usedFallback = true;
-      // CHANGED: was "rows[rows.length - 1]" (always the last puzzle). Now we restart from the first.
       row = pickFallbackRow(rows, todayStr);
+      if(!row) throw new Error('No finished puzzle in the sheet yet.');
       console.warn('Neurole Synapse: no row found for today\'s date "' + todayStr + '". Using a fallback puzzle (Date: "' + (findField(row,'Date')||'(blank)') + '"). Add a row with Date = "' + todayStr + '" to fix this.');
     } else {
       console.log('Neurole Synapse: using today\'s row (Date: "' + todayStr + '").');

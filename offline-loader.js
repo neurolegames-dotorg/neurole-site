@@ -87,7 +87,7 @@
     'html.nl-offline #syn-game{display:block !important;}' +
     'html.nl-offline .syn-actions .btn{opacity:.45;}' +
 
-    /* The Brainer */
+    /* Neurole */
     'html.nl-offline #round-setup,html.nl-offline #ai-col,html.nl-offline #learn-fab,html.nl-offline #neuro-result-modal{display:none !important;}' +
     'html.nl-offline #game-play{display:block !important;}' +
     'html.nl-offline #specimen-img,html.nl-offline #specimen-cap{visibility:hidden !important;}' +

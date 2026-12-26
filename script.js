@@ -115,9 +115,9 @@ function buildDesignMenu(){
   const games = [
     { href:'/diagnosely.html', img:'/menu/menu-diagnosely.png', title:'Diagnosely', sub:'Guess the daily case',
       cur:['/diagnosely.html','/play/diagnosely.html','/diagnosely','/play/diagnosely'] },
-    { href:'/neuroanatomy.html', img:'/menu/menu-brainer.png', title:'The Brainer', sub:'Find the brain region',
+    { href:'/neuroanatomy.html', img:'/menu/menu-brainer.png', title:'Neurole', sub:'Find the brain region',
       cur:['/neuroanatomy.html','/neuroanatomy-play.html','/neuroanatomy','/neuroanatomy-play'] },
-    { href:'/synapse.html', img:'/menu/menu-synapse.png', title:'The Synapse', sub:'Connect the neuroscience terms',
+    { href:'/synapse.html#play', img:'/menu/menu-synapse.png', title:'The Synapse', sub:'Connect the neuroscience terms',
       cur:['/synapse.html','/synapse'] },
     { href:'/archive.html', img:'/menu/menu-archives.png', title:'Archives', sub:'Play all of the past games',
       cur:['/archive.html','/archive'] }
@@ -414,7 +414,7 @@ async function loadFunFact(){
 }
 
 
-// Short-answer instruction used by Diagnosely (the Brainer keeps the longer default)
+// Short-answer instruction used by Diagnosely (Neurole keeps the longer default)
 window.NEUROLE_BRIEF_AI = 'You are a concise neuroscience tutor in an educational game. Be brief: answer in 1-2 short sentences, under 35 words. No lists, no preamble, no restating the question.';
 
 // ---------- Shared AI ask helper (used by both games) ----------
@@ -488,7 +488,7 @@ In 1-2 short sentences (under 40 words total), say what "${guess}" is (its key f
   return answer || null;
 }
 
-// Explains, for The Brainer's Region mode, both why the player's chosen
+// Explains, for Neurole's Region mode, both why the player's chosen
 // region was wrong AND why the correct region is actually correct.
 // generated live since we don't have canned distractor explanations for
 // every possible wrong choice on every question.

@@ -107,6 +107,13 @@ body.hm{
 }
 .hm-links a:hover::before,.hm-links a:focus-visible::before{clip-path:inset(0 0 0 0);}
 .hm-links a:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:3px;}
+.hm-cover{position:absolute;inset:0;z-index:1;}
+.hm-info{position:relative;z-index:2;pointer-events:none;} .hm-info a{pointer-events:auto;}
+.hm-links.two{flex-wrap:wrap;width:max-content;max-width:164px;row-gap:6px;}
+.hm-links .how{margin-left:0;} .hm-links.two .how{margin-left:auto;}
+/* Play Daily keeps its green stroke all the time */
+.hm-links .daily::before{background:#8FE39A;clip-path:none;height:1.05em;bottom:-1px;left:-3px;right:-8px;}
+:root[data-theme="dark"] .hm-links .daily::before{background:#23703A;}
 .hm-tall{grid-row:1/3;flex-direction:column;}
 .hm-tall .hm-info{padding:0 20px 28px 24px;}
 .hm-tall h3{font-size:25px !important;}
@@ -131,7 +138,7 @@ body.hm{
 .syn-w.on{background:var(--tile-on);}
 .syn-w.hop{animation:pvhop .3s ease;}
 
-/* The Brainer: brain and four answer boxes */
+/* Neurole: brain and four answer boxes */
 .br-pic{position:absolute;left:4%;top:9%;width:54%;height:82%;}
 .br-pic svg{width:100%;height:100%;display:block;}
 .br-pic path{transition:fill .3s;}
@@ -235,7 +242,7 @@ footer.hm-foot{position:relative;margin:0;border:0;padding:0 0 max(14px,env(safe
     {"@type":"EducationalOrganization","name":"Neurole","url":"https://neurole.org/","description":"Daily neuroscience games."},
     {"@type":"ItemList","name":"Neurole Games","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Diagnosely","url":"https://neurole.org/diagnosely.html","description":"Daily diagnosis game - ask and diagnose."},
-      {"@type":"ListItem","position":2,"name":"The Brainer","url":"https://neurole.org/neuroanatomy.html","description":"Neuroanatomy game."}
+      {"@type":"ListItem","position":2,"name":"Neurole","url":"https://neurole.org/neuroanatomy.html","description":"Neuroanatomy game."}
     ]}
   ]
 }
@@ -263,8 +270,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="mobile-nav-brand"></div>
   <ul class="mobile-nav-items">
     <li><a href="diagnosely.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="daily-case-icon.png" alt=""></span>Diagnosely</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="neuroanatomy.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="map-brain-icon.png" alt=""></span>The Brainer</span> <span class="nav-arrow">›</span></a></li>
-    <li><a href="synapse.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="synapse-icon.png" alt=""></span>The Synapse</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="neuroanatomy.html"><span class="nav-item-left"><span class="nav-item-icon"><img src="map-brain-icon.png" alt=""></span>Neurole</span> <span class="nav-arrow">›</span></a></li>
+    <li><a href="synapse.html#play"><span class="nav-item-left"><span class="nav-item-icon"><img src="synapse-icon.png" alt=""></span>The Synapse</span> <span class="nav-arrow">›</span></a></li>
     <li><a href="archive.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#C9982F;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 13h4"/></svg></span>Case Archive</span> <span class="nav-arrow">›</span></a></li>
     <li><a href="about.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#5C5C66;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="0.6" fill="#fff" stroke="none"/></svg></span>About</span> <span class="nav-arrow">›</span></a></li>
     <li><a href="volunteer.html"><span class="nav-item-left"><span class="nav-item-icon" style="background:#B8577A;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Join Us</span> <span class="nav-arrow">›</span></a></li>
@@ -287,24 +294,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>Games</h2>
     <div class="hm-grid">
       <article class="hm-card hm-tall" data-demo="diagnosely">
+        <a class="hm-cover" href="diagnosely.html" tabindex="-1" aria-hidden="true"></a>
         <div class="hm-stage" aria-hidden="true"></div>
         <div class="hm-info">
           <h3>Diagnosely</h3>
-          <div class="hm-links"><a href="diagnosely.html" aria-label="Play Diagnosely">Play</a><a href="diagnosely.html#how-to-play" aria-label="How to play Diagnosely">How to Play</a></div>
+          <div class="hm-links"><a href="diagnosely.html" aria-label="Play Diagnosely">Play</a><a class="how" href="diagnosely.html#how-to-play" aria-label="How to play Diagnosely">How to Play</a></div>
         </div>
       </article>
       <article class="hm-card hm-wide" data-demo="synapse">
+        <a class="hm-cover" href="synapse.html#play" tabindex="-1" aria-hidden="true"></a>
         <div class="hm-stage" aria-hidden="true"></div>
         <div class="hm-info">
           <h3>The Synapse</h3>
-          <div class="hm-links"><a href="synapse.html" aria-label="Play The Synapse">Play</a><a href="synapse.html#how-to-play" aria-label="How to play The Synapse">How to Play</a></div>
+          <div class="hm-links"><a href="synapse.html#play" aria-label="Play The Synapse">Play</a><a class="how" href="synapse.html#how-to-play" aria-label="How to play The Synapse">How to Play</a></div>
         </div>
       </article>
       <article class="hm-card hm-wide" data-demo="brainer">
+        <a class="hm-cover" href="neuroanatomy.html" tabindex="-1" aria-hidden="true"></a>
         <div class="hm-stage" aria-hidden="true"></div>
         <div class="hm-info">
-          <h3>The Brainer</h3>
-          <div class="hm-links"><a href="neuroanatomy.html" aria-label="Play The Brainer">Play</a><a href="neuroanatomy.html#how-to-play" aria-label="How to play The Brainer">How to Play</a></div>
+          <h3>Neurole</h3>
+          <div class="hm-links two"><a href="neuroanatomy.html" aria-label="Play Neurole">Play</a><a class="daily" href="neuroanatomy.html?mode=daily" aria-label="Play Neurole daily">Play Daily</a><a class="how" href="neuroanatomy.html#how-to-play" aria-label="How to play Neurole">How to Play</a></div>
         </div>
       </article>
     </div>
@@ -326,8 +336,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div><h2>Games</h2><ul>
         <li><a href="diagnosely.html"><img src="/menu/menu-diagnosely.png" alt="">Diagnosely</a></li>
-        <li><a href="neuroanatomy.html"><img src="/menu/menu-brainer.png" alt="">The Brainer</a></li>
-        <li><a href="synapse.html"><img src="/menu/menu-synapse.png" alt="">The Synapse</a></li>
+        <li><a href="neuroanatomy.html"><img src="/menu/menu-brainer.png" alt="">Neurole</a></li>
+        <li><a href="synapse.html#play"><img src="/menu/menu-synapse.png" alt="">The Synapse</a></li>
         <li><a href="archive.html">Case Archive</a></li></ul></div>
       <div><h2>Get Involved</h2><ul>
         <li><a href="volunteer.html">Join Us</a></li>
@@ -364,7 +374,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="config.js?v=136"></script>
 <script src="games-data.js?v=125"></script>
-<script src="script.js?v=148"></script>
+<script src="script.js?v=151"></script>
 <script>
 /* ---- Pink overscroll below the footer ---- */
 addEventListener('scroll', () => {

@@ -45,78 +45,201 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&family=Lora:wght@400..700&display=swap" rel="stylesheet">
 <script src="theme-init.js?v=126"></script><meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css?v=185">
 <style>
-/* ── Synapse hero ── */
-.hero-synapse{padding:0;overflow:hidden;}
-.synapse-stage{
-  position:relative;
-  width:100vw;margin-left:calc(-50vw + 50%);
-  height:clamp(210px,34vw,460px);
-  background:var(--paper-deep);
+/* ============ Homepage ============ */
+@font-face{font-family:'Chunk Five';font-display:swap;src:url('/menu/chunkfive.woff2') format('woff2');}
+:root{--game-font:Arial,'Helvetica Neue',Helvetica,sans-serif;}
+html{background:#fff !important;scroll-padding-top:var(--hm-top,234px);}
+html.hm-at-end{background:#D3559B !important;}
+body.hm{
+  --pink:#CD5B98; --pink-deep:#D3559B; --yellow:#FFFDC0; --brush:#FFEE8C;
+  --bg:#fff; --text:#000; --card:#F4F4F4; --tile:#fff; --tile-on:#D9D9DE; --line:#DDD9E2; --slot:#E2E2E4; --soft:#5b5862;
+  --serif:'Lora',Georgia,serif; --sans:Arial,'Helvetica Neue',Helvetica,sans-serif;
+  padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);
 }
-.synapse-neuron{position:absolute;top:5%;height:76%;z-index:2;}
-.synapse-neuron-left{left:0;aspect-ratio:520/300;}
-.synapse-neuron-right{right:0;aspect-ratio:450/300;}
-.synapse-gap{
-  position:absolute;top:0;bottom:0;left:50%;right:43%;
-  overflow:visible;z-index:1;
+:root[data-theme="dark"]{background:#111217 !important;}
+:root[data-theme="dark"].hm-at-end{background:#D3559B !important;}
+:root[data-theme="dark"] body.hm{--bg:#111217;--text:#F2F0F6;--card:#1E1F26;--tile:#2B2C35;--tile-on:#53535F;--line:#3A3844; --slot:#33343D;--soft:#B3AFBC;--brush:#6D5F16;}
+
+/* Header + pink banner: both stay pinned while the page scrolls.
+   To let the pink banner scroll away instead, move .hm-banner out of .hm-top in the HTML. */
+.hm-top{position:sticky;top:0;z-index:50;background:var(--bg);}
+.hm-bar{display:flex;align-items:center;height:109px;padding:0 60px 0 15px;}
+.hm-bar .hamburger-btn{width:70px;height:60px;gap:9px;border-radius:8px;}
+.hm-bar .hamburger-btn span{width:56px;height:4px;background:var(--text);}
+.hm-bar .hamburger-btn.is-open span:nth-child(n){transform:none;opacity:1;width:56px;}
+.hm-logo{margin-left:27px;display:block;}
+.hm-logo img{height:68px;width:auto;}
+:root[data-theme="dark"] .hm-logo img{filter:invert(1);}
+.hm-login{
+  margin-left:auto;min-width:115px;height:47px;padding:0 24px;border-radius:99px;
+  border:1.5px solid var(--text);background:none;color:var(--text);font:700 17px/1 var(--sans);
+  transition:background-color .15s,color .15s;
 }
-.neurotransmitter{
-  position:absolute;top:50%;left:0;
-  width:24px;height:24px;border-radius:50%;
-  transform:translate(-50%,-50%);
-  opacity:1;
-  transition:left .05s linear;
+.hm-login:hover{background:var(--text);color:var(--bg);}
+.hm-banner{
+  background:var(--pink);color:#fff;height:125px;display:flex;align-items:center;justify-content:center;gap:15px;padding:0 20px;
 }
-.neurotransmitter.is-icon{
-  width:52px;height:52px;border-radius:13px;
-  background:var(--paper) !important;
-  display:flex;align-items:center;justify-content:center;
+.hm-banner p{margin:0;font:700 29.5px/1.2 var(--serif);}
+.hm-banner a{
+  color:#fff !important;flex:none;width:124px;height:42px;border:2px solid #fff;border-radius:50%/50%;border-radius:62px/21px;
+  display:flex;align-items:center;justify-content:center;font:700 17px/1 var(--sans);transition:background-color .15s,color .15s;
 }
-.neurotransmitter.is-icon img{width:70%;height:70%;object-fit:contain;}
-.hero-headline-overlay{
-  position:absolute;left:0;bottom:0;
-  padding:0 0 32px 40px;
-  text-align:left;z-index:3;
-  opacity:0;
-  animation:heroTextIn .35s ease .25s forwards;
+.hm-banner a:hover{background:#fff;color:var(--pink) !important;}
+/* Shorter pinned area on ordinary laptop screens, so the page keeps most of the window */
+@media(max-height:950px){
+  .hm-bar{height:78px;} .hm-banner{height:76px;}
+  .hm-logo img{height:52px;} .hm-login{height:42px;}
+  .hm-bar .hamburger-btn span{width:44px;height:3.5px;} .hm-bar .hamburger-btn{gap:8px;}
+  .hm-bar .hamburger-btn.is-open span:nth-child(n){width:44px;}
 }
-.hero-headline-overlay h1{
-  font-family:var(--serif-display);font-weight:800;
-  font-size:clamp(30px,5vw,52px);margin:0 0 4px;letter-spacing:-.02em;color:var(--ink);
-  line-height:1;
+
+/* Hero */
+.hm-hero{margin-top:32px;padding:0;background:var(--yellow);overflow:hidden;position:relative;}
+.hm-hero h1{margin:0 !important;padding:0 !important;line-height:0 !important;}
+.hm-hero svg{display:block;width:100%;height:auto;}
+.hm-tag{margin:0;padding:32px 33px 0 20px;text-align:right;font:400 31.5px/43px var(--sans);}
+.hm-tag span{display:block;margin-left:auto;max-width:760px;}
+
+/* Games */
+.hm-games{padding:112px 3vw 200px 18.3vw;}
+.hm-games h2{margin:0 0 30px 12px;font:700 35px/1.3 var(--serif) !important;letter-spacing:0 !important;}
+.hm-grid{display:grid;grid-template-columns:358fr 688fr;grid-template-rows:1fr 1fr;gap:29px;height:clamp(480px,37.2vw,680px);}
+.hm-card{background:var(--card);border-radius:5px;position:relative;overflow:hidden;display:flex;min-width:0;min-height:0;}
+.hm-card h3{margin:0;font:700 30px/1.25 var(--serif) !important;letter-spacing:0 !important;white-space:nowrap;}
+.hm-links{display:flex;gap:22px;margin-top:8px;font:400 27px/1.4 var(--serif);white-space:nowrap;}
+.hm-links a{position:relative;z-index:0;color:var(--text) !important;padding:0 2px;}
+/* yellow highlighter stroke, painted on from the left */
+.hm-links a::before{
+  content:"";position:absolute;z-index:-1;left:-8px;right:-10px;bottom:4px;height:.62em;
+  background:var(--brush);
+  -webkit-mask:url('/join-brush.png') center/100% 100% no-repeat;mask:url('/join-brush.png') center/100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);transition:clip-path .28s ease-out;
 }
-.hero-headline-overlay p{
-  font-family:var(--serif-display);font-weight:700;
-  font-size:clamp(15px,2vw,19px);color:var(--neuro-blue-deep);margin:0;letter-spacing:-.01em;
+.hm-links a:hover::before,.hm-links a:focus-visible::before{clip-path:inset(0 0 0 0);}
+.hm-links a:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:3px;}
+.hm-tall{grid-row:1/3;flex-direction:column;}
+.hm-tall .hm-info{padding:0 20px 27px 55px;}
+.hm-tall h3{font-size:34px !important;}
+.hm-tall .hm-links{gap:33px;}
+.hm-wide .hm-info{width:248px;flex:none;padding:27px 0 0 4px;}
+.hm-stage{flex:1;min-width:0;min-height:0;position:relative;container-type:size;pointer-events:none;user-select:none;-webkit-user-select:none;font-family:var(--sans);}
+
+/* ---- shared by the three previews ---- */
+.pv{position:absolute;inset:0;color:var(--text);transition:opacity .25s;}
+.pv.fade{opacity:0;}
+.pv-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:5;opacity:0;transform:translate(var(--x,120px),var(--y,160px));transition:transform .42s cubic-bezier(.4,.1,.2,1),opacity .2s;}
+.pv-cursor.on{opacity:1;}
+.pv-cursor svg{display:block;transform-origin:3px 2px;transition:transform .1s;}
+.pv-cursor.tap svg{transform:scale(.78);}
+
+/* The Synapse: a small board of blank tiles */
+.syn-board{--w:min(62cqw,112cqh);--g:calc(var(--w)*.03);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.62);transform:translate(-50%,-50%);}
+.syn-w{
+  position:absolute;width:calc(25% - var(--g));height:calc(25% - var(--g));margin:calc(var(--g)/2);border-radius:4px;background:var(--tile);
+  left:calc(var(--c)*25%);top:calc(var(--r)*25%);transition:left .45s cubic-bezier(.4,0,.2,1),top .45s cubic-bezier(.4,0,.2,1),background-color .25s;
 }
-@keyframes heroTextIn{
-  from{opacity:0;}
-  to{opacity:1;}
+.syn-w.on{background:var(--tile-on);}
+.syn-w.hop{animation:pvhop .3s ease;}
+
+/* The Brainer: brain and four blank answer boxes */
+.br-pic{position:absolute;left:5%;top:9%;width:52%;height:82%;}
+.br-pic svg{width:100%;height:100%;display:block;}
+.br-pic path{stroke:#74357A;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;fill:#FCE3FE;transition:fill .3s;}
+.br-pic .ln{fill:none;stroke-width:1.5;opacity:.6;}
+.br-pic .hot{fill:#FFE14D;}
+.br-pic .hot.ok{fill:#5CB57C;}
+.br-ch{position:absolute;right:7%;width:30%;top:18%;bottom:18%;display:flex;flex-direction:column;gap:4cqh;}
+.br-ch i{flex:1;background:var(--tile);border-radius:4px;transition:background-color .2s;}
+.br-ch i.ok{background:#5CB57C;}
+
+/* Diagnosely: questions being asked on the left, guesses on the right */
+.dg{padding:8cqh 6.5cqw 6cqh;display:grid;grid-template-columns:1fr 1fr;gap:4cqw;font-size:min(3.8cqw,4cqh);}
+.dg-q{border:1.5px solid var(--soft);border-radius:10px;background:var(--tile);padding:.3em .85em;line-height:1.4;overflow:hidden;}
+.dg-q div{padding:.7em 0;border-bottom:1px solid var(--line);}
+.dg-q b,.dg-q span{display:block;}
+.dg-q span{color:var(--soft);animation:pvin .3s ease;}
+.dg-s{display:flex;flex-direction:column;gap:2.4cqh;}
+.dg-s i{flex:1;border-radius:8px;background:var(--slot);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:1.05em;}
+.dg .type::after{content:"";display:inline-block;vertical-align:-.15em;width:1.5px;height:1.1em;background:var(--text);margin-left:1px;animation:pvblink .8s steps(2) infinite;}
+.dg-s i.flip{animation:pvflip .6s linear;}
+.dg-s i.no{background:#A3A7AA;color:#fff;}
+.dg-s i.yes{background:#6AAA64;color:#fff;}
+
+@keyframes pvflip{
+  0%{transform:perspective(500px) rotateX(0);animation-timing-function:ease-in;}
+  50%{transform:perspective(500px) rotateX(-90deg);animation-timing-function:ease-out;}
+  100%{transform:perspective(500px) rotateX(0);}
 }
-#page-main{
-  opacity:0;
-  animation:mainFadeIn .4s ease .55s forwards;
+@keyframes pvin{from{opacity:0;transform:translateY(4px);}}
+@keyframes pvhop{40%{transform:translateY(-14%);}}
+@keyframes pvpop{from{transform:scale(.92);opacity:0;}}
+@keyframes pvblink{50%{opacity:0;}}
+
+/* Footer */
+footer.hm-foot{position:relative;margin:0;border:0;padding:0 0 max(14px,env(safe-area-inset-bottom));background:none !important;color:#fff !important;font-family:var(--sans);}
+.hm-foot{overflow:hidden;}
+.hm-dots{width:calc(100% + 8px);margin-left:-4px;height:9.6vw;min-height:70px;background:var(--pink-deep);transform:scaleY(-1);margin-bottom:-1px;
+  -webkit-mask:url('/join-halftone.png') center/100% 100% no-repeat;mask:url('/join-halftone.png') center/100% 100% no-repeat;}
+.hm-foot-in{background:var(--pink-deep);margin-bottom:calc(-1*max(14px,env(safe-area-inset-bottom)));padding:20px 0 max(14px,env(safe-area-inset-bottom));}
+.hm-cols{display:grid;grid-template-columns:532fr 280fr 210fr 280fr;padding:0 0 0 66px;}
+.hm-brand{display:flex;align-items:center;gap:20px;margin:0 0 4px;font:400 35px/1 'Chunk Five',var(--serif);}
+.hm-brand img{height:46px;width:auto;filter:invert(1);}
+.hm-cols p.d{margin:0 0 20px;max-width:330px;font-size:17px;line-height:26px;letter-spacing:.055em;}
+.hm-cols h2{margin:17px 0 18px;font:700 26px/1.3 var(--serif) !important;letter-spacing:0 !important;}
+.hm-cols ul{list-style:none;margin:0;padding:0;font-size:20.5px;line-height:31px;letter-spacing:.05em;}
+.hm-cols li a{display:inline-flex;vertical-align:top;align-items:center;gap:9px;}
+.hm-cols li a:hover,.hm-fine a:hover{text-decoration:underline;text-underline-offset:3px;}
+.hm-cols li img{width:25px;height:25px;object-fit:contain;}
+.hm-soc{display:flex;gap:18px;}
+.hm-soc a{width:29px;height:29px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s;}
+.hm-soc a:hover{transform:scale(1.12);}
+.hm-soc svg{width:18px;height:18px;display:block;}
+.hm-fine{margin:24px 8.7% 0;border-top:2px solid rgba(255,255,255,.9);padding:26px 0 8px;text-align:center;font-size:17px;letter-spacing:.05em;}
+.hm a:focus-visible,.hm button:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+
+@media(max-width:1180px){
+  .hm-games{padding-left:4vw;padding-right:4vw;}
 }
-@keyframes mainFadeIn{
-  from{opacity:0;}
-  to{opacity:1;}
+@media(max-width:980px){
+  .hm-grid{height:auto;grid-template-columns:1fr;grid-template-rows:none;gap:20px;}
+  .hm-tall{grid-row:auto;height:500px;}
+  .hm-wide{height:240px;}
+  .hm-tag{font-size:24px;line-height:33px;}
+  .hm-games{padding-top:70px;padding-bottom:110px;}
+  .hm-cols{grid-template-columns:1fr 1fr 1fr;padding:0 32px;gap:14px 24px;}
+  .hm-cols>div:first-child{grid-column:1/-1;}
 }
-@media(prefers-reduced-motion: reduce){
-  .hero-headline-overlay,#page-main{animation:none !important;opacity:1 !important;transform:none !important;}
+@media(max-width:640px){
+  .hm-bar{height:60px;padding:0 16px 0 6px;}
+  .hm-bar .hamburger-btn{width:48px;height:48px;gap:6px;}
+  .hm-bar .hamburger-btn span,.hm-bar .hamburger-btn.is-open span:nth-child(n){width:28px;height:3px;}
+  .hm-logo{margin-left:8px;} .hm-logo img{height:40px;}
+  .hm-login{min-width:0;height:36px;padding:0 18px;font-size:14px;}
+  .hm-banner{height:56px;gap:10px;padding:0 12px;}
+  .hm-banner p{font-size:clamp(12px,3.75vw,16px);white-space:nowrap;}
+  .hm-banner a{width:64px;height:30px;border-width:1.5px;border-radius:32px/15px;font-size:13px;}
+  .hm-hero{margin-top:14px;}
+  .hm-hero svg{width:106%;max-width:none;margin-left:-3%;}
+  .hm-tag{font-size:19px;line-height:27px;padding:20px 18px 0;}
+  .hm-games{padding:48px 16px 80px;}
+  .hm-games h2{margin:0 0 16px 2px;font-size:28px !important;}
+  .hm-tall{height:470px;} .hm-tall .hm-info{padding:0 20px 22px;}
+  .hm-wide{height:auto;flex-direction:column;}
+  .hm-wide .hm-stage{flex:none;height:auto;aspect-ratio:440/250;}
+  .hm-wide .hm-info{width:auto;padding:4px 20px 20px;}
+  .hm-card h3,.hm-tall h3{font-size:26px !important;}
+  .hm-links{font-size:22px;margin-top:4px;} .hm-links a{padding:5px 2px;} .hm-links a::before{bottom:9px;}
+  .hm-cols{grid-template-columns:1fr 1fr;padding:0 22px;}
+  .hm-cols h2{font-size:21px !important;margin:12px 0 8px;} .hm-cols ul{font-size:16px;line-height:34px;letter-spacing:.02em;}
+  .hm-cols p.d{font-size:15px;line-height:23px;letter-spacing:.02em;}
+  .hm-soc a{width:38px;height:38px;} .hm-soc svg{width:22px;height:22px;}
+  .hm-fine{font-size:12.5px;letter-spacing:.02em;margin:20px 22px 0;padding-top:18px;}
 }
-:root[data-theme="dark"] .synapse-neuron .neuron-body{fill:#C4AFF0 !important;stroke:#8A8A94 !important;}
-:root[data-theme="dark"] .synapse-neuron path:not(.neuron-body){stroke:#7A5FAF !important;}
-:root[data-theme="dark"] .synapse-neuron circle{fill:#7A5FAF !important;}
-@media(max-width:480px){
-  .synapse-neuron{height:47%;top:20%;}
-  .synapse-gap{left:50%;right:34%;}
-  .hero-headline-overlay{padding:0 0 22px 20px;}
-  .neurotransmitter.is-icon{width:24px;height:24px;border-radius:7px;}
-}
+@media(prefers-reduced-motion:reduce){.hm *,.hm *::before{transition:none !important;animation:none !important;}}
 </style>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -134,211 +257,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
-
-<style>
-:root{--game-font:'Outfit',sans-serif;}
-
-/* ── Hero ── */
-.hero-text h1{letter-spacing:-.01em;font-family:var(--serif-body),serif;font-weight:700;}
-.hero-text p{letter-spacing:.16em;font-family:var(--mono);font-weight:500;text-transform:uppercase;}
-
-/* ── Fun fact ── */
-.factbox{
-  padding:12px 24px;display:flex;flex-direction:column;gap:8px;max-width:1180px;margin:0 auto;
-  position:relative;overflow:hidden;
-}
-.factbox p{margin:0;font-family:var(--serif-body),Georgia,serif;font-size:19px;line-height:1.6;color:var(--ink);}
-.factbox .cite{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);}
-.factbox .cite a{color:var(--neuro-blue-deep);border-bottom:1px solid currentColor;text-decoration:none;}
-.fact-fullwidth{
-  width:100vw;margin-left:calc(-50vw + 50%);box-sizing:border-box;
-}
-
-/* ── Games spotlight, fun, energetic ── */
-.games-spotlight{
-  border-top:1px solid var(--rule);
-  border-bottom:1px solid var(--rule);
-  padding:32px 0;
-  margin:48px 0 0;
-  background:rgba(122,95,175,.06);
-}
-:root[data-theme="dark"] .games-spotlight{background:rgba(160,142,200,.07) !important;}
-.games-spotlight .eyebrow-pill{
-  display:block;
-  font-family:var(--mono);font-size:11px;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-soft);margin-bottom:14px;
-}
-.games-spotlight h2{
-  font-family:var(--serif-body),sans-serif;font-weight:700;
-  font-size:clamp(28px,4.5vw,42px);margin:0 0 10px;line-height:1.15;
-  letter-spacing:-.01em;
-}
-.games-spotlight .sub{
-  font-family:var(--game-font);color:var(--ink-soft);font-size:15.5px;
-  margin:0 auto 40px;max-width:440px;line-height:1.6;
-}
-
-.home-games-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;}
-@media(max-width:820px){.home-games-grid{grid-template-columns:1fr 1fr;gap:32px;}}
-@media(max-width:600px){.home-games-grid{grid-template-columns:1fr;gap:28px;}}
-
-.home-game-card{
-  background:var(--paper);border:1.5px solid var(--rule);border-radius:3px;overflow:hidden;
-  display:flex;flex-direction:column;color:var(--ink);
-  transition:box-shadow .15s ease;
-  position:relative;
-}
-.home-game-card:hover{
-}
-.home-game-card-top{
-  padding:36px 24px 28px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;
-  text-decoration:none;color:inherit;
-  background:var(--paper);
-  transition:background .2s ease;
-}
-  border:1.5px solid var(--rule);
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:14px;
-  transition:border-color .2s ease;
-}
-.home-game-card:hover .game-card-icon-wrap{border-color:transparent;}
-.game-card-badge{
-  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:#6b6b76 !important;margin-bottom:4px;
-  transition:color .2s ease;
-}
-.home-game-card-top h3{
-  font-family:var(--serif-display);font-weight:400;font-size:clamp(20px,2.8vw,24px);margin:0;letter-spacing:-.01em;
-  color:#16161a !important;
-  transition:color .2s ease;
-}
-.home-game-card-bottom{
-  background:var(--paper) !important;padding:20px 22px 24px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;
-}
-.home-game-card-bottom p{margin:0;color:#5c5c66 !important;font-size:13.5px;line-height:1.6;max-width:260px;}
-.card-btn-group{display:flex;flex-direction:column;gap:8px;width:100%;}
-.play-cta{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
-  font-family:var(--game-font);font-size:13.5px;font-weight:700;
-  text-decoration:none;
-  color:#fff !important;
-  background:var(--game-accent);
-  border:1.5px solid var(--game-accent);
-  padding:10px 20px;border-radius:3px;
-  transition:filter .15s ease;
-  box-sizing:border-box;
-}
-.play-cta:hover{filter:brightness(1.1);}
-.play-cta.secondary{
-  color:var(--game-accent-deep) !important;
-  background:var(--game-accent-tint);
-  border:1.5px solid var(--game-accent-tint);
-}
-.play-cta.secondary:hover{filter:brightness(0.97);}
-
-:root[data-theme="dark"] .home-game-card{background:#1B1C22;border-color:#2C2D35;}
-:root[data-theme="dark"] .home-game-card-top{background:#1B1C22;}
-:root[data-theme="dark"] .home-game-card-bottom{background:#1B1C22 !important;}
-:root[data-theme="dark"] .game-card-badge{color:#8f8f9c !important;}
-:root[data-theme="dark"] .home-game-card-top h3{color:#F2F0F6 !important;}
-:root[data-theme="dark"] .home-game-card-bottom p{color:#a8a8b5 !important;}
-:root[data-theme="dark"] .game-card-icon-wrap{background:rgba(255,255,255,.92);border-color:#33343d;}
-:root[data-theme="dark"] .home-game-card:hover .home-game-card-top{background:var(--game-accent);}
-:root[data-theme="dark"] .home-game-card:hover .game-card-badge{color:rgba(255,255,255,.85) !important;}
-:root[data-theme="dark"] .home-game-card:hover .home-game-card-top h3{color:#fff !important;}
-:root[data-theme="dark"] .home-game-card:hover .game-card-icon-wrap{border-color:transparent;}
-
-
-/* ── Stats ── */
-.stats-section{
-  border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);
-  background:rgba(122,95,175,.04);
-}
-:root[data-theme="dark"] .stats-section{background:rgba(160,142,200,.05);}
-.stats-row{
-  display:flex;justify-content:center;
-}
-.stat-cell{
-  flex:1;text-align:center;
-  padding:40px 20px;
-  border-right:1px solid var(--rule);
-}
-.stat-cell:last-child{border-right:none;}
-@media(max-width:560px){
-  .stats-row{flex-direction:column;}
-  .stat-cell{border-right:none;border-bottom:1px solid var(--rule);}
-  .stat-cell:last-child{border-bottom:none;}
-}
-.stat-num{
-  font-family:var(--serif-body),sans-serif;font-size:clamp(34px,5vw,48px);font-weight:700;
-  color:var(--neuro-blue-deep);line-height:1;margin-bottom:8px;letter-spacing:-.01em;
-}
-.stat-label{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
-
-/* ── SEO text section ── */
-.seo-section{
-  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  padding:36px 0;margin-bottom:52px;
-}
-.seo-section h2{font-family:var(--serif-body),sans-serif;font-size:22px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em;}
-.seo-section p{font-size:14.5px;color:var(--ink-soft);line-height:1.75;margin:0 0 12px;max-width:680px;}
-.seo-section p:last-child{margin:0;}
-.seo-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
-.seo-tag{
-  font-family:var(--game-font);font-size:11px;font-weight:600;letter-spacing:.04em;
-  background:var(--paper);border:1.5px solid var(--rule);border-radius:5px;padding:5px 13px;color:var(--ink-soft);
-}
-@media(max-width:480px){.seo-section{padding:22px 18px;}}
-
-/* ── Volunteer banner ── */
-.volunteer-banner{
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-  background:var(--paper);border:1.5px solid var(--rule);
-  border-radius:3px;padding:26px 30px;margin-bottom:0;
-  flex-wrap:wrap;
-}
-.volunteer-banner-text h4{
-  font-family:var(--serif-body),sans-serif;font-size:20px;font-weight:700;
-  color:var(--ink);margin:0 0 6px;
-}
-.volunteer-banner-text p{font-family:var(--game-font);color:var(--ink-soft);font-size:14px;margin:0;}
-@media(max-width:480px){
-  .volunteer-banner{padding:22px 18px;flex-direction:column;align-items:flex-start;gap:16px;}
-  .volunteer-banner .btn{width:100%;justify-content:center;}
-}
-
-/* ── Section eyebrow ── */
-.section-eyebrow{
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-soft);margin-bottom:10px;display:block;
-}
-
-/* ── FAQ ── */
-details summary::-webkit-details-marker{display:none;}
-details summary{position:relative;padding-right:44px !important;list-style:none;}
-details summary::after{
-  content:'+';
-  position:absolute;right:20px;top:18px;
-  font-family:var(--mono);font-size:18px;color:var(--ink-soft);
-}
-details[open] summary::after{content:'−';}
-details summary:hover{background:var(--paper-deep);}
-</style>
 </head>
-<body>
+<body class="hm">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W7HJ5CWC"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<header class="masthead"><div class="masthead-inner">
-  <button class="hamburger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
-  <div class="brand"><a href="index.html"><img src="/neurole-logo-black.png" alt="Neurole logo" style="height:40px;width:auto;display:block;"><span class="brand-wordmark">Neurole</span></a></div>
-  <div style="flex:1;"></div>
-</div></header>
+
+<div class="hm-top">
+  <header class="hm-bar">
+    <button class="hamburger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a class="hm-logo" href="index.html"><img src="/neurole-logo-black.png" alt="Neurole home"></a>
+    <button type="button" class="hm-login mnav-signin" data-signin>Log in</button>
+  </header>
+  <div class="hm-banner"><p>Let your brain play games about the brain.</p><a href="#games">Play</a></div>
+</div>
 
 <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
 <div class="mobile-nav-overlay" id="mobile-nav-overlay">
@@ -356,179 +290,72 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </ul>
 </div>
 
-<section class="hero-synapse">
-  <div class="synapse-stage" id="synapse-stage" role="img" aria-label="Two neurons passing signals across a synapse">
-
-    <svg class="synapse-neuron synapse-neuron-left" viewBox="0 0 520 300" preserveAspectRatio="xMinYMid meet" fill="none">
-      <path d="M-20,120 L285,120 C308,119 325,112 338,96 C348,66 370,48 400,48 C412,35 432,32 448,44 C470,54 484,78 480,106 C492,124 492,176 480,194 C484,222 470,246 448,256 C432,268 412,265 400,252 C370,252 348,234 338,204 C325,188 308,181 285,180 L-20,180 Z" class="neuron-body" fill="#B29AE8" stroke="#1A1425" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M395,95 C407,82 425,82 435,94" stroke="#8B6DC7" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <circle cx="438" cy="150" r="8" fill="#8B6DC7"/>
-      <circle cx="412" cy="195" r="5" fill="#8B6DC7"/>
-    </svg>
-
-    <svg class="synapse-neuron synapse-neuron-right" viewBox="0 0 450 300" preserveAspectRatio="xMaxYMid meet" fill="none" style="transform:scaleX(-1);">
-      <path d="M-20,120 L225,120 C248,119 265,112 278,96 C288,66 310,48 340,48 C352,35 372,32 388,44 C410,54 424,78 420,106 C432,124 432,176 420,194 C424,222 410,246 388,256 C372,268 352,265 340,252 C310,252 288,234 278,204 C265,188 248,181 225,180 L-20,180 Z" class="neuron-body" fill="#B29AE8" stroke="#1A1425" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M335,95 C347,82 365,82 375,94" stroke="#8B6DC7" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <circle cx="378" cy="150" r="8" fill="#8B6DC7"/>
-      <circle cx="352" cy="195" r="5" fill="#8B6DC7"/>
-    </svg>
-
-    <div class="synapse-gap" id="synapse-gap"></div>
-
-    <div class="hero-headline-overlay">
-      <h1 style="font-family:'Crete Round',serif !important;">Neurole.org</h1>
-      <p>Games about your brain</p>
-    </div>
-
-  </div>
-</section>
-
 
 <main id="page-main">
+  <section class="hm-hero"><h1><svg viewBox="0 0 1366 328" role="img" aria-label="Neurole">
+      <g class="nl"><path d="M-8 291.5L-8 247L-4.2 247C-2.1 247.1 -0.3 247.1 -0.1 247.2C0.3 247.4 0.5 246.8 0.7 244.3C0.8 242 1.1 240.6 1.6 239.9C1.9 239.5 1.9 239.1 1.9 236.6C1.9 235 2 233.4 2.1 233C2.2 232.6 2.4 231.2 2.5 229.9C2.7 227.9 2.7 227.5 3.2 226.6C3.8 225.3 4.2 222.2 3.8 221.3C3.7 221 3.6 220.3 3.7 219.2C3.9 216.5 4.2 216 8.8 211.3C11 209.2 13.1 206.9 13.6 206.2C14.2 205.6 15 204.7 15.4 204.2C15.9 203.7 16.5 202.9 16.8 202.5C17.1 202.1 17.5 201.6 17.8 201.3C18 201.1 18.5 200.5 19 199.9C19.4 199.4 20 198.7 20.3 198.3C20.6 198 21.4 197.1 22 196.3C22.6 195.4 23.5 194.4 23.9 194.1C24.3 193.7 25.3 192.6 26.2 191.6C27.2 190.7 28.5 189.4 29.2 188.9C29.9 188.4 30.9 187.4 31.3 186.9C32.6 185.3 35.3 183.1 36.2 182.7C36.6 182.6 37.4 182.1 38 181.6C38.6 181.2 39.5 180.7 39.9 180.6C40.4 180.4 41.4 180 42.2 179.6C43.2 179.1 44.1 178.8 45.2 178.6C46 178.4 47.1 178.2 47.5 178C47.9 177.8 49.1 177.6 50.2 177.5C51.4 177.4 52.7 177.2 53.3 177.2C56.1 176.8 56.6 176.8 57.9 177.1C58.7 177.2 60.2 177.4 61.4 177.5C62.6 177.6 64.3 177.8 65.2 178C66 178.2 67.2 178.4 67.7 178.4C68.3 178.5 69 178.6 69.3 178.8C69.7 178.9 70.4 179.1 71 179.2C71.6 179.4 73.1 180 74.4 180.6C75.6 181.1 77.5 182 78.7 182.5C79.8 183 80.9 183.4 81.1 183.5C81.3 183.6 82.3 184.2 83.3 184.7C87.6 186.9 90.3 188.8 92.8 191.1C93.6 192 94.9 193.1 95.7 193.7C96.4 194.4 97.5 195.3 98.1 195.8C99.3 196.9 101.5 198.9 102.9 200.2C103.5 200.7 104.7 201.8 105.6 202.5C108.1 204.7 110.2 206.8 111.2 208.2C111.8 208.9 112.7 210 113.2 210.6C113.8 211.3 114.7 212.3 115.2 213C115.8 213.7 116.6 214.6 116.9 215C117.3 215.4 117.9 216.1 118.2 216.6C118.6 217 119.2 217.7 119.6 218.1C119.9 218.4 120.8 219.6 121.5 220.7C123.2 223.1 124.7 225.4 125.6 226.5C126 227 126.5 227.9 126.8 228.4C127.1 229 127.7 229.9 128.2 230.5C128.7 231.1 129.2 232 129.4 232.4C129.6 232.9 130.1 233.8 130.5 234.3C130.9 234.9 131.6 236.1 132 237C132.4 237.9 132.8 238.7 132.9 238.8C133 239 133.3 239.5 133.6 240.1C133.8 240.6 134.3 241.3 134.6 241.7C135.1 242.2 136.3 244.7 136.3 245.2C136.3 245.3 136.5 245.7 136.7 246C136.9 246.4 137.2 247.2 137.3 247.8C138 249.8 138.7 251.7 139 252.2C139.2 252.5 139.5 253.2 139.7 253.8C139.9 254.4 140.5 255.9 141 257.1C141.4 258.3 142 259.9 142.2 260.7C143.9 266.4 144 266.4 145 267.5C145.6 268.2 145.6 268.3 145.7 269.7C145.8 271.1 145.8 271.3 146.4 272.2C147.1 273.4 147.2 274 147.5 276.6C147.6 277.7 147.9 279 148.1 279.6C149 282.3 150.1 289 149.7 289.2C149.3 289.4 149.5 297.5 149.8 297.6C150.1 297.8 150 300.4 149.5 301.7C149.2 302.7 148.8 304 148.3 306.3C147.8 308.6 145.8 314.2 145.1 315.3C144.9 315.5 144.5 316.6 144 317.6C143.6 318.7 142.9 320 142.6 320.5C142.2 321 141.7 321.8 141.5 322.2C141.3 322.6 140.2 323.9 139.1 325.1C137.9 326.3 137 327.4 137 327.5C137 327.7 137 329.6 137 331.9L137 336L64.5 336L-8 336L-8 291.5Z" fill="#FCE3FE"/><path d="M53.8 331.5L53.8 327L56 324.5C57.2 323.1 58.5 321.8 58.8 321.6C59.3 321.4 59.3 321.3 59.3 320.6C59.3 319.8 59.8 319.5 60.9 319.5C61.1 319.5 61.9 319.2 62.7 318.8C66.1 317.3 69.8 316.5 69.8 317.2C69.8 317.5 69.9 317.6 72.6 318C74.2 318.3 74.7 318.4 75.4 318.9C75.9 319.2 76.5 319.5 76.9 319.7C77.5 320.1 77.5 320.1 77.5 321.4C77.4 322.8 77.5 322.9 79.1 322.1C79.9 321.8 82.2 321.7 82.2 322.1C82.2 322.2 82.5 322.3 83.4 322.4C84 322.5 85.3 322.7 86.2 322.8C87 323 88.7 323.2 89.9 323.3C91.1 323.4 92.9 323.6 93.9 323.8C94.9 324 95.8 324.2 95.9 324.2C96.4 324.2 96.8 325 96.8 326.2L96.8 327.5L95.9 327.5C93.9 327.5 93.8 327.6 93.8 332.1L93.8 336L79.4 336L65 336L65 331.5L65 327L66.5 326.3C67.4 325.8 68.6 325.4 69.3 325.3C71 324.9 71.2 324.6 70.6 324.1C68.9 322.7 65.4 324.2 61.6 327.8C61.2 328.1 61.2 328.2 61.2 332.1L61.2 336L57.5 336L53.8 336L53.8 331.5ZM-8 321.9L-8 320.7L-3.6 320.7L0.8 320.7L0.8 321.9L0.8 323.2L-3.6 323.2L-8 323.2L-8 321.9ZM14.6 320.4C14.5 320.2 13.1 319.9 11.6 319.7C11 319.7 10 319.4 9.1 319C6.8 318 6 318 4.4 319.3C3.6 319.8 3.6 319.8 -2.2 319.8L-8 319.8L-8 313.1L-8 306.3L-3.1 306.3C5.7 306.4 5.3 306.4 5.6 305.8C5.9 305.3 5.9 305.3 7.2 305.3L8.5 305.3L8.5 306.1C8.5 306.9 9.5 307.7 10.6 307.7C10.7 307.7 11.4 307.9 12 308.2C13.2 308.7 15.7 308.9 16 308.5C16.2 308.4 16.8 308.3 17.5 308.3C18.6 308.3 18.8 308.3 19.3 307.9L19.9 307.4L18.5 307.5C17.4 307.5 17.2 307.5 17.2 307.3C17.2 306.6 16.6 306 14.8 304.8L13 303.6L13 302.3C13 301.1 13 301 12.7 301.2C9.4 302.9 4.1 296 6.4 293C8.5 290.2 11.6 290.9 18.4 295.8C19.1 296.3 20.3 297.2 21.2 297.7C22.4 298.6 22.9 299 23.1 299.5C23.2 299.8 23.6 300.3 23.8 300.6C24.2 301.2 24.3 303.2 24 303.7C23.3 304.3 27.7 301 30 299.1C33.5 296.2 34.3 295.7 35.9 295.7C36.9 295.7 37.1 295.7 37.3 296C37.4 296.2 37.7 296.3 37.9 296.3C40.8 296.3 45.7 305.2 43.3 306.2C43.1 306.3 42.9 306.4 42.9 306.5C42.9 306.5 43.3 306.4 43.7 306.2C44.8 305.7 46.8 305.7 46.8 306.2C46.8 306.4 47 306.6 47.4 306.7C48.7 307.3 50.2 307.9 51.2 308.2C56.1 309.6 56.8 310.2 56.9 313.7C57.1 316.7 56.7 316.9 51.2 317.2C47.6 317.4 47.5 317.4 44.8 316.9C40.1 316.2 36.6 316 35.2 316.3C34.9 316.4 33.5 316.5 32.2 316.6C30.8 316.7 29.5 316.8 29.2 316.9C28.9 317.1 28.1 317.2 27.5 317.2L26.3 317.2L26.3 315.9C26.3 314.6 26.6 314.2 28.5 313.3C28.9 313.2 29.4 312.8 29.7 312.7C30.5 312 27.7 313.6 26.4 314.5C25.7 315 24.7 315.6 24.3 315.8C23.9 316 23.1 316.6 22.5 317C21.2 318.1 20.1 318.9 19.4 319.2C19.1 319.3 18.5 319.6 18 319.9C17.2 320.5 14.9 320.8 14.6 320.4ZM81.8 319.7C81.7 319.3 80.4 318.5 79.6 318.4C79.2 318.3 78 317.8 76.8 317.1L74.7 315.9L74.7 314.7C74.7 314 74.7 313.5 74.9 313.3C75 313.2 74.7 313.3 74.3 313.6C73.4 314.1 71.3 314.2 71.1 313.8C71.1 313.6 70.8 313.5 70.6 313.5C70.4 313.5 69.8 313.3 69.3 313C68.8 312.8 67.9 312.3 67.2 312C65.1 311 64.7 310.5 64.7 309.1C64.7 307.1 65.4 306.8 69.6 306.7C73.1 306.6 73.6 306.8 75.8 308.9C77 310.1 77.1 312.1 76 312.6C75.6 312.8 75.3 313 75.2 313C75.1 313.2 76.6 312.5 77.2 312.1C77.9 311.6 79.8 311.7 80.2 312.2C80.4 312.5 81.1 313 81.8 313.3C85 315.1 86.2 315.7 86.6 315.7C87.4 315.7 87.5 315.8 87.5 317.1L87.5 318.3L85.8 319.2C83.8 320.1 82 320.4 81.8 319.7ZM89.2 310C88.8 309.9 88 309.8 87.2 309.7C85.1 309.4 85 309.3 85 307.9C85 306.7 85 306.7 85.7 306.4C86.6 305.9 88.7 305.8 88.7 306.2C88.7 306.4 89.1 306.5 90.4 306.6C93 306.7 93.3 307 93.3 308.6C93.3 309.8 93.3 309.8 92.7 310C92 310.2 90 310.2 89.2 310ZM48.8 297.7C48.6 297.5 48.5 297.1 48.5 296.6C48.5 296 48.4 295.8 48.1 295.5C47.9 295.3 47.7 295.1 47.7 295C47.7 295 47 294.8 46.1 294.8C44.8 294.7 44.3 294.6 42.8 294L41 293.3L41 292L41 290.8L42.5 290.9C43.8 290.9 44.3 291 45.3 291.5C45.9 291.8 46.6 292 46.8 292C47.4 292 48.2 292.4 48.2 292.6C48.2 292.8 48.4 292.8 49 292.8C49.9 292.8 51.8 293.1 52.4 293.4C53.1 293.6 53.1 296.2 52.4 296.2C51.9 296.2 51.5 296.7 51.5 297.5C51.5 298.1 49.3 298.3 48.8 297.7ZM26.3 294.4C21.5 291.3 21 285.8 25.6 285.8C29.4 285.8 32.7 292.5 29.9 294.6C29.3 295.1 27.2 294.9 26.3 294.4ZM1 289.7C1 288.8 0.2 288.7 -4.1 288.7L-8 288.7L-8 285.2L-8 281.8L-3.5 281.8L1 281.8L2.4 282.9C4.6 284.4 5.5 285.7 5.5 287.3C5.5 288 5.4 288.5 5.3 288.5C5.2 288.5 4.7 288.8 4.3 289.2C3.2 290.1 1 290.4 1 289.7ZM56.4 287.5C56.2 287.3 56.2 286.7 56.2 285.7L56.2 284.2L57.6 284.2C59.4 284.2 59.3 284.1 59.3 286.4L59.3 287.7L58 287.7C57.1 287.7 56.5 287.6 56.4 287.5ZM22 282.8C22 281.2 22 281.3 24.3 281.1C25.2 281 26.2 280.8 26.7 280.7C27.2 280.4 27.9 280.3 28.7 280.3L29.8 280.3L29.8 281.6C29.7 283.5 29.6 283.5 23.3 283.9L22 284L22 282.8ZM48.1 281.7C47.9 281.7 47.8 281.4 47.8 280.3C47.8 278.7 48.3 278.3 50.3 278.3L51.5 278.3L51.5 279.7C51.5 281.7 51.4 281.8 49.7 281.8C49 281.8 48.3 281.8 48.1 281.7ZM44.2 279.1C44.2 279 43.8 278.6 43.4 278.2C41.6 276.8 40.8 273.1 42 272C43 271 45.4 271.2 46.5 272.5C49 275.4 49.5 277.3 47.8 278.3C47.4 278.6 46.9 279 46.8 279.1C46.5 279.4 44.2 279.4 44.2 279.1ZM3.1 275.7C2.1 274.5 1.7 272.6 2.5 272C2.6 271.8 3 271.4 3.4 270.9C4.3 269.8 5.4 269.2 6.4 269.2C7.2 269.2 7.2 269.2 7.2 268.2C7.2 266.9 7.5 266.7 9.2 266.7C10.5 266.7 10.5 266.7 10.5 267.1C10.5 267.3 10.6 267.8 10.8 268.1C10.9 268.5 11 269.2 11 269.9L11 271.2L9.8 271.2C8.9 271.2 8.5 271.1 8.4 271C8.4 270.8 8.4 271.2 8.3 271.7C8.3 273 7.9 275.3 7.5 276C6.9 277.2 4.4 277 3.1 275.7ZM14.5 275.2C13.2 275 13.2 275 13.2 273.6L13.2 272.3L14.7 272.3C17.7 272.3 18 272.5 18 274L18 275.3L16.7 275.3C16 275.3 15 275.2 14.5 275.2ZM105.3 274.1C102.2 271.7 102 271.5 102 270L102 268.7L103.9 268.7C105.8 268.7 105.8 268.7 106.2 269.5C107.3 271.1 107.8 271.5 108.8 271.5L109.7 271.5L109.7 272.8C109.7 274.7 109.4 275 107.8 275C106.6 275 106.6 275 105.3 274.1ZM20.7 272.3C20 271.7 18.4 269.5 17.9 268.6C16.7 265.9 16 264.3 15.5 262.2C15.4 261.8 15.2 261.5 15.2 261.5C15.1 261.5 15 261 15 260.3C15 258.2 17.3 257.3 19.8 258.4C20.9 259 23.1 261.6 23.7 263.2C23.9 263.7 24.1 264.2 24.2 264.3C25.7 266.1 25.8 271.4 24.3 272.4C23.6 272.9 21.3 272.8 20.7 272.3ZM0 270.4C-0.1 270.2 -0.9 270.2 -4.1 270.2L-8 270.2L-8 259.4L-8 248.7L-4.1 248.7C-1.7 248.7 -0.1 248.6 -0.1 248.5C-0 248.4 0.3 248.3 0.6 248.3C1.3 248.3 1.5 248 1.6 245.7C1.8 243.9 1.8 243.9 2.7 243.2C3.8 242.3 5.8 242.1 6.2 242.9C6.3 243.1 6.6 243.6 7 244C7.5 244.7 7.5 244.8 7.5 246.2C7.4 248 7.3 248.1 5.7 250.7C4 253.3 3.7 254.2 4.2 256.5C4.3 257.1 4.4 258 4.5 258.6C4.6 259.6 4.8 260.1 6.2 262.8C7.9 265.9 7.5 267.1 4 269.8C2.7 270.7 0.6 271.1 0 270.4ZM43.9 262.3C42.3 262 42.2 261.9 42.2 260.5L42.2 259.3L44.7 259.4C46.1 259.5 47.5 259.5 47.8 259.6C48.2 259.6 48.2 259.6 48.3 258.5C48.4 257.2 48.4 257.2 50.1 257.2C51.7 257.2 52.3 257.4 52.7 258.1C52.8 258.3 53 258.5 53 258.5C53.1 258.5 53.2 259 53.2 259.7C53.2 260.9 53.2 260.9 52.3 261.7L51.4 262.5L48 262.5C46.1 262.5 44.3 262.4 43.9 262.3ZM25.9 257.9C25.7 257.6 25.7 257.2 25.7 256.2L25.7 254.8L27.4 254.8L29.2 254.8L29.2 256C29.2 257.8 28.9 258.2 27.4 258.2C26.5 258.2 26.2 258.1 25.9 257.9ZM4.9 255.7C4.1 254.9 5.3 251.9 6.7 251.1C7.1 250.9 7.8 250.3 8.2 249.8C9.1 249 9.1 249 10.3 249C12.2 249 12.5 249.4 12.5 251.7C12.5 253.6 12.5 253.7 10.7 254.4C10.1 254.6 9.1 255.1 8.6 255.3C7.6 255.8 5.3 256.1 4.9 255.7ZM30.8 252.8C30.8 252 30.9 251.5 31.1 251.2C31.3 251 31.5 249.9 31.7 248.5C32.1 245.2 32.3 244.8 34.1 244.8C35.6 244.8 35.6 244.8 35.4 247.6C35.4 248.6 35.3 250 35.3 250.7C35.4 252.6 34 254 32 254L30.8 254L30.8 252.8ZM18 250.8C16.3 249.1 15.9 246.2 16.5 241.1C16.6 240.2 16.9 238.9 17.1 238.4C17.3 237.8 17.5 237.1 17.5 236.9C17.5 236.2 19.1 233.1 19.9 232.2C20.7 231.4 22.6 231.1 23.5 231.8C24.2 232.5 24 234.3 23 235.7C22 237 21.9 237 23.3 237L24.5 237L24.5 238.3C24.5 239.5 24.5 239.7 24 240.3C22.7 241.9 22.3 244.6 23.1 246.2C24.1 248.1 23.9 249 22.6 250.5C21 252.1 19.5 252.2 18 250.8ZM3.2 235.5C3.2 234.8 3.3 233.4 3.4 232.5L3.6 230.7L4.8 230.7C6.7 230.7 7.7 231.7 7.7 233.7C7.7 235.9 7 236.6 4.8 236.6L3.2 236.7L3.2 235.5ZM8.9 230C8.2 229.1 7.7 227.7 7.7 226.6C7.7 225.5 7.7 225.5 9.5 224.1C12.8 221.5 14.3 222.1 14.1 226.2C14 228.9 12.8 230.2 10.4 230.2C9.5 230.2 9 230.1 8.9 230ZM6.3 223.8C6.3 223.5 6.3 223.3 6.2 223.3C5.5 222.9 5 221.6 5 220.5C5 218.7 9.5 214.2 11.3 214.2L12.4 214.2L12.6 217.3L12.7 220.5L11.9 221.4C10.3 223.3 8.9 224.2 7.5 224.2C6.4 224.2 6.3 224.2 6.3 223.8ZM19.8 221.8C18.8 220.5 18 218.7 18 217.5C18 216.3 18.5 215.6 20.8 213.3C21.3 212.7 22 211.9 22.3 211.5C22.9 210.7 22.9 210.7 24.1 210.7L25.4 210.8L26.3 213.3C27.5 216.8 27.5 218.2 26.5 218.9C26.2 219.2 25.4 219.9 24.7 220.6C22.8 222.5 22.8 222.5 21.5 222.5C20.4 222.5 20.4 222.5 19.8 221.8ZM16.3 214.7C16.2 214.6 16.2 214.4 16.1 214.2C16.1 213.9 15.8 213.4 15.6 213.1C13.8 210.5 14 209.2 16.7 206.5C17.6 205.6 19.2 205.3 20.2 205.9C20.8 206.3 21.4 204.5 20.8 204C20.5 203.8 20.4 201.4 20.7 201.2C20.8 201.2 21.6 200.2 22.5 199C23.5 197.9 24.4 196.8 24.6 196.6C24.8 196.4 25.4 195.6 26.1 194.8C27.4 193.3 27.5 193.3 29 193.4C30.8 193.5 31.2 194.3 31.4 198.1L31.5 199.3L29.1 201.8C27.8 203.1 26.7 204.3 26.7 204.4C26.7 204.4 26.2 205.1 25.5 205.8C24.9 206.6 24 207.8 23.5 208.7C23 209.5 22.5 210.2 22.4 210.4C22.2 210.5 21.9 211 21.5 211.5C20 213.9 18.9 214.8 17.6 214.8C16.9 214.8 16.3 214.8 16.3 214.7ZM71.3 211.2C71.3 209.6 71.6 209.3 73.6 209.3C75.3 209.3 75.3 209.3 75.3 210.8C75.3 212.4 75.2 212.5 73 212.5L71.3 212.5L71.3 211.2ZM40.5 212C40.5 211.2 40.3 211.1 38.7 211.1C37.2 211.2 37.2 211.2 37.1 210.8C37.1 210.5 36.9 210.4 36.4 210.2C35.3 209.8 35.1 209.6 35.2 208L35.2 206.6L37.3 206.5C39.4 206.5 42 207.4 43.3 208.5C43.8 209 43.9 211.5 43.3 212C42.8 212.5 40.5 212.5 40.5 212ZM29 206.5L27.7 206.5L27.7 205.2C27.7 204 28.5 202.8 30.4 201.1C31.1 200.6 33.3 200.4 33.3 200.9C33.3 201 33.5 201.4 33.7 201.7C33.9 202.2 34 202.5 34 204C34 206.8 34 206.8 29 206.5ZM56.1 197.5C55.7 196.8 55.7 196.4 55.7 195.4L55.7 194.2L57 194.2L58.4 194.2L58.7 195.2C58.9 195.7 59 196.6 59 197.2L59 198.3L57.8 198.3C56.5 198.3 56.5 198.3 56.1 197.5ZM76.6 190.9C76 190.6 75.9 190.5 75.9 189.7C75.8 189.2 75.7 188.8 75.7 188.8C75.6 188.8 75.5 188.3 75.5 187.6C75.5 186.4 75.5 186.4 76.1 186.1C76.5 185.9 76.8 185.6 76.8 185.4C76.9 184.7 78.9 184.8 80.3 185.6C81.3 186.2 81.3 186.2 81.3 187.5C81.3 188.2 81.3 188.8 81.2 188.8C81.1 188.8 80.7 189.4 80.3 190.1L79.6 191.3L78.4 191.3C77.5 191.3 77.1 191.2 76.6 190.9ZM65.9 189.9C65.7 189.8 65.3 189.6 64.9 189.5C62.9 188.9 62.2 188.2 62.2 186.9L62.2 185.7L63.4 185.7C64.5 185.7 64.8 185.7 65.4 186.1C65.8 186.3 66.5 186.5 66.9 186.6C68.8 186.8 69.3 187.4 69.3 188.9L69.3 190.2L67.8 190.2C66.7 190.2 66.2 190.1 65.9 189.9Z" fill="#DC89E4"/><path d="M7.1 332C7.1 329.1 7.1 327.8 7.3 327.6C7.4 327.4 9.3 325.8 11.5 324.1C13.8 322.4 16 320.5 16.5 320C17 319.5 17.9 318.8 18.3 318.6C19.5 318 20.4 317.4 22 316.1C22.7 315.5 23.7 314.9 24.1 314.7C24.6 314.5 25.4 313.9 26.1 313.4C26.7 312.9 27.7 312.3 28.2 312.1C28.8 311.8 29.4 311.5 29.6 311.3C30 311 36.6 307.7 37 307.7C37.1 307.7 37.7 307.4 38.3 307.1C39.4 306.4 41.9 305.5 43.8 305.1C45.1 304.7 46.9 304 47.8 303.6C48.1 303.4 48.8 303.1 49.3 302.9C49.8 302.8 50.5 302.5 50.8 302.3C51.2 302.1 52.1 301.6 53 301.2C53.9 300.8 55.3 300 56.2 299.5C57 299 58.2 298.3 58.7 298.1C59.2 297.8 59.8 297.5 60 297.3C60.2 297.1 60.9 296.6 61.7 296.3C62.4 295.9 64 294.8 65.2 293.9C66.4 293 67.9 292 68.4 291.7C69 291.4 70 290.6 70.6 289.9C71.3 289.3 72 288.6 72.3 288.4C73.9 287.4 77.7 284 79 282.6C80.4 280.9 81.5 280.4 81.8 281.3C82 281.9 79.8 284.4 77.2 286.5C76.4 287.1 75.7 287.8 75.6 288C75.2 288.6 71.4 291.5 68.5 293.4C67 294.4 65.3 295.6 64.7 296C64.1 296.5 63.2 297.1 62.7 297.3C62.2 297.6 61.5 298 61.1 298.3C60.7 298.6 60 299 59.5 299.3C59.1 299.5 58.2 300 57.7 300.3C57.2 300.7 56.7 301 56.6 301C56.5 301 54.9 301.8 52.9 302.8C51 303.7 48.6 304.8 47.7 305.2C46.7 305.5 45.6 306.1 45.3 306.4C44.9 306.6 43.7 307.2 42.6 307.7C41.5 308.1 40.5 308.6 40.3 308.7C40.1 308.8 39.5 309 39 309.2C36.7 310.1 35.5 310.7 34.2 311.4C33.5 311.9 32.6 312.3 32.3 312.4C32 312.6 31.1 313 30.4 313.5C29.7 314 29 314.3 28.9 314.3C28.8 314.3 28.1 314.8 27.4 315.3C26.7 315.8 25.7 316.4 25.3 316.6C24.7 316.9 21.2 318.9 18.6 320.6C18.1 320.9 16.8 321.8 15.9 322.6C15 323.3 13.1 324.7 11.9 325.7L9.5 327.5L9.5 331.8L9.5 336L8.3 336L7.2 336L7.1 332ZM20.1 332C20.1 327.3 20.1 327.3 21.6 326.7C22.1 326.4 23.1 325.8 23.8 325.3C24.5 324.7 25.4 324.1 25.9 323.9C26.4 323.7 27.2 323.2 27.7 322.8C29.9 321 30.4 320.8 30.8 321.2C31 321.5 30.7 322.5 30.4 322.5C30.3 322.5 29.8 322.9 29.2 323.4C28.6 323.9 27.7 324.5 27.1 324.8C25.9 325.5 23.2 327.5 23.2 327.7C23.1 327.8 23.2 329.7 23.2 332L23.2 336L21.7 336L20.2 336L20.1 332ZM42.3 332C42.2 327.6 42.3 327.3 43 327C43.3 326.9 44.2 326.3 45.1 325.7C45.9 325.2 46.8 324.6 47 324.6C47.2 324.5 47.6 324.3 47.8 324.2C48.1 324 48.9 323.6 49.8 323.2C50.6 322.8 51.7 322.3 52.2 322C52.8 321.7 53.8 321.3 54.5 321C55.2 320.7 56.4 320.3 57.2 319.9C57.9 319.6 59.1 319.1 59.8 318.9C60.5 318.7 61.9 318.2 62.9 317.9C63.8 317.5 64.9 317.1 65.2 317.1C65.7 317 70.4 315.1 71.1 314.7C71.3 314.6 72.1 314 72.9 313.4C73.8 312.6 74.9 312 75.8 311.6C76.6 311.2 77.6 310.8 78 310.5C78.4 310.3 79.1 309.9 79.5 309.7C80.6 309.1 82.4 307.7 82.9 307.1C83.2 306.7 83.9 306.2 85 305.7C86 305.2 87.6 304.2 88.7 303.3C89.8 302.4 91.1 301.4 91.6 301C92.2 300.6 93 299.9 93.6 299.3C94.9 298 95.7 297.8 95.7 298.8C95.7 299.7 94.5 300.9 90.6 303.6C89.1 304.7 87.2 306.3 86.9 306.7C86.8 306.9 86.2 307.3 85.5 307.6C84.7 307.9 83.6 308.5 82.3 309.5C81.3 310.3 80.2 311 80 311.1C79.8 311.2 79.1 311.6 78.6 312.2C77.5 313.2 75.6 314.3 74.2 314.7C73.7 314.9 73 315.2 72.7 315.4C72.1 315.8 69.1 317.2 68.9 317.2C68.8 317.2 68.5 317.3 68.2 317.6C67.6 317.9 65.9 318.7 65 318.9C64.8 319 64.1 319.3 63.4 319.6C62.7 319.9 61.9 320.2 61.2 320.3C60.7 320.3 59.6 320.6 58.9 320.9C58.2 321.2 57 321.6 56.4 321.8C54 322.5 47.3 325.9 45.9 327.1L45.2 327.7L45.2 331.8L45.2 336L43.8 336L42.4 336L42.3 332ZM92.5 331.7L92.5 327.5L93.4 327.1C94.1 326.8 94.6 326.7 95.6 326.7C96.4 326.7 97.1 326.6 97.5 326.4C97.8 326.3 98.8 325.9 99.7 325.6C101.5 324.9 106.2 322.7 107 322.1C107.3 321.9 108.1 321.4 108.7 321.1C109.3 320.8 110.2 320.2 110.8 319.7C111.3 319.3 112.4 318.4 113.2 317.8C114.1 317.2 115.2 316.2 115.8 315.6C116.7 314.7 117 314.5 117.4 314.5C119.1 314.5 117.8 316.3 113.6 319.4C109.9 322.2 109.6 322.4 108.8 322.8C108.4 323 107.8 323.3 107.5 323.6C107.2 323.8 106.3 324.3 105.5 324.6C104.7 324.9 103.9 325.3 103.6 325.5C103.3 325.7 102.1 326.2 100.9 326.6C98 327.6 98.3 327 98.3 331.9L98.3 336L95.4 336L92.5 336L92.5 331.7ZM108.3 331.9C108.3 327.5 108.4 327.2 109.1 327.2C109.2 327.2 109.8 326.8 110.4 326.3C114.2 323.4 115.9 322.2 116.8 321.8C118.1 321.1 119.5 320 121.3 318.2C122.9 316.6 123.8 316.2 123.8 317.2C123.8 318.2 120.2 321.4 116.4 323.9C114.1 325.5 111.8 327.1 111.5 327.5C111.4 327.7 111.3 328.8 111.3 331.9L111.3 336L109.8 336L108.3 336L108.3 331.9ZM118.7 331.7L118.8 327.4L121.2 325.5C122.5 324.4 124.1 323.1 124.7 322.5C125.9 321.2 127.9 319.7 128.4 319.7C129.3 319.7 129 320.7 127.9 321.6C127.4 322 126.6 322.8 125.9 323.4C125.3 324.1 124 325.2 123 325.9C120.6 327.7 120.8 327.1 120.8 331.9L120.8 336L119.7 336L118.7 336L118.7 331.7ZM124.8 331.8L124.8 327.5L125.6 326.9C126 326.6 127.5 325.2 128.8 323.9C131.2 321.5 131.9 321.1 132.1 321.8C132.4 322.4 131.9 323 129.8 324.9C129.4 325.3 128.9 325.9 128.6 326.2C128.3 326.5 127.9 326.9 127.6 327.1C127.2 327.5 127.2 327.5 127.2 331.7L127.2 336L126 336L124.8 336L124.8 331.8ZM133 331.7L133 327.5L134 326.4C137.5 322.5 138.5 321.3 139.5 319.8C141 317.6 142.5 314.9 142.8 313.6C143 313.1 143.3 312.2 143.4 311.8C143.9 310.4 144.4 308.9 144.7 307.8C144.8 307.2 145.1 306.4 145.3 306.1C145.5 305.7 145.7 304.9 145.8 304.3C145.9 303.7 146.2 302.8 146.3 302.2C147.4 298.9 145.3 296.4 143.9 299.2C142.7 301.5 141.3 301.7 139.1 299.8C138.4 299.2 137.6 295.9 137.8 294.7C137.9 294.3 138.1 293.2 138.2 292.3C138.6 287.4 141 285.3 143.3 287.8C144.5 289.1 145 289.2 146.1 288.1C146.9 287.4 146.9 287.4 146.8 286.6C146.6 284.9 146 282.1 145.7 281.3C145.2 280 144.2 276.8 144.1 276.2C143.9 275.2 143 272.3 142.8 272C142.5 271.7 142.2 271.8 141.9 272.6C141.3 274.3 140.8 274.7 139.6 274.6C137.6 274.4 136.5 273.1 135.9 270.3C135.8 269.6 135.5 268.5 135.2 267.8C134.5 265.5 135.2 262.8 136.6 262.1C137.3 261.7 137.5 261.8 138.7 263.2C140 264.6 140.5 264.1 139.6 262.1C139.4 261.6 139 260.7 138.8 260C138.6 259.3 138.2 258.3 138 257.7C137.7 257.1 137.3 256.1 137.1 255.5C136.9 254.9 136.4 253.6 136 252.7C135.7 251.7 135.3 250.6 135.2 250.1C135.1 249.7 134.9 249 134.7 248.7C134.5 248.4 134.2 247.4 133.9 246.7C133.6 245.7 133.3 245 132.8 244.4C132.1 243.5 131.4 242.2 131.2 241.2C131.1 240.9 130.9 240.4 130.7 240.1C130.5 239.8 130 238.9 129.6 238.1C127.9 234.8 127.6 234.6 126.6 235.5C125.7 236.3 124.2 236.2 123.2 235.3C122.4 234.6 119.2 230.3 118.6 229.2C117.2 226.4 117.7 224.1 119.7 224.7C121.3 225.3 121.2 224.9 118.5 221.6C118 221 117.3 220 116.9 219.5C116.6 219.1 115.9 218.3 115.3 217.8C114.7 217.3 113.9 216.5 113.5 216C112.7 215 112.2 214.7 112.2 215.3C112.2 215.5 112.2 215.7 112.3 215.8C112.8 216 113.9 217.8 114.2 218.6C115.4 222.1 112.3 224.4 109.2 222.3C107.8 221.4 105.2 219 104.5 218.1C104.2 217.6 103.6 216.8 103.2 216.3C101.3 214 101.2 211.5 103 210.6C104.4 209.9 105.5 210.3 108.7 212.4C112.1 214.7 110.9 213 104.5 206.5C103.8 205.8 103 204.9 102.7 204.5C101 202.2 100.4 202 100.3 203.5C100.2 205.5 98.8 206.1 97.3 204.7C97.1 204.5 96.6 204.2 96.3 204.1C94.3 203.3 91.5 200.2 91.5 198.9C91.5 197.1 93.7 196.8 95.8 198.4C96.2 198.6 96.8 198.8 96.8 198.6C96.8 198.4 94.3 196 93.5 195.5C93 195.1 92.4 194.7 92.2 194.5C92.1 194.3 91.6 193.9 91.2 193.6C90.8 193.3 90.1 192.8 89.8 192.5C89.4 192.2 88.4 191.5 87.6 190.9C86.8 190.4 85.9 189.8 85.6 189.6C85.4 189.5 84.1 188.8 82.9 188.2C81.7 187.6 80.5 186.9 80.2 186.7C78.1 185.1 74.1 183.1 71.1 182.3C70.7 182.1 70.2 181.9 69.9 181.8C69.6 181.7 68.7 181.4 67.8 181.3C66.8 181.1 65.7 180.8 65.2 180.5C63.7 179.8 54 179.7 51 180.3C50.1 180.5 48.7 180.8 47.8 181C46.8 181.2 45.6 181.5 45 181.7C42.8 182.6 41.1 183.3 40.5 183.7C37.4 185.6 36.7 186.1 35.9 186.8C31.4 190.9 29.2 192.9 29.2 193C29.2 193.1 28.6 193.8 27.8 194.5C27.1 195.3 26.3 196.2 26 196.5C25.8 196.8 25.1 197.6 24.5 198.3C23.9 199 23 200 22.6 200.6C22.2 201.1 21.5 202 21 202.4C19.7 203.7 19 204.5 18.5 205.6C18.3 206.2 17.8 206.9 17.5 207.2C17.1 207.6 16.5 208.3 16.1 208.8C15.6 209.3 15 209.8 14.8 210C14.1 210.4 12 212.8 11.3 214C10.7 215 7.7 218.5 7 219C6.7 219.1 6.2 219.5 5.8 219.9C4.4 221.3 4.1 220.7 4.7 218.1L5.2 216.4L8.8 212.9C10.7 210.9 12.9 208.7 13.5 207.9C14.8 206.3 17 203.7 18.7 201.8C19.2 201.1 19.9 200.3 20.2 199.9C23.2 196.1 28 191 30 189.4C30.6 188.9 31.8 187.8 32.6 186.8C34.2 185 35 184.3 36.6 183.5C37.2 183.2 37.8 182.8 37.9 182.7C38.3 182.3 40 181.3 40.4 181.3C40.5 181.3 41.2 181.1 41.8 180.7C42.5 180.4 43.5 180 44 179.9C44.5 179.8 45.8 179.4 46.9 179.1C48 178.8 49.6 178.4 50.5 178.3C52.3 178.1 55.4 177.8 56 177.8C56.9 177.8 61 178.2 63.2 178.6C64.5 178.8 66.2 179 66.9 179.1C67.7 179.1 68.5 179.3 69 179.6C69.5 179.8 70.2 180 70.6 180.1C71.2 180.2 72.8 180.8 74.2 181.5C76.4 182.5 77.9 183.2 78.7 183.5C79.1 183.7 79.8 184.1 80.2 184.3C80.6 184.6 81.1 184.8 81.3 184.9C81.5 185 82.3 185.5 83.1 186C83.9 186.5 85.1 187.2 85.7 187.5C86.9 188.2 88.9 189.6 90.3 190.8C90.8 191.2 91.8 192 92.6 192.6C93.3 193.1 94.4 194 95 194.5C95.6 195 96.4 195.6 96.8 195.9C98.2 196.8 107.5 205.9 110.4 209.2C111.3 210.2 112.7 211.7 113.4 212.5C117.7 217.1 122.8 223.7 125.7 228.2C126.3 229.2 127.1 230.4 127.5 231C127.9 231.6 128.5 232.4 128.7 232.8C128.9 233.2 129.2 233.8 129.4 234C129.9 234.6 133 240.7 133 241.1C133 241.2 133.4 241.7 133.8 242.2C134.3 242.7 134.7 243.4 134.8 243.8C135 244.1 135.3 244.9 135.6 245.5C135.9 246.1 136.3 247.1 136.4 247.7C136.6 248.4 136.9 249.3 137 249.7C137.2 250.2 137.5 251.1 137.8 251.7C138 252.3 138.5 253.6 138.9 254.6C139.3 255.6 139.9 257 140.1 257.7C140.3 258.4 140.9 260.2 141.5 261.8C142.1 263.4 142.7 265.4 142.9 266.1C143.2 266.8 143.6 267.7 143.9 268C144.5 268.9 144.7 269.3 144.7 270.6C144.7 271.5 144.7 271.7 145.4 272.7C146 273.6 146.1 273.8 146.3 275.5C146.6 277.9 146.8 278.9 147.3 280.1C147.5 280.7 147.8 281.6 147.8 282.1C147.9 282.7 148 283.4 148.2 283.8C149.2 287.7 149.5 299.1 148.5 301.5C148.3 302.2 148 303.3 147.9 303.9C147.9 304.6 147.7 305.4 147.5 305.9C147.3 306.3 147.1 307.1 146.9 307.7C146.7 308.7 146.4 309.5 145.5 311.8C145.3 312.2 145 313 144.9 313.4C144.8 313.9 144.5 314.6 144.3 315.1C143.8 316 143.2 317.5 142.8 318.5C142.7 318.8 142.3 319.5 141.9 320C141.5 320.5 141.1 321.2 140.9 321.6C140.7 321.9 139.5 323.3 138.3 324.7C135.4 327.7 135.7 326.9 135.7 331.9L135.7 336L134.3 336L133 336L133 331.7ZM72.6 325.1C72 324.3 72.6 323.4 74 322.9C74.5 322.8 75.3 322.4 75.8 322.2C76.2 321.9 77 321.6 77.5 321.6C79 321.4 83 319.9 83.6 319.3C84.2 318.8 87.1 317.3 88 317.1C88.9 316.9 89.3 316.6 91 315.3C91.9 314.6 92.9 313.9 93.4 313.6C93.8 313.3 94.5 312.8 94.9 312.5C95.3 312.1 96 311.5 96.5 311.1C98.8 309.3 99.8 308.5 100.9 307.5C102.1 306.3 102.7 306.2 102.8 307.1C102.9 307.7 101.8 308.8 99.7 310.5C98.9 311.1 97.7 312.1 97.1 312.7C95.6 314.1 94.6 314.8 93.6 315.4C92.6 316 90.3 317.7 90.3 317.8C90.3 318.1 89 318.8 87.6 319.3C86.8 319.6 85.8 320 85.4 320.3C85 320.5 84.1 320.9 83.2 321.2C81.4 321.8 80.6 322.2 80 322.8C79.8 323 78.9 323.4 78 323.7C77.2 324 75.9 324.5 75.1 324.8C73.6 325.6 73 325.7 72.6 325.1ZM-8 320.1L-8 318.8L-3.8 318.8C-1.1 318.8 0.6 318.8 1 318.6C2.2 318.2 2.4 319.5 1.3 320.6L0.5 321.3L-3.7 321.3L-8 321.3L-8 320.1ZM99.9 318.9C99.5 318.4 100.2 317.7 101.8 316.8C103.5 315.9 105.6 314.2 108.2 311.6C110.7 309.1 111.5 308.6 111.8 309.4C112.4 311 101.1 320.1 99.9 318.9ZM18 309.3C17.2 308.3 21.3 303.8 24.6 302C25.1 301.7 26.2 301.1 26.8 300.5C27.5 300 29.1 298.8 30.4 297.9C31.6 296.9 33 296 33.4 295.8C33.8 295.7 34.3 295.3 34.7 295.1C35.5 294.5 36.2 294.5 36.2 295.1C36.2 295.8 35.9 296.1 34.7 296.7C34.1 297.1 33.4 297.5 33 297.8C32.7 298.1 31.9 298.8 31.2 299.3C30.5 299.9 29.8 300.5 29.6 300.7C29.4 300.9 27.7 302.3 25.8 303.7C23.8 305.2 22 306.7 21.6 307.1C20.2 308.9 18.5 309.9 18 309.3ZM94.7 306.8C94.4 306.4 95.5 305.1 97.1 303.8C98.7 302.4 99.3 302.3 99.3 303.4C99.3 304.8 95.4 307.6 94.7 306.8ZM7.2 305.7C7 305.1 7.8 304.1 9.7 302.7C10.3 302.3 11 301.6 11.3 301.2C12.8 299.2 16 297.5 16.4 298.5C16.7 299.4 14.6 301.7 13 302.2C12.5 302.4 11.1 303.4 9.2 304.9C7.8 306 7.4 306.2 7.2 305.7ZM66.7 304.9C66.1 304.6 67.3 303.7 69 303C71 302.2 75.2 299.9 76.7 298.7C83.8 293.4 84.2 293 85.3 291.8C86.2 290.8 86.9 290.5 87.3 290.8C88.1 291.6 86.7 292.9 77.4 300.1C76 301.2 76 301.2 73 302.7C68.9 304.6 67.4 305.2 66.7 304.9ZM84.6 299.6C84.2 299.2 84.6 298.6 85.7 297.7C86.4 297.1 87.4 296.1 88.1 295.4C89.4 294 90.3 293.7 90.3 294.9C90.3 296 85.2 300.2 84.6 299.6ZM-8 291.8L-8 290.7L-3.8 290.7C0.9 290.7 1.4 290.6 2.2 289.7C3.4 288.5 4.5 287.7 5.1 287.7C5.6 287.7 6.3 287.3 7.9 286.1C8.4 285.7 9.3 285.1 9.8 284.8C10.3 284.6 12.1 283.3 13.7 282.1C16.4 280 18.1 278.8 20.4 277.3C21.9 276.4 25.9 273.2 26.5 272.6C26.7 272.2 27.6 271.4 28.5 270.7C30.2 269.4 31.3 268.3 35.8 263.8C41.4 258.1 45.1 254.6 46.3 253.7C46.9 253.3 47.9 252.6 48.5 252.1C49.1 251.6 49.8 251.1 50.1 251C50.4 250.9 51.2 250.6 51.8 250.2C53.9 248.9 55.7 248.6 55.9 249.4C56.1 250.1 55.6 250.6 54.5 251C53.9 251.2 53 251.6 52.6 251.8C52.1 252.1 51.4 252.5 50.9 252.7C49.2 253.6 43.6 258.5 43.1 259.6C43 259.8 42.6 260.2 42.3 260.5C41.9 260.7 40.1 262.4 38.3 264.2C33.1 269.4 32.2 270.2 30.7 271.3C30 271.9 29.1 272.7 28.8 273C28.1 273.9 19.7 280.3 17.5 281.7C16.6 282.3 15.1 283.4 14.1 284.1C11.6 286.1 10.7 286.7 9.8 287.1C9.4 287.3 8.6 287.8 8 288.2C7.4 288.7 6.4 289.3 5.9 289.6C5.3 289.9 4.6 290.3 4.5 290.4C4.4 290.5 3.8 290.8 3.3 291.1C2.8 291.3 2 291.8 1.5 292.1C0.6 292.8 0.6 292.8 -3.7 292.8L-8 292.8L-8 291.8ZM38 285.2C37.5 285 37.9 284.5 39.1 283.7C39.8 283.2 40.9 282.4 41.5 281.9C42.1 281.4 43.1 280.8 43.6 280.5C44.3 280.2 44.9 279.7 45.5 279C46.5 277.9 47.3 277.3 48.2 277C50 276.4 59.7 269.3 61.2 267.5C62.5 265.9 64.3 264.9 64.9 265.4C65.6 266.2 64.2 267.8 60.3 270.7C56.3 273.8 51.5 277.5 50.4 278.5C49.7 279.1 48.8 279.8 48.2 280C47.6 280.3 46.6 280.9 46.1 281.2C45.5 281.6 44.5 282.2 43.9 282.6C43.2 282.9 42.6 283.2 42.6 283.3C42.3 283.8 38.5 285.4 38 285.2ZM56.8 284.6C56.4 284.1 57.6 283 59.6 282C60.1 281.7 60.7 281.4 60.8 281.3C61 281.1 61.6 280.8 62.2 280.4C62.9 280.1 63.9 279.4 64.4 279C66.1 277.7 68.1 276.3 68.7 276.1C69.6 275.7 71.6 274.1 72.8 272.9C73.9 271.7 74.7 271.5 74.8 272.4C74.9 273.2 71.9 275.9 68.8 277.7C68.1 278.2 66.9 279 66.1 279.6C64.7 280.7 62.5 282.1 60.7 282.9C60.3 283.1 59.3 283.7 58.7 284.1C57.4 284.9 57.1 285 56.8 284.6ZM128.2 284.4C125.6 283.5 122.5 276.9 123.5 274.3C125.3 269.6 129.1 270.5 131 276.1C133.1 281.7 131.7 285.7 128.2 284.4ZM-8 273.3L-8 272.2L-3.9 272.2C0.7 272.2 0.8 272.1 1.4 271C1.7 270.5 2.2 269.9 3 269.2C3.7 268.7 4.6 267.8 5.1 267.3C5.6 266.8 6.4 266.2 6.7 265.9C7.4 265.5 10.1 262.9 13.5 259.2C14.5 258.1 15.8 256.7 16.5 256C18.7 253.7 20.3 251.9 20.6 251.3C20.9 250.6 22.9 248.5 23.2 248.5C23.6 248.5 26 246.6 26.6 245.9C26.9 245.5 28 244.6 29 243.8C29.9 243 30.9 242.1 31.1 241.9C31.3 241.5 33.9 239.4 37 237C37.6 236.6 38.7 235.9 39.4 235.5C40.1 235.1 41 234.5 41.5 234.1C42.4 233.4 42.9 233.1 46.5 231.2C48.8 230 51.3 229.6 51.3 230.5C51.3 231.3 50.8 231.7 49.5 231.9C49 232 48.4 232.2 48.1 232.5C47.7 232.8 47.3 233 47.2 233C47 233 46.5 233.3 45.9 233.6C45.4 233.9 44.4 234.5 43.8 234.8C43.2 235.2 42.1 235.9 41.3 236.5C40.6 237.1 39.6 237.7 39.3 237.9C38.2 238.4 36.3 239.9 34.4 241.6C33.5 242.5 32 243.8 31.1 244.4C30.3 245.1 29.3 246 28.9 246.4C28.5 246.8 27.5 247.7 26.6 248.5C25.7 249.2 24.2 250.5 23.3 251.4C19 256 17.9 257.2 17.4 258.1C17.1 258.6 16.7 259.2 16.2 259.4C14.9 260.4 11.8 263.6 11.8 264.1C11.8 264.4 9 267.3 8.1 267.9C7.6 268.2 7.1 268.7 6.8 269.1C6.6 269.5 6 270.2 5.5 270.6C4.9 271 4.3 271.6 4 272C3.6 272.4 3.1 272.9 2.4 273.2C1.9 273.5 1.2 273.9 0.9 274.1C0.4 274.5 0.3 274.5 -3.8 274.5L-8 274.5L-8 273.3ZM106.8 271.9C105.4 270.5 103.3 265.7 103 263.4C102.9 262.8 102.8 261.9 102.7 261.6C102.4 259.5 105.5 257.1 107.4 258C108.6 258.6 111 263.3 111 265C111 265.4 111.1 266.2 111.2 266.8C111.6 269 111 270.5 109.2 271.6C107.9 272.4 107.4 272.5 106.8 271.9ZM49.2 265.4C48.9 265.1 49.1 264.5 49.9 263.3C50.3 262.8 50.8 262 51 261.7C51.2 261.4 51.7 260.8 52.1 260.5C52.6 260.2 53.4 259.6 53.9 259.1C56.3 257.2 59.5 256.1 59.6 257.2C59.7 257.8 59.4 258.1 58.4 258.6C56.7 259.4 55.3 260.4 53.3 262.4C50.2 265.5 49.6 265.9 49.2 265.4ZM132.2 259.1C131.5 258.9 131.4 258.9 131.1 257.9C130.9 257.4 130.3 256.3 129.9 255.5C128.2 252.7 127.9 251.5 127.8 247.8C127.7 246.3 129.1 245.2 130.4 245.8C131.4 246.2 132.4 247.3 132.9 248.3C133 248.7 133.3 249.2 133.5 249.4C133.7 249.6 134 250.2 134.1 250.6C134.7 252.8 135.2 254.2 135.4 254.6C136 255.5 135.4 258.7 134.5 259.2C134.1 259.4 133.1 259.4 132.2 259.1ZM27.9 258.2C27.4 257.7 27.9 256.9 29.3 256C29.9 255.6 31.1 254.5 32.1 253.6C33.1 252.6 34.3 251.7 34.7 251.4C35.1 251.1 35.7 250.6 36 250.2C36.3 249.9 36.8 249.4 37.1 249.1C37.4 248.9 37.9 248.4 38.2 248.1C38.6 247.5 40.5 245.9 42.2 244.7C42.6 244.4 43.4 243.8 43.9 243.4C44.5 243 45.3 242.5 45.7 242.3C46.1 242.1 46.9 241.6 47.5 241.2C49.8 239.5 53.4 238.1 54.4 238.5C55.2 238.8 55.1 240 54.2 240C53.9 240 53.4 240.2 53 240.4C52.6 240.6 52 240.8 51.8 240.9C51.6 240.9 51.1 241.2 50.9 241.4C50.6 241.6 50.1 241.9 49.6 242.1C49.2 242.2 48.3 242.8 47.7 243.3C47.1 243.8 46.1 244.4 45.5 244.8C44 245.6 42.2 247 40.7 248.5C40 249.2 39.2 249.9 39 250.1C38.7 250.3 37.8 251.3 36.9 252.2C33.5 255.9 28.8 259 27.9 258.2ZM114.8 250.3C112.4 248.4 110 244.1 109.6 240.5C109.5 239.8 110.3 238 111.2 237.2C113.3 235.3 117.5 239.6 119.1 245.2C120.2 249.3 117.6 252.3 114.8 250.3ZM1.3 244.8C0.8 243.6 1.8 241.9 3.4 241C4.2 240.6 9 235.9 13.1 231.6C14.6 230.1 17.1 227.4 18.7 225.8C21 223.5 21.7 222.6 21.9 222.1C22 221.7 22.3 221.3 22.6 221.1C22.9 220.9 23.7 220.1 24.4 219.4C25.4 218.4 26.1 217.9 26.8 217.5C27.4 217.3 28.4 216.6 29 216.2C29.6 215.7 30.5 215.1 31 214.8C31.5 214.6 32.3 214.1 32.8 213.7C33.2 213.4 34.7 212.6 36.1 211.9C37.5 211.2 38.8 210.5 39.1 210.3C40.1 209.7 41.2 210.1 41.2 211C41.2 211.6 40.8 211.9 39.2 212.5C37.3 213.2 34.6 214.7 33.2 215.7C32.6 216.2 31.6 216.9 31 217.2C30.4 217.5 29.4 218.2 28.8 218.6C27.5 219.6 14.1 233.1 12.6 235C12.1 235.6 7.6 240.1 5.6 241.9C5.1 242.5 4.5 243.1 4.3 243.2C4 243.7 1.9 245.3 1.7 245.3C1.6 245.3 1.4 245.1 1.3 244.8ZM90.3 244.1C88.7 243.7 85.8 240.5 85.2 238.6C85.1 238.2 84.8 237.6 84.6 237.2C84.2 236.4 83 231.9 83 231.2C83 227.4 88.9 229.2 91.5 233.8C91.8 234.4 92.3 235.3 92.6 235.7C94.2 237.9 95.2 240.8 94.8 241.6C94.5 242.2 92.3 244.2 92 244.2C91.8 244.2 91.6 244.2 91.4 244.2C91.2 244.3 90.7 244.2 90.3 244.1ZM20.7 238.1C20.2 237.6 20.2 237.4 21.9 235.3C22.8 234 23 233.9 24.4 233C24.9 232.7 26.1 231.6 27.1 230.7C28.1 229.7 29.2 228.7 29.6 228.4C29.9 228.1 31 227.4 31.8 226.7C32.7 226 34 225.1 34.8 224.6C35.6 224.2 36.6 223.5 37.2 223.1C37.7 222.7 38.4 222.2 38.9 222C39.3 221.8 40.1 221.4 40.7 221C42.2 219.9 43.3 219.9 43.3 221C43.3 221.5 43 221.8 40.4 223.3C39.8 223.6 38.7 224.3 38 224.8C37.3 225.3 36.2 226 35.6 226.4C34 227.3 31.3 229.3 29.5 231C28.7 231.8 27.4 232.9 26.7 233.5C25.8 234.1 25.2 234.8 24.7 235.5C23 238.2 21.7 239 20.7 238.1ZM3.3 229.9C2.8 228.5 3.5 227.3 5.9 225.4C6.7 224.8 7.3 224.2 7.4 224.1C7.4 224 8.2 223.3 9 222.6C9.9 221.9 10.8 221.1 11 220.8C11.3 220.5 11.9 220 12.4 219.7C13.5 219.2 16.5 216.3 17.3 215C17.5 214.6 18.3 213.6 19.1 212.7C20.7 210.9 21.4 210 22.5 208.2C22.9 207.5 23.6 206.6 23.9 206.2C24.2 205.8 24.8 205 25.4 204.3C26.7 202.6 30.4 198.9 31.3 198.4C31.7 198.1 32.2 197.8 32.4 197.7C32.6 197.5 33.3 197 34.1 196.6C34.8 196.1 35.8 195.5 36.3 195.1C36.8 194.7 37.7 194.2 38.2 193.9C38.7 193.7 39.3 193.3 39.5 193.2C39.7 193 40.4 192.6 41 192.3C41.6 192 42.2 191.6 42.4 191.5C42.9 191.3 44.9 190.4 46.2 190C47.2 189.6 47.4 189.6 47.8 189.8C48.9 190.5 48.5 191.2 46.7 191.8C45.8 192 45.1 192.4 41.8 194C41.2 194.3 40.4 194.8 40 195.1C39.6 195.4 39 195.7 38.7 195.8C37.8 196.2 32.7 200.1 32.1 200.9C31.3 201.8 28.2 205 27.5 205.5C27.1 205.8 26.5 206.5 26.1 207C24.3 209.8 24 210.3 24 210.5C24 211.4 19.4 216.7 17.9 217.6C17.5 217.8 16.8 218.4 16.4 218.8C16 219.3 15.1 220.1 14.4 220.7C13.6 221.3 13 222 12.7 222.6C12.1 223.5 9.9 225.4 7.9 226.6C6.6 227.3 4.6 229 4 229.8C3.6 230.4 3.5 230.5 3.3 229.9ZM37.2 229.7C36.9 229 38.6 227 40.1 226.3C40.5 226.1 41.1 225.8 41.3 225.7C41.9 225.3 45 224.1 46.5 223.8C47.9 223.4 48.5 223.5 48.6 224.1C48.8 225 48.9 224.9 45.4 226C43.7 226.6 42.9 226.9 42.1 227.5C41.6 227.8 41 228.2 41 228.2C40.9 228.2 40.2 228.6 39.5 229.1C38.1 230 37.4 230.2 37.2 229.7ZM89.1 222.2C88.5 221.9 87.8 221.6 87.4 221.4C87.1 221.2 86.8 221 86.7 221C86 221 82.5 217.9 81 215.9C78.3 212.4 78.7 208.2 81.9 207.9C83.7 207.7 89.7 212.1 90.9 214.6C91.1 215 91.5 215.6 91.8 216.1C92.1 216.5 92.4 217.1 92.5 217.5C93.1 219.8 93.1 219.6 92.6 220.5C92.3 220.9 92 221.4 91.9 221.7C91.4 222.7 90.6 222.9 89.1 222.2ZM30.2 210C29 209.2 33.5 204.4 36.8 203.1C37.4 202.9 38.6 202.4 39.3 202C41.7 201 43.1 200.8 43.4 201.6C43.6 202.1 42.7 203 41.9 203C41.8 203 41.2 203.2 40.6 203.5C39.9 203.8 38.8 204.3 38.1 204.6C36.5 205.2 34.1 207 33.2 208.1C32.2 209.3 30.7 210.3 30.2 210ZM85.2 204.2C82.9 203.2 78 198.9 77.2 197.1C75.7 193.9 78.2 191.8 81.3 193.7C83.7 195.1 88.5 200.9 88.5 202.4C88.5 203.4 86.3 204.6 85.2 204.2ZM67 202.2C66.7 202.1 66.2 201.9 66 201.8C65.9 201.8 65.3 201.6 64.9 201.5C64.5 201.4 63.7 201.1 63.2 200.7C62.6 200.4 62.1 200.2 62 200.2C61.5 200.2 58.6 197.4 58 196.3C57.5 195.3 58.1 192.9 59.1 192.2C61.5 190.7 69 195.3 70.9 199.4C71.7 201.2 69.7 202.7 67 202.2ZM32.6 193.7C32.1 193.2 35.1 190.3 37.5 189.1C38 188.8 38.5 188.5 38.7 188.4C40.2 187 46.4 184.6 47 185.2C47.6 185.8 47.1 186.3 45.6 186.8C44.2 187.2 40.6 188.8 40 189.3C39.7 189.6 39 190 38.5 190.2C38 190.5 36.6 191.4 35.4 192.3C33.5 193.7 32.9 194 32.6 193.7Z" fill="#74357A"/></g>
+      <path fill="#CD5B98" d="M346.2 231C344.5 229.2 344 227.5 343.4 219.1C342.3 204.1 341.9 200.1 341.6 198.7C341.5 198.1 341.3 195.9 341.2 193.8C341.1 191.8 340.9 188.7 340.8 187.1C339.9 171.9 340.4 120.5 341.4 116C342.1 113.3 343.5 112.6 350.1 111.9C356.5 111.2 357.4 111.8 358 117.8C358.1 118.7 358.3 120.2 358.5 121.2C358.7 122.1 358.9 123.7 358.9 124.7C359.1 129 359.9 129.2 362.3 125.6C370.7 112.6 379.5 106.2 388.6 106.2C399.1 106.2 406.2 114.5 409 130C409.2 131 409.5 132.3 409.6 132.8C409.7 133.3 409.9 134.8 410 136C410.1 137.2 410.3 139.6 410.5 141.2C410.9 144.1 410.9 144.9 410.8 168C410.8 192.5 410.9 200.6 411.4 203.6C411.5 204.4 411.7 205.8 411.8 206.7C411.9 207.5 412.2 208.8 412.4 209.5C412.5 210.2 412.8 211.3 413 212.1C414.1 216.4 417.3 222.5 419.6 224.7C423.6 228.3 427.8 227.2 434.4 220.6C438.5 216.5 440.3 213.7 443.2 206.6C444.8 202.8 445.2 201.4 446.1 198.2C446.5 196.7 446.8 195.7 448 191.1C448.3 190.1 448.7 188.6 448.9 187.8C449.1 186.9 449.5 185.7 449.7 185C449.9 184.3 450.1 183.3 450.3 182.8C450.8 181 452 180.1 453.8 180.2C455.9 180.4 456.4 182.1 455.6 185.4C455.3 186.3 455 187.5 454.9 188.1C453.9 192.6 452.2 198.4 450.2 204.4C446.2 216.1 440.2 224.7 433.5 228.5C426.3 232.6 416.6 232.9 410.3 229.1C406.4 226.9 401.3 219.6 399.3 213.5C397.4 207.4 396.6 202.7 396.2 193.5C396.1 191.6 395.9 188.3 395.8 186.1C395.5 181.2 395.5 181.2 395.8 169.1C396.3 146.9 396.3 143.8 396.2 141.1C396.1 139.5 395.9 136.8 395.8 135C395.7 133.3 395.6 131.3 395.4 130.5C395.3 129.8 395.1 128.6 395 127.8C394.9 127.1 394.7 125.7 394.5 124.8C394.3 124 394.1 122.6 394 121.9C393.1 114.4 389.2 110.1 384.7 111.7C381.3 112.9 375.2 119.3 371.8 125.2C367.6 132.5 367.4 132.9 364.8 139.6C363.3 143.6 363 144.4 361.5 150.8C360.7 153.9 360.3 157 360 161.9C359.7 166.3 359.4 205.5 359.7 210.3C360 219 360.1 227.4 359.8 228.2C359.1 230 357 230.7 351.9 231C349.6 231.1 349.1 231.2 348.6 231.5C347.7 232.1 347.1 232 346.2 231ZM661.9 225.2C657.4 224.6 654.8 222.1 652.4 216.1C650.9 212.5 649.7 208.3 649.2 205.2C649.1 204.2 648.9 202.7 648.7 201.9C647.4 193.3 647.3 192.4 647 185.7C646.9 183.2 646.7 179.8 646.6 178C646.5 176.2 646.3 172.7 646.2 170.2C646.1 165.3 646 164.8 645.5 164.8C645.1 164.8 645 165 643.7 168.6C643.2 170.4 642.5 172.3 642.2 173C642 173.7 641 176.6 640 179.5C636.2 190.4 634.5 193.8 631.4 197C625.1 203.6 614.1 204.7 608.7 199.3C606 196.7 602.6 190 602.1 186.4C602 185.9 601.8 184.8 601.6 183.8C600.7 179.9 600.2 176.2 599.9 171.4C599.9 170.6 599.7 168.8 599.5 167.3C599.3 165.9 599.1 163.2 599 161.4C598.9 159.6 598.8 156.2 598.6 153.8C598.2 144.9 598.5 130.1 599.2 128.8C600.1 126.8 600.4 126.7 606.8 125.7C614.1 124.5 614.1 124.5 614.5 126.4C614.7 127.6 615 138.9 615.1 152.8C615.2 164.3 615.2 164.7 616 174.8C616.1 175.9 616.3 177.5 616.5 178.3C616.7 179.2 616.9 180.7 617 181.6C617.1 182.5 617.3 183.9 617.5 184.7C617.7 185.4 618 186.6 618.1 187.3C619 191.6 620.9 194.8 622.4 194.6C625.8 194.2 631.6 179.9 641.5 147.6C641.8 146.7 642.2 145.2 642.5 144.4C642.8 143.6 643.2 142 643.6 140.9C643.9 139.8 644.3 138.5 644.5 138C644.7 137.5 645.2 135.9 645.6 134.5C647.2 129.2 647.9 128.4 651.8 127.8C658.5 126.8 658.7 126.8 659.9 128C660.9 129 660.9 129.2 661.7 137.6C661.8 138.5 661.9 147.4 662 157.4C662.1 168.4 662.3 177.4 662.4 180.2C662.5 182.8 662.7 187.4 662.8 190.3C663 196.7 663.1 197.4 663.5 200.8C663.7 202.1 663.9 204.3 664 205.7C664.2 208.7 664.3 209.3 665 213.1C665.3 214.6 666.1 215.2 666.9 214.6C667.2 214.2 668.7 209.5 669.1 207.3C669.1 207 669.3 206.2 669.5 205.6C669.7 204.9 670 203.5 670.3 202.3C671 199.4 672.1 195.1 673 191.2C673.4 189.4 674.1 186.7 674.5 185.2C679.3 165.1 679 165.7 683.3 165.8C687.6 165.9 687.6 165.8 685.5 175.5C685.2 176.7 684.8 178.8 684.5 180.1C684.2 181.4 683.8 183.6 683.5 184.9C683.2 186.2 682.8 188.3 682.5 189.5C682 192 681.6 193.9 681.2 195.6C680.8 197.6 679.8 201.7 679.5 202.9C679.2 204.1 678.6 206.4 678 208.8C676.9 213.5 675.2 218.4 674 220.4C671.8 224.1 667.3 225.9 661.9 225.2ZM517.7 214.9C510.1 213.6 506.2 211.6 502 206.5C498.9 202.7 497.7 200.9 495.1 195.7C494.1 193.8 491.7 186.5 491 183.4C490.7 182.2 490.4 180.8 490.2 180.2C490.1 179.6 490 177.8 489.9 175.4C489.8 172.1 489.8 171.4 489.5 170.4C488.9 168.7 488.9 166.6 489.5 165.2C490 164.2 490.7 160.8 491 158.2C491.3 155.7 493.3 148.8 494.7 145.6C500.2 133 511.4 125.8 520.4 129.2C528 132.1 532.1 139.3 531 148.2C529.7 159.3 524.7 166.5 515 171.4C508.8 174.5 509 173.8 511.6 186.5C511.9 188.1 512.6 190.4 513.1 191.9C517.5 204.7 517.6 204.8 520 207.1C523.6 210.4 526.3 209 532 200.7C539.3 190.2 539.9 189.2 543.8 182.9C554.1 166.3 554 166.5 556.2 166.9C559.6 167.4 559.9 169.4 557.2 173.8C556.8 174.5 555.8 176.2 555 177.6C554.2 179 552.8 181.4 552 182.8C551.1 184.2 550.2 185.9 549.8 186.5C549.5 187.1 548.1 189.4 546.8 191.6C545.4 193.8 543.6 196.7 542.7 198.2C538.3 205.4 537.4 206.7 535.3 208.9C531.4 213 523.3 215.8 517.7 214.9ZM770.7 212C768.1 211.5 765.9 210.5 764.4 209.1C763.5 208.3 760.6 204.7 760.1 203.7C756.8 197.9 756.3 196.7 754.9 192.3C753.4 187.7 753.3 187.2 752.5 181.9C751 171.9 750.4 146.8 751.5 137.8C751.7 136.3 751.9 134 752 132.7C752.1 131.3 752.3 129 752.5 127.6C753 124 753.1 120.3 752.8 119.4C752.5 118.5 752.1 118.4 748.5 118.2C746.7 118.1 743.8 117.9 742 117.8C738.4 117.6 738 117.7 737.6 118.5C737.4 118.7 737.3 123.4 737.3 134.4C737.2 150.6 737 154.6 736.5 160.9C736.3 163 736.1 166.4 736 168.4C735.9 170.4 735.7 173 735.5 174.2C735.3 175.3 735.1 177.2 735 178.4C734.9 179.6 734.7 181.6 734.5 182.8C734.3 183.9 734.1 185.8 734 186.9C733.9 188 733.7 190 733.5 191.2C733.3 192.5 733.1 194.3 733 195.1C732.6 199.2 730.1 201.2 726.8 200.3C724.3 199.7 723.6 195.3 724.6 186.7C724.7 185.2 724.9 181.9 725 179.3C725.1 176.7 725.3 172.6 725.6 170.1C725.9 165.7 725.9 164.8 725.9 140.3C725.9 121.1 726 114.8 726.1 113.9C726.6 111.3 727.7 110.3 730.3 110.3C732.4 110.3 737.6 111 738.9 111.4C745.6 113.7 748.4 114 755.9 113.4C772.1 112.2 773 113.2 771.5 129.3C771.3 131.4 771.1 134.7 771 136.7C770.9 138.6 770.7 141.5 770.6 142.9C769.9 150.9 769.8 171 770.5 176.8C770.7 178.4 770.9 181.1 771 182.8C771.3 187.7 772.6 194.8 774.1 199.5C776.8 207.7 777.9 207.9 783.1 201.1C785.7 197.6 787.8 193.5 790.9 185.9C793 180.7 793.2 180.1 794 177.1C794.3 176.1 794.7 174.5 795 173.5C795.3 172.5 795.7 170.9 796 169.9C796.3 168.9 796.7 167.3 797 166.3C797.3 165.3 797.7 163.7 798 162.7C798.5 161 798.9 159.3 800 155.4C800.2 154.5 800.7 152.8 801 151.8C802.1 147.7 802.5 146.4 803 144.5C804 140.4 804.5 139.9 807.5 139.9C812 139.9 812.1 140.8 809.5 152.1C809.3 153.2 808.8 155.1 808.5 156.4C806.7 164.3 805.9 167.4 805.4 169.1C805.2 169.8 804.8 171.2 804.5 172.2C803.3 176.2 803 177.3 802.5 178.8C802 180.5 801.7 181.1 800 185.6C799.4 187 798.7 188.8 798.5 189.6C796.4 194.9 790.5 204.8 787.6 207.6C783.8 211.3 776.9 213.1 770.7 212ZM864 189.3C855.5 188.8 848.4 182.3 845.9 172.8C845.6 172 845.4 170.9 845.2 170.4C844.9 169.1 844.5 163.5 844.6 161.5C844.9 154.8 845 153.6 845.5 151C845.8 149.5 846.1 147.8 846.2 147.2C847.2 141.1 852.3 129.4 854.8 127.4C855.2 127 856.8 125.6 858.4 124.1C862 120.7 862 120.7 864 120.5C868.9 119.9 871.8 121.3 878.8 127.3C884.2 132.1 889.3 135.1 894 136.3C899.2 137.6 903.5 137.3 911.5 135C916 133.7 917.1 133.8 917.7 136C918.2 138 917.4 138.5 910.5 140.5C909.5 140.7 908.1 141.2 907.2 141.4C902 142.9 893.2 143.5 888 142.7C886.3 142.4 885.7 142.8 885.7 143.9C885.7 144.7 886.2 147.2 886.5 148.1C887.5 150.8 888.2 157.9 887.8 162.2C886.4 176.1 882.7 183.4 875.1 187.6C872.3 189.1 868.8 189.7 864 189.3ZM981.6 185C976.5 184.5 972.9 182 968.2 176C965.2 172.2 965.5 172.7 963.1 168.1C960.7 163.6 960.8 163.7 958.9 159C956.7 153.6 956.4 152.6 955.9 150.9C955.4 149 954.7 146.7 953.9 143.8C953.5 142.5 953.1 140.7 952.9 139.9C952.8 139.1 952.6 138.2 952.5 137.8C952.4 137.5 952.2 136.4 952 135.3C951.8 134.3 951.6 133.2 951.5 132.8C951.2 131.8 950 123.6 949.3 117.9C949 115.3 949 96.8 949.4 93.7C949.5 92.2 949.8 89.5 949.9 87.8C950 86 950.3 84 950.5 83.2C950.7 82.5 950.9 81.4 951 80.7C951.1 80 951.3 79 951.4 78.5C951.5 78 951.8 76.7 952 75.6C953.2 68.8 957.5 57.8 961.1 52.3C961.9 51.1 964.8 47.6 965.5 46.9C967 45.7 970.2 43.4 971.2 43C974 41.7 975.5 41.2 977.3 40.9C994.6 38.5 1002.3 58.4 995 86.8C994.4 89.4 993.9 90.8 991 99.3C987.2 110.5 987.9 108.7 983.3 119.4C980.9 125 980.3 126.2 976.9 132.5C971.5 142.3 971.6 142.1 972.4 146C972.6 147.1 972.9 148.6 973 149.3C973.2 150.9 974.2 155.3 974.6 156.7C974.8 157.3 975.2 158.5 975.5 159.5C976.7 163.4 976.9 164.3 978.6 168.3C981 174.1 981.7 175.4 983.6 177.2C988.2 181.7 994.2 176.6 999.3 164C1001.9 157.7 1002.3 156.7 1002.7 155.5C1003 154.8 1003.5 153.3 1003.9 152.1C1004.4 150.9 1004.8 149.6 1004.9 149.2C1005 148.9 1005.5 147.6 1005.9 146.4C1006.4 145.2 1006.8 144 1006.9 143.6C1007 143.2 1007.5 141.9 1007.9 140.8C1008.4 139.6 1008.9 138 1009.1 137.3C1010.1 133.8 1011.6 132.2 1013.9 132.2C1016.4 132.2 1017.5 133.7 1016.8 136.2C1016 138.9 1015.6 140.1 1015.1 142C1014.7 143.1 1014.3 144.8 1014 145.8C1012 152.7 1009 161.8 1007.6 164.6C1001.4 177.8 998 181.8 990.9 184.1C988.7 184.8 985.2 185.3 983.3 185.1C983.2 185.1 982.4 185.1 981.6 185ZM870.6 183.2C872.5 182.4 875 178.5 876.1 174.8C877.7 169.4 877.9 168.6 878 167.1C878.1 166.2 878.3 164.6 878.4 163.6C878.7 161.9 878.5 156 878.1 154.2C876.4 146.4 874.6 141.9 870.1 134.9C868 131.7 866.7 131.2 865.6 133.3C864.8 134.8 863.5 139.3 863 142.3C862.9 142.9 862.7 144.1 862.5 145C862.3 145.9 862.1 147.7 862 149.1C861.9 150.5 861.7 152.7 861.5 154.1C861.1 157.3 861 164.4 861.4 166.8C861.6 167.7 861.8 169.2 861.9 170.2C862 171.2 862.3 172.6 862.6 173.4C862.8 174.3 863.2 175.4 863.4 176.1C864.9 181.3 868 184.4 870.6 183.2ZM1080.5 169.9C1074.4 169.1 1069.5 166.5 1066 162.3C1063.1 158.8 1061.8 157 1060.8 155.1C1060.2 154 1059.4 152.4 1059 151.7C1056.5 147.1 1053.5 136.2 1053.2 130.9C1053.1 128.2 1053.4 120.1 1053.7 118.3C1053.9 117.5 1054 116.1 1054.1 115.1C1054.3 111.8 1055.5 106.8 1056.6 104.6C1056.8 104.2 1057.3 103.1 1057.6 102.3C1061.7 91.2 1071.4 83 1079.7 83.6C1089.3 84.2 1096.3 93.6 1094.5 103.2C1094.3 104.2 1094.1 105.6 1094 106.4C1093.8 108.1 1093.5 109.2 1092.2 112.3C1090.2 117.3 1087.3 120.9 1082.4 124.4C1081.9 124.7 1080.2 125.7 1078.6 126.5C1075.1 128.3 1074.1 128.9 1073.7 129.9C1073 131.4 1073 131.1 1074.4 138.4C1074.7 139.5 1074.9 141.1 1075.1 141.8C1075.3 143.2 1075.9 145 1078.9 153.7C1080.7 159 1081.3 160.2 1083.4 162.1C1086.4 164.9 1089.4 164.1 1092.9 159.6C1095.9 155.5 1103.4 144.4 1107.8 137.2C1117.9 121 1117.7 121.3 1120.4 122.2C1123.1 123.2 1123.3 124.5 1121.2 128.1C1119.4 131.2 1117.4 134.6 1116.8 135.7C1116.4 136.4 1115.8 137.3 1115.6 137.8C1114.1 140.4 1111.4 144.9 1106.5 152.8C1105.3 154.8 1103.8 157.3 1103.1 158.3C1100.5 162.7 1097.2 166 1094.2 167.6C1090 169.7 1085 170.5 1080.5 169.9ZM511.4 167C514.1 165.3 517.9 159.7 518.8 156C519 155.3 519.3 154.1 519.6 153.2C520.7 149.4 520.1 141.5 518.4 139C516.9 136.9 514.9 137 513.8 139.3C512.7 141.4 510.4 151.1 510 154.9C509.9 155.9 509.7 157.7 509.5 158.8C508.9 162.1 508.9 166.7 509.6 167.3C510.1 167.7 510.4 167.7 511.4 167ZM971 128.3C971.6 127.6 972.8 125 975.2 119C977.6 113 981.2 102.8 982.2 99.2C982.7 97.5 983.4 94.8 983.9 93.1C984.1 92.3 984.4 91.1 984.6 90.6C984.7 90.1 985 89 985.1 88.2C985.2 87.4 985.4 85.7 985.6 84.5C986.8 77.4 986.7 77.9 986.7 70.8C986.8 61.8 986.2 58.8 983.7 53.8C980.6 47.5 978 47.3 975.2 53.1C974.1 55.3 972.4 60.5 972.1 62.4C972 62.8 971.8 64 971.5 65.1C971.2 66.2 970.8 68.2 970.5 69.5C970.2 70.8 969.8 72.7 969.6 73.6C969.3 74.6 969.1 76.2 969 77.3C968.9 78.4 968.7 80.3 968.5 81.6C968.3 82.9 968.1 84.5 968.1 85.2C968 86 967.9 87.6 967.7 88.8C967.4 92.2 967.3 107.8 967.6 110.4C967.7 111.5 967.9 113.7 968 115.2C968.1 116.7 968.3 119.1 968.5 120.5C968.7 121.9 968.9 123.8 968.9 124.8C969.1 128.3 969.8 129.5 971 128.3ZM1074.9 122.2C1079.5 119.2 1083.2 111.5 1083.7 103.9C1083.8 102 1083.8 100.9 1083.7 100.4C1083.6 99.9 1083.3 98.7 1083.1 97.6C1082.4 94.3 1081.2 92.7 1079.6 92.7C1077.6 92.7 1076.5 95.1 1074.6 103.7C1074.1 106 1073.3 110.8 1072.8 115C1072.6 117.2 1072.6 121.6 1072.9 122.1C1073.3 122.8 1074 122.9 1074.9 122.2Z"/>
+      <path id="nt-melt" fill="#CD5B98"/><path id="nt-flow" fill="#CD5B98"/>
+      <g class="nr"><path d="M1278 151.7C1277.5 151.4 1276.9 151 1276.8 150.8C1276.4 150.5 1273.7 149.7 1271.8 149.3C1271.2 149.2 1270.7 149 1270.1 148.5C1269.6 148.1 1268.9 147.7 1268.5 147.5C1268.1 147.3 1267.6 147.1 1267.3 146.9C1267.1 146.8 1266.6 146.6 1266.2 146.5C1265.8 146.4 1265.3 146.2 1265.1 146C1264.9 145.8 1264.2 145.4 1263.6 145C1262.5 144.4 1261.7 143.7 1259.4 141.8C1259 141.4 1258.2 141 1257.7 140.7C1257.2 140.5 1256.5 140 1256 139.6C1255.6 139.2 1254.8 138.6 1254.2 138.3C1253.7 137.9 1252.8 137.2 1252.2 136.7C1251.6 136.3 1250.8 135.7 1250.5 135.6C1250.2 135.4 1249.6 135 1249.2 134.6C1248.8 134.2 1248.2 133.7 1247.8 133.5C1247.5 133.3 1246.8 132.7 1246.2 132.1C1245.6 131.6 1245.1 131.2 1245 131.2C1244.9 131.2 1244.3 130.6 1243.6 130C1243 129.3 1242.1 128.6 1241.7 128.3C1241.3 128.1 1240 126.8 1238.7 125.4C1237.4 124.1 1236 122.7 1235.5 122.4C1235 122 1233.2 120.2 1231.3 118.4C1228 115.2 1228 115.2 1227.2 115.2C1226.3 115.2 1226.3 115.2 1226.4 114.3C1226.4 113.7 1226.3 113.4 1226 113.1C1225.8 112.9 1225.7 112.5 1225.7 112.3C1225.7 112 1225.5 111.6 1225.2 111.3C1224.9 111 1224.7 110.5 1224.6 110.2C1224.5 109.7 1224.2 109.3 1223.6 108.7C1222.9 108 1222.7 107.6 1222.6 107.2C1222.5 106.7 1222.2 106.3 1221.6 105.7C1220.9 105 1220.6 104.6 1220.6 104.1C1220.5 103.7 1220.3 103.3 1219.7 102.8C1218.8 102 1218.7 100.9 1219.5 100.5C1219.9 100.3 1219.9 100.2 1218.9 100.2C1217.8 100.1 1216.7 99.2 1216.7 98.3C1216.7 97.6 1215.5 96.5 1214.6 96.5C1214 96.5 1214 96.5 1213.6 95.7C1213.4 95.3 1212.9 94.3 1212.3 93.6C1210.3 90.9 1208.3 87.4 1206.3 83.3C1204.1 78.8 1202 75.2 1200.8 73.8C1200.3 73.3 1199.8 72.6 1199.7 72.2C1199.5 71.9 1199.2 71.4 1199 71.2C1198.9 70.9 1198.7 70.6 1198.6 70.3C1198.3 69.4 1197.3 66.8 1197.1 66.4C1196.7 65.9 1195.7 62.7 1195.5 61.6C1195.4 61 1195.2 60.3 1195.1 59.9C1195 59.5 1194.8 58.8 1194.7 58.2C1194.6 57.6 1194.3 56.7 1194.1 56.2C1193.9 55.7 1193.6 54.7 1193.5 54.1C1193.4 53.4 1193.2 52.6 1193.1 52.2C1193 51.9 1192.8 50.8 1192.7 49.8C1192.5 48.9 1192.3 47.9 1192.2 47.6C1192.1 47.3 1191.9 46.6 1191.8 46C1191.6 43.9 1191.2 41.8 1191.1 41.6C1190.9 41.3 1190.5 37.2 1190.4 34.6C1190.3 32.1 1190.6 29.6 1191.2 28.8C1191.4 28.6 1191.5 28.3 1191.5 28.2C1191.5 28.1 1191.7 27.7 1192 27.3C1192.3 26.8 1192.5 26.2 1192.6 25.8C1192.7 25.4 1192.9 24.9 1193.1 24.7C1193.6 24 1194.7 22.4 1194.7 22.3C1194.7 22.2 1194.8 21.9 1195.1 21.6C1195.3 21.3 1195.5 20.9 1195.6 20.7C1195.7 20.4 1195.9 20 1196.1 19.7C1197 18.7 1197.3 18.3 1197.8 17.4C1198.1 16.7 1199 15.7 1200.9 13.9C1202.3 12.6 1203.7 11.1 1203.9 10.7C1204.2 10.3 1204.6 10 1204.9 9.8C1205.2 9.7 1206.1 9 1206.8 8.2C1207.6 7.5 1208.5 6.8 1208.8 6.6C1209.2 6.4 1209.6 6.1 1209.9 5.8C1210.8 5.1 1212.4 4.2 1213.5 3.9C1214.1 3.8 1215.1 3.4 1215.7 3.1C1217.5 2.1 1221.1 0.9 1222.8 0.6L1224.4 0.4L1224.5 -3.8L1224.5 -8L1299.3 -8L1374 -8L1374 45.2L1374 98.3L1369.8 98.3L1365.6 98.3L1364.5 99.2C1363.9 99.7 1363.2 100.3 1362.9 100.5C1362.6 100.7 1362 101.2 1361.4 101.6C1360.9 102 1360.3 102.3 1360.2 102.3C1360 102.3 1359.5 102.6 1359.1 102.8C1358.6 103.1 1358.1 103.3 1357.9 103.3C1357.6 103.3 1356.2 104.1 1355.3 104.8C1355.1 105 1354.7 105.2 1354.5 105.3C1354.3 105.4 1353.7 105.9 1353.3 106.3C1352.9 106.6 1352.3 107.1 1351.9 107.4C1350.6 108.2 1345.3 113.6 1344.4 115.1C1344.1 115.4 1343.4 116.2 1342.8 116.8C1342.2 117.4 1341.4 118.3 1341 118.8C1340.7 119.2 1340.1 119.9 1339.8 120.3C1338.9 121.1 1336.6 123.6 1336.4 124.1C1336.2 124.3 1335.5 125.1 1334.7 125.8C1334 126.6 1332.3 128.4 1331 129.8C1328.6 132.4 1327.4 133.6 1326.2 134.7C1325.9 135 1325 135.9 1324.2 136.7C1323.2 137.8 1322.6 138.3 1321.6 138.7C1321 139.1 1319.9 139.8 1319.2 140.3C1318.6 140.8 1317.4 141.5 1316.7 141.9C1316 142.3 1315.2 142.7 1315 142.9C1314.6 143.3 1313.3 144 1310.4 145.6C1309.2 146.2 1306.6 147.1 1305.1 147.3C1304.6 147.4 1303.8 147.7 1303.5 147.9C1303.2 148.1 1302.7 148.3 1302.5 148.4C1302.3 148.5 1301.9 148.7 1301.6 148.9C1301.4 149 1301.1 149.2 1301.1 149.2C1301 149.2 1300.4 149.4 1299.8 149.7C1297.4 150.9 1295.5 151.3 1291.8 151.5C1290.6 151.6 1289.3 151.7 1288.9 151.9C1288.4 152.1 1287.1 152.1 1283.6 152.2L1278.9 152.3L1278 151.7Z" fill="#FCE3FE"/><path d="M1286.1 145C1284 144.3 1284.2 144.5 1284.2 143C1284.2 141.7 1284.2 141.7 1284.7 141.5C1285.7 141.2 1287.6 141.3 1287.7 141.7C1287.8 142.1 1288.5 142.3 1289.4 142.3C1290 142.3 1290 142.3 1289.7 142.1C1289.3 141.9 1289.1 139.5 1289.6 139.5C1289.7 139.5 1290.1 139.3 1290.4 139C1291.3 138.4 1293.5 138.2 1293.5 138.8C1293.5 139.2 1293.6 139.2 1294 139C1294.3 138.9 1294.3 138.6 1294.3 137.9C1294.3 136.9 1294.7 136.7 1296.5 136.7C1297.6 136.7 1297.6 136.7 1297.7 137C1297.8 137.4 1298.1 137.6 1300.4 138.4C1301.3 138.7 1301.3 138.7 1301.3 139.9L1301.3 141.1L1300.1 141.7C1299.4 142.1 1298.7 142.6 1298.5 142.8C1298.2 143.1 1297.9 143.2 1297.4 143.2C1296.7 143.2 1296.7 143.2 1296.6 144.2L1296.6 145.2L1291.8 145.3C1287.5 145.3 1287 145.3 1286.1 145ZM1315.8 138C1315.7 137.8 1315.4 137.6 1314.8 137.5C1312.8 137 1312.2 136.5 1312.2 135.1L1312.2 133.8L1313.4 133.8C1314.1 133.8 1314.7 133.9 1314.8 134C1314.8 134.1 1315.3 134.2 1315.7 134.2C1316.1 134.3 1317.1 134.4 1317.9 134.5L1319.3 134.7L1319.3 135.9C1319.3 137.7 1318.7 138.3 1317 138.3C1316 138.3 1315.9 138.3 1315.8 138ZM1307.1 132.8C1306.7 132.6 1306.2 132.3 1306.2 132.3C1306.1 132.3 1306 131.8 1306 131.1C1306 129.5 1307.5 128.3 1309.5 128.3C1310.1 128.3 1310.7 128.4 1310.7 128.5C1310.7 128.6 1310.9 128.9 1311.2 129.2C1312 130.2 1311.8 132.6 1310.8 133.2C1310.1 133.6 1308 133.4 1307.1 132.8ZM1283.3 131.3C1283.2 131.1 1282.6 130.9 1282 130.8C1279.5 130.1 1278.7 129.5 1278.7 128.5C1278.7 127.6 1278.6 127.5 1278.3 127.7C1277.5 128.1 1275.8 127.9 1275.1 127.3C1274.8 126.9 1274 126.5 1273.5 126.2C1272.5 125.8 1272.5 125.8 1272.5 124.6C1272.5 123.2 1272.2 123.5 1276.5 121.5C1277.7 121 1279 120.3 1279.3 120C1279.6 119.8 1280.1 119.5 1280.3 119.4C1280.6 119.3 1280.9 119.2 1281.1 119.1C1281.6 118.7 1283.8 118.8 1283.8 119.2C1283.8 119.4 1284 119.5 1284.3 119.6C1285.6 119.9 1286.6 120.8 1286.8 122C1286.9 123.1 1287.3 123.6 1288.2 124.2C1290.5 125.8 1291.2 128.4 1289.6 129.6C1287.6 131.1 1284.2 132 1283.3 131.3ZM1301.1 131.2C1300.7 130.8 1298.4 130.5 1296.4 130.6C1293.5 130.8 1293.2 130.6 1293.2 128.9L1293.2 127.6L1295.2 126.3C1297.2 125 1299.5 124.4 1299.5 125.2C1299.5 125.3 1300.1 125.3 1301 125.3C1302.9 125.3 1304.1 125.6 1305.6 126.1L1306.8 126.6L1306.8 127.9C1306.8 129.3 1306.9 129.2 1304.3 130.9C1303.6 131.4 1301.4 131.5 1301.1 131.2ZM1325.3 130.6C1325.2 130.4 1324.7 130.4 1323.6 130.3C1321.1 130.2 1320.5 129.8 1320.5 128.3C1320.5 127.5 1320.5 127.3 1320.3 127.5C1320 127.7 1317.7 127.7 1317.7 127.5C1317.7 127.3 1317.1 126.7 1316.4 125.9C1314.4 123.9 1314.5 123.2 1317.1 120.7C1318.2 119.6 1319.2 118.6 1319.5 118.5C1319.8 118.4 1321.3 117 1322.8 115.5L1325.7 112.7L1326.9 112.7C1327.6 112.7 1328.2 112.7 1328.3 112.9C1328.4 113 1329.6 113.1 1331.3 113.2C1334.5 113.3 1335.6 113.6 1337.2 114.4C1337.9 114.8 1338.6 115.1 1338.8 115.2C1339.7 115.7 1339.3 117.5 1338.1 118.8C1337.6 119.4 1336.9 120.2 1336.7 120.5C1336.5 120.9 1335.7 121.8 1334.9 122.6C1334.1 123.3 1333.3 124.3 1333 124.6C1332.8 125 1331.9 126 1331.2 126.8C1330.4 127.6 1329.3 128.9 1328.8 129.6C1327.8 130.8 1327.8 130.8 1326.6 130.8C1325.7 130.8 1325.3 130.8 1325.3 130.6ZM1253.7 125.1C1252 124.1 1251.7 123.4 1251.7 121.5C1251.7 119.7 1251.8 119.6 1254.2 119.5C1256 119.5 1256.1 119.5 1256.2 119.9C1256.4 120.1 1256.6 120.3 1257 120.3C1257.7 120.4 1257.8 120.5 1257.9 123.4C1258.1 125.3 1257.9 125.5 1255.9 125.5C1254.6 125.5 1254.3 125.4 1253.7 125.1ZM1266.8 124.1C1266.8 123.9 1266.5 123.7 1265.8 123.4C1263.8 122.6 1263.4 122.2 1263.4 120.8C1263.3 119 1263.4 118.9 1265.8 119C1267.6 119.1 1267.7 119.1 1269 119.8C1269.7 120.1 1270.6 120.5 1271 120.7C1271.8 120.9 1271.8 120.9 1271.8 122.1L1271.8 123.3L1270.5 123.9C1268.9 124.7 1266.9 124.8 1266.8 124.1ZM1311.5 122.2C1310.4 121.6 1308.4 120.8 1307.8 120.8C1306.9 120.8 1306.8 120.7 1306.8 119.4C1306.8 118.2 1306.8 118.2 1307.7 117.4C1308.8 116.4 1308.5 116.6 1306.7 118C1305.9 118.6 1304.9 119.3 1304.6 119.6C1304.2 119.8 1303.8 120.1 1303.8 120.2C1303.6 120.5 1301.2 120.4 1301.2 120.1C1301.2 119.9 1301 119.8 1300.5 119.8C1300.1 119.8 1299.5 119.8 1299 119.7C1298.6 119.6 1298 119.5 1297.6 119.4C1296.4 119.2 1296.7 117 1298.2 115.6C1298.9 115 1299.2 114.6 1298.9 114.8C1298.6 115 1298.2 115.4 1297.8 115.8C1297.5 116.1 1296.9 116.6 1296.4 116.9C1296 117.2 1295.5 117.6 1295.4 117.7C1295.1 118 1292.9 118.1 1292.6 117.8C1292.5 117.7 1292 117.6 1291.7 117.5C1289.9 117.1 1289.8 117 1289.9 115.4C1289.9 114 1289.9 114 1289.5 114.3C1289.2 114.4 1288.5 114.5 1287.7 114.5C1286.3 114.5 1286.3 114.5 1286.3 113.9C1286.3 113.5 1286.2 113 1286 112.6C1285.5 111.6 1285.5 109.2 1286 108.4C1286.9 106.6 1288.1 106.1 1291.2 105.9C1292.4 105.9 1293.8 105.7 1294.2 105.6C1294.7 105.5 1295.3 105.3 1295.5 105.3C1296.1 105.3 1296.2 104.9 1295.6 104.7C1295.2 104.5 1293.8 104.2 1292.5 104C1292 103.9 1290.9 103.7 1290.1 103.6C1289.3 103.5 1288.4 103.3 1288.1 103.2C1287.9 103.1 1287.5 103 1287.2 103C1286.8 103 1286.6 100.8 1287 100.3C1287.4 99.9 1286.3 100.9 1285.2 101.9C1284.2 102.9 1284.2 102.9 1283 102.8C1279.8 102.5 1278.6 102.4 1278.2 102.2C1278 102.1 1277.6 102 1277.4 102C1277.1 102 1276.7 101.9 1276.5 101.8C1276.3 101.6 1275.9 101.5 1275.6 101.5C1274.7 101.5 1272.8 100.5 1271.9 99.6C1270.8 98.6 1270.6 96 1271.4 95C1272.4 93.9 1272.7 93.8 1277.3 93.8C1280.1 93.8 1282 93.8 1283.1 93.6C1284.2 93.4 1286 93.3 1288.3 93.3L1291.8 93.3L1291.8 94.6C1291.8 95.8 1291.8 95.8 1290.8 96.5C1290.3 96.9 1289.8 97.3 1289.7 97.4C1289.5 97.7 1291.2 96.5 1292.1 95.7C1292.6 95.2 1293.2 94.7 1293.5 94.6C1293.8 94.4 1294.3 94.1 1294.7 93.8C1296.6 92.2 1296.8 92.2 1298 92.2C1298.9 92.2 1299.2 92.2 1299.2 92.4C1299.2 92.8 1299.5 92.7 1300 92.3C1300.3 92.1 1300.3 91.8 1300.3 91L1300.3 90L1299.4 90C1298.5 90 1298.5 90 1298.5 89.6C1298.5 89.1 1297 87.5 1296.7 87.5C1296.6 87.5 1296.1 87.2 1295.6 86.7C1295 86.3 1294.2 85.8 1293.8 85.6C1291.3 84.3 1289.4 79.8 1290.9 78.8C1291.2 78.5 1291.2 78.5 1290 78.5C1289 78.5 1288.8 78.5 1288.8 78.2C1288.8 78 1287.9 77 1286.6 75.6C1283.7 72.8 1283.7 72.7 1283.7 69.6C1283.7 66.5 1283.9 66 1286.3 64.2C1288.3 62.7 1290.7 62.3 1298.1 62.3C1307.6 62.3 1308.5 62.7 1315.1 69.5C1315.3 69.7 1315.9 70.3 1316.5 70.8C1317.5 71.8 1317.5 71.8 1317.5 73.1C1317.5 74 1317.4 74.5 1317.3 74.6C1317.2 74.6 1317.6 74.6 1318.3 74.7C1319.2 74.7 1319.5 74.7 1319.5 74.9C1319.5 75 1319.7 75.2 1320 75.3C1320.2 75.3 1320.8 75.5 1321.3 75.6C1323.6 76.3 1327.2 76.6 1329 76.3C1329.8 76.1 1331.2 76 1332 76L1333.5 76L1333.5 77.2C1333.5 78.1 1333.4 78.4 1333.2 78.6C1332.6 79.1 1334.5 78.1 1335.3 77.5C1335.7 77.2 1336.8 76.5 1337.6 76.1C1338.4 75.6 1339.3 75.1 1339.5 74.9C1340 74.5 1342.1 73.2 1342.3 73.2C1342.4 73.2 1343.3 72.6 1344.3 71.9C1347.9 69.7 1348.6 69.2 1350.2 68.2C1351.2 67.7 1352.5 66.8 1353.2 66.3C1354.6 65.3 1354.6 65.3 1355.9 65.3L1357.2 65.3L1357.2 66.7C1357.2 68.3 1356.7 70 1356.1 70.6C1355.9 70.9 1355.4 71.6 1355 72.2C1354.6 72.9 1353.8 73.9 1353.1 74.6C1352.3 75.5 1352 75.9 1352 76.2C1352 76.6 1351.9 76.7 1351.5 76.7C1350.4 76.7 1343.3 79.9 1341.3 81.3C1340.9 81.6 1340.1 82.1 1339.4 82.5C1338.8 82.8 1337.9 83.4 1337.5 83.8C1337.1 84.1 1336.4 84.7 1336 85C1335.6 85.2 1335.1 85.6 1334.9 85.8C1334.7 86 1334 86.6 1333.3 87.2C1332.6 87.7 1331.6 88.6 1331 89.2C1330.4 89.9 1329.5 90.6 1329.1 91C1328.6 91.3 1327.7 92.1 1327 92.7C1326.3 93.4 1325.2 94.4 1324.6 94.9C1323.9 95.4 1323.1 96.2 1322.7 96.6C1322 97.3 1322.1 97.3 1323 96.4C1323.6 95.9 1324.4 95.2 1324.8 94.9C1325.1 94.7 1325.7 94.2 1326 93.9C1326.6 93.3 1329 93 1329 93.6C1329 95 1335.4 92.3 1339.3 89.2C1339.7 89 1340.4 88.4 1340.9 88C1341.5 87.6 1342.8 86.4 1343.8 85.4C1344.9 84.3 1346.2 83.2 1346.7 82.8C1347.2 82.4 1347.9 81.8 1348.4 81.4C1348.8 81 1349.2 80.7 1349.3 80.7C1349.4 80.7 1349.7 80.4 1350.1 80.1C1350.5 79.9 1351.7 79.2 1352.9 78.6C1354.9 77.6 1355.5 77.4 1357.8 76.6C1359.1 76.2 1360.1 76 1361.1 76C1361.7 76 1362.5 75.9 1363.1 75.8C1363.8 75.6 1365.3 75.5 1369 75.5L1374 75.5L1374 80.6L1374 85.7L1369.9 85.7L1365.8 85.8L1369.9 85.8L1374 85.8L1374 90.8L1374 95.8L1369.8 95.8C1365.1 95.8 1364.9 95.9 1362.8 97.8C1361.9 98.6 1359.1 100.5 1357.3 101.4C1356.6 101.8 1354.4 101.7 1354.3 101.3C1354.2 101 1354.1 101 1350.3 101C1345.2 101 1345.3 101 1345.3 99.4C1345.3 98.6 1345.4 98 1345.5 97.8C1345.7 97.7 1345.4 97.8 1344.9 98.1C1344.5 98.3 1343.5 98.8 1342.9 99.2C1342.2 99.6 1341.6 100 1341.5 100.1C1341.4 100.2 1340.6 100.8 1339.8 101.2C1338.9 101.7 1337.8 102.5 1337.1 102.9C1336.5 103.4 1335.7 103.9 1335.3 104.2C1334.9 104.4 1334.3 104.9 1333.9 105.2C1333.6 105.5 1332.9 106 1332.5 106.3C1332 106.6 1331.3 107.3 1330.8 107.9L1329.9 108.9L1328.2 108.8C1327.1 108.7 1326.3 108.8 1325.6 108.9C1325 109.1 1324 109.3 1323.2 109.5C1321 110 1320.9 110.2 1322.7 111.3C1324.7 112.6 1323.6 115.3 1319.9 118C1319.5 118.3 1318.3 119.3 1317.3 120.2C1314.6 122.9 1313.4 123.3 1311.5 122.2ZM1241.6 117.8C1239.2 117 1238.8 116.7 1238.7 115.3L1238.7 114L1240.4 114C1241.9 114 1242.2 114 1242.2 114.3C1242.2 114.6 1243 115.1 1243.8 115.2C1245.5 115.5 1245.5 115.6 1245.5 116.9L1245.5 118.2L1244 118.1C1243.1 118.1 1242.2 118 1241.6 117.8ZM1247 105.4C1246.8 105 1246.5 104.6 1246.3 104.5C1245.9 104.3 1244 103.7 1243.7 103.7C1243.5 103.7 1243.1 103.5 1242.8 103.4C1242.4 103.2 1242.1 103.1 1242 103.2C1241.4 103.5 1239.4 103.4 1239.3 103C1238.9 101.6 1239.1 100.4 1239.9 100.2C1240.3 100.1 1240.9 99.7 1241.4 99.3C1242.8 98.1 1246.1 97.8 1246.2 98.9C1246.2 99.4 1246.3 99.4 1247.1 99.5C1248 99.5 1248 99.5 1248 100.1C1248.1 100.7 1248.2 100.8 1249 101.2C1250.1 101.9 1250.3 102.3 1250.3 103.9C1250.3 105.9 1250.1 106.2 1248.6 106.2C1247.4 106.2 1247.4 106.2 1247 105.4ZM1260.4 105.4C1258.7 104.8 1258.5 102.7 1260.1 101.5C1262.7 99.5 1262.6 99.5 1263.9 99.5C1267 99.5 1268.2 104.1 1265.4 105.4C1264.7 105.7 1261.4 105.8 1260.4 105.4ZM1255.9 101.4C1255.4 100.9 1255.2 100.5 1255 99.8C1254.9 99.3 1254.7 98.7 1254.6 98.4C1253.6 96.1 1254.6 94.3 1256.9 94.3C1259 94.3 1261.8 96.8 1261.8 98.7C1261.8 101.3 1257.6 103.3 1255.9 101.4ZM1239.1 94.1C1238.6 93.7 1238.7 91.7 1239.3 91.3C1240.2 90.8 1242.1 90.9 1242.2 91.4C1242.4 92 1242.3 93.9 1242.1 94.1C1241.9 94.4 1239.5 94.4 1239.1 94.1ZM1229 93.4C1228.6 93 1228 92.5 1227.7 92.2C1226.2 90.9 1225.3 90 1225 89.6C1224.9 89.3 1224.4 88.7 1223.8 88.2C1223.3 87.7 1222.7 87 1222.6 86.7C1222.4 86.3 1222 85.7 1221.6 85.2C1219.9 83 1219.6 81 1220.8 80.4C1221.6 80 1223.7 80.1 1223.7 80.5C1223.7 80.7 1223.8 80.9 1224.1 81.1C1224.3 81.3 1224.9 82 1225.5 82.7C1226.6 84.1 1227.5 84.5 1227.5 83.7C1227.5 83.3 1227.8 83.2 1229.3 83.2L1230.5 83.2L1230.5 84.4C1230.5 85.7 1230.4 85.8 1229.3 85.8C1228.9 85.8 1228.8 85.9 1228.8 86.2C1228.8 86.3 1228.8 86.5 1228.7 86.6C1228.6 86.6 1228.7 86.9 1229 87.3C1229.3 87.6 1230.1 88.7 1230.9 89.6C1232.3 91.4 1232.3 91.4 1232.3 92.7L1232.3 94L1231 94C1229.7 94 1229.7 94 1229 93.4ZM1235.5 91.7C1235.5 91.6 1235.2 91.2 1234.9 90.9C1234.3 90.1 1233.8 88.7 1233.8 87.1C1233.8 86.4 1233.7 85.9 1233.6 85.7C1233.5 85.6 1233.3 85.2 1233.3 84.9C1233.3 84.6 1233.3 84.3 1233.2 84.2C1233.1 84.1 1233 83.4 1233 82.3L1233.1 80.6L1235.2 80.5C1237.6 80.4 1237.8 80.3 1237.8 79.2C1237.8 78.3 1238.8 77.9 1241 78C1242.3 78.1 1242.3 78.1 1242.3 77.5C1242.3 76.7 1244.5 76.5 1245.8 77.2C1246.6 77.7 1246.9 80.6 1246.2 81.3C1245.7 81.8 1243.5 81.8 1242.9 81.4C1242.6 81.1 1242.6 81.1 1242.8 81.4C1242.9 81.5 1243.3 81.8 1243.7 82C1244.4 82.4 1244.7 84.4 1244.1 85C1244 85.1 1244 85.3 1244.3 85.6C1245 86.3 1244.8 88.2 1244 88.6C1240.1 90.6 1238.3 91.5 1238.1 91.7C1237.9 91.9 1235.5 91.9 1235.5 91.7ZM1272.7 88.6C1272.4 88.4 1272 88.3 1271.7 88.3C1271 88.3 1270.1 88.1 1268.7 87.7C1267.6 87.4 1267.4 85.6 1268.3 84.7C1268.9 84.2 1267.1 85.4 1266.3 86.1C1265.5 86.8 1263.5 86.9 1263 86.4C1262.9 86.2 1262.3 85.9 1261.8 85.7C1258.6 84.4 1256.4 80.5 1257.9 78.7C1258.6 78 1261 77.9 1262.2 78.6C1262.7 78.9 1263.5 79.3 1263.9 79.4C1265.6 80.1 1267 80.5 1267.7 80.7C1269.1 80.9 1269.3 81.2 1269.3 82.5C1269.3 83.4 1269.3 83.8 1269 84.1C1268.7 84.5 1269.6 83.9 1270.5 83.1C1271.6 82.2 1274.2 81.8 1274.6 82.5C1274.7 82.7 1275.3 83 1275.9 83.2C1277.7 83.7 1277.8 84 1277.8 85.5C1277.8 86.9 1277.8 86.9 1276.1 88.3C1275.3 88.9 1273.5 89 1272.7 88.6ZM1311.3 84.6C1312.2 84.2 1312.5 84.1 1313.7 84.2L1315.1 84.2L1314.6 83.6C1313.8 82.4 1312.8 81.9 1312.3 82.5C1312 82.9 1311.7 83 1310.9 83.1C1310.1 83.2 1309.7 83.4 1309.1 83.9C1308.7 84.2 1308.1 84.5 1307.9 84.6C1307.5 84.7 1307.5 84.7 1307.8 85C1308.3 85.3 1310 85.1 1311.3 84.6ZM1305.6 79.2C1307.5 78.6 1307.5 78.6 1307 78C1306.8 77.7 1306.3 76.8 1305.9 76.1C1304.4 73.7 1300.3 72 1297.7 72.7C1297.2 72.9 1296.7 73.1 1296.6 73.2C1296.5 73.3 1296.1 73.4 1295.7 73.6L1295.1 73.8L1295.7 74.4C1296.3 75.1 1296.7 75.7 1297.7 77.2C1298.5 78.3 1301.4 81.1 1302.4 81.5C1302.8 81.7 1303.3 82 1303.5 82.1C1303.9 82.5 1303.9 82.5 1304 81.1L1304.1 79.8L1305.6 79.2ZM1267.5 77.3C1265.7 76.8 1264.5 74.9 1264.5 72.5C1264.5 70.6 1264.6 70.5 1266.6 70.5C1268.1 70.5 1268.1 70.5 1269.3 71.4C1270 71.8 1270.9 72.4 1271.3 72.6C1273.7 73.6 1274 76.2 1271.9 77.3C1271.5 77.5 1268.2 77.5 1267.5 77.3ZM1325.3 67.7C1325.3 67.6 1325.1 67.3 1324.9 67.1C1324 66.1 1324.7 62.1 1326.2 60C1327 58.7 1327.7 58.1 1329.4 57.2C1331.4 55.9 1333.1 54.7 1334.5 53.4C1337.2 50.7 1338.1 50.2 1340.1 50.2C1341.8 50.2 1342.2 50.4 1343 51.6C1343.5 52.6 1343.7 55.3 1343.3 56.1C1343.1 56.4 1343 57 1343 57.6C1343 58.5 1343 58.5 1341.9 59.1C1341.3 59.5 1340.2 60.2 1339.5 60.7C1337.3 62.2 1334.8 63.8 1334 64.2C1333.6 64.4 1332.8 64.9 1332.1 65.3C1331.5 65.7 1330.6 66.2 1330.1 66.4C1329.5 66.7 1328.8 67.1 1328.4 67.3C1327.7 67.8 1325.3 68.1 1325.3 67.7ZM1254.1 62.5C1250.2 60.7 1244.8 56.5 1241.3 52.4C1240.7 51.7 1240.1 51 1239.9 50.8C1239.2 50.2 1238.8 47.2 1239.4 47.2C1239.6 47.2 1240 47 1240.3 46.8C1241.3 46.3 1243.5 46.3 1243.5 46.8C1243.5 47.2 1246.5 50.4 1247.8 51.3C1248.2 51.6 1249 52.2 1249.4 52.7C1250.5 53.6 1252.2 55 1253.1 55.5C1253.5 55.8 1254.1 56.3 1254.4 56.6C1254.6 56.9 1255.1 57.3 1255.4 57.5C1257 58.3 1258 59.6 1258 61C1258 62.9 1256.4 63.5 1254.1 62.5ZM1268 59.4C1268 59.3 1267.9 59 1267.8 58.7C1267.4 58 1267.4 52.9 1267.8 51.9C1267.9 51.6 1268.1 50.6 1268.1 49.9C1268.2 48.6 1268.2 48.5 1268.6 48.3C1268.8 48.3 1269.6 47.8 1270.3 47.3C1271.1 46.9 1271.9 46.4 1272.1 46.3C1272.4 46.2 1272.9 45.9 1273.3 45.7C1273.9 45.2 1274.1 45.2 1275.1 45.2L1276.3 45.2L1276.5 46.1C1276.6 46.8 1276.7 48.8 1276.7 51.7L1276.7 56.3L1276.1 56.5C1275.8 56.6 1275.2 56.9 1274.9 57.1C1271.9 59.1 1268 60.4 1268 59.4ZM1312 51.8C1311.5 51.2 1310.7 49.2 1310.5 48.1C1310.2 47 1309.6 45.9 1308 44.2C1306.4 42.4 1305.5 41.1 1305.2 40C1305.1 39.5 1304.9 38.7 1304.7 38.3C1304.5 37.7 1304.5 37.1 1304.6 32.3C1304.8 26.5 1304.7 22.9 1304.5 22C1304.4 21.6 1304.3 21 1304.2 20.7C1304.1 20.3 1303.9 19.8 1303.7 19.5C1303.5 19.2 1303.3 18.6 1303.2 18.2C1303.1 17.7 1302.8 16.8 1302.5 16.2C1302.2 15.5 1301.7 14.2 1301.4 13.3C1300.5 10.9 1298.9 8.3 1298.3 8.3C1297.9 8.3 1295.7 13.3 1295.7 14.3C1295.7 14.7 1295.3 16.3 1294.9 17.8C1294.4 19.7 1292.7 22.6 1291.5 23.8C1290.1 25.1 1290.1 25.4 1291 27.2C1293 31.3 1291.6 36.7 1287.9 38.5C1287.6 38.7 1287.1 39 1286.9 39.2C1285 40.7 1279.1 38.3 1277.7 35.5C1277.5 35.2 1277.2 34.8 1277 34.6C1276.8 34.4 1276.3 33.8 1276 33.3C1274.9 31.8 1274 31.6 1272.7 32.7C1272.3 33.1 1272.4 35.2 1273 36.5C1273.3 37.2 1273.6 38.1 1273.7 38.4C1273.9 38.8 1274.2 39.6 1274.5 40.3C1275.6 42.9 1275 44.5 1272.5 45.6C1272.2 45.7 1271.5 46.1 1270.9 46.5C1269.5 47.5 1267.3 47.5 1267.3 46.6C1267.3 46.3 1267.1 45.6 1266.9 45.1C1266.7 44.5 1266.2 43.4 1265.8 42.6C1264.9 40.5 1264.2 39.1 1263.8 38.8C1263 37.9 1260.6 34.1 1260 32.8C1259.6 32.1 1259.1 30.9 1258.8 30.4C1258 28.7 1257.7 18.6 1258.4 15.7C1258.7 14.7 1258.7 14.2 1258.4 9.8L1258.3 8.4L1259.4 7.6C1259.9 7.1 1260.6 6.5 1260.9 6.2L1261.4 5.6L1260.7 6.1C1260.2 6.4 1259.6 6.8 1259.3 7C1258.4 7.7 1256.4 7.7 1255.9 7C1255.7 6.8 1255.1 6 1254.4 5.4C1252.9 3.7 1253 4.5 1253.1 -3.8L1253.2 -8L1257.9 -8L1262.7 -8L1262.7 -4.1L1262.7 -0.1L1263.4 0.7C1264.2 1.6 1265.3 3.9 1265.5 5.2C1265.7 6.6 1266.5 8.1 1267.3 8.6C1268.1 9.1 1271.5 10.2 1272.4 10.2C1272.8 10.2 1273.3 10.2 1273.7 10.4C1274 10.5 1275.4 10.6 1276.8 10.7C1278.4 10.8 1279.5 10.9 1280 11.1C1281 11.5 1284.6 11.5 1285.3 11.1C1286.2 10.6 1287.3 8.8 1287.6 7.4C1287.6 7 1287.8 6.6 1287.9 6.4C1288.2 5.9 1288.6 3.8 1288.8 2C1288.9 1.3 1289 0.6 1289.1 0.4C1289.3 0.1 1289.3 -1.2 1289.3 -4L1289.3 -8L1291.7 -8L1294 -8L1294 -4.1C1294 -0.2 1294.1 0.8 1294.7 0.8C1295.2 0.8 1295.3 0.1 1295.3 -4L1295.3 -8L1301.4 -8L1307.5 -8L1307.5 -3.4L1307.5 1.2L1306.7 2C1306.1 2.5 1305.8 2.9 1305.8 3.2C1305.8 3.7 1305.8 3.7 1303.9 3.7C1301.8 3.7 1301.6 3.9 1303.2 4.3C1306.2 5.2 1310 8.1 1311.7 10.9C1312.6 12.5 1312.9 12.7 1314.7 12.7C1316.2 12.7 1317.5 13 1319.3 14C1320.3 14.6 1320.4 14.4 1320.5 10.7C1320.6 6.4 1321.6 4.2 1324.4 1.3L1325.7 0.1L1325.7 -4L1325.7 -8L1334.4 -8L1343.2 -8L1343.2 -3.9L1343.2 0.1L1344.2 0.7C1345.7 1.5 1348 3.8 1349.6 6.3C1350.4 7.4 1351.1 8.4 1351.2 8.4C1351.3 8.5 1351.3 9.1 1351.3 9.7C1351.3 11.1 1350.8 11.6 1348.1 13.1C1347.4 13.4 1346.7 13.9 1346.5 14.1C1346.1 14.5 1345 15.1 1343.1 16.1C1342.3 16.5 1341.5 17 1341.3 17.1C1340.8 17.6 1338.7 17.4 1338.7 16.9C1338.7 16.6 1338.6 16.1 1338.4 15.7C1338.3 15.3 1338.2 14.7 1338.2 14.5C1338.2 12.3 1334.1 6.4 1333.2 7.2C1332 8.3 1331.3 11.6 1331.9 13.2C1332 13.6 1332.3 14.4 1332.4 15.1C1332.6 15.7 1332.8 16.6 1333 17C1333.2 17.4 1333.4 18.1 1333.5 18.5C1333.6 18.9 1333.7 19.5 1333.8 19.7C1334.1 20.9 1333.7 23.6 1333.2 23.7C1332.9 23.8 1332.6 24.1 1332.3 24.5C1331.5 25.6 1330.3 26.1 1327.8 26.1C1324.6 26.2 1323.8 25.9 1320.8 23.6C1319.7 22.7 1318.8 22 1318.8 22C1318.6 22 1318.7 22.6 1319 23.1C1320.2 24.9 1318.3 30.4 1315 34.7C1313.2 37.1 1313.1 37.8 1314 39.7C1314.2 40 1314.6 40.9 1315 41.8C1315.4 42.6 1315.9 43.6 1316.2 44C1317.7 46.5 1317.5 50.2 1315.6 51.7C1314.5 52.6 1312.7 52.7 1312 51.8ZM1223.2 50.8C1223.2 50.6 1223 50.4 1222.7 50.2C1220 48.4 1219 45.8 1220.7 45C1222.9 43.8 1225.7 43.6 1225.7 44.6C1225.7 44.9 1225.8 45.5 1226 45.9C1227.3 48.3 1227.4 50.5 1226.3 50.8C1225.1 51.1 1223.2 51.1 1223.2 50.8ZM1254.3 49.5C1253.3 48 1251.8 45.9 1250.6 44.4C1248.9 42.3 1248.7 40 1250.1 38.5C1251.6 36.9 1254.9 36.8 1255.7 38.3C1256.2 39.3 1256.4 39.5 1257.4 39.5L1258.3 39.5L1258.3 40.8C1258.3 41.9 1258.3 42.1 1257.9 42.5C1257.4 43.1 1257.4 43.6 1257.9 45.1C1258.5 46.7 1258.5 48.8 1258 49.8C1257.2 51 1255.3 50.8 1254.3 49.5ZM1345.2 46C1344.7 45.7 1344 45.5 1343.7 45.5C1342.6 45.5 1339.5 44.2 1339.5 43.7C1339.5 43.6 1339.3 43.5 1339 43.5C1338.6 43.4 1338.6 43.4 1338.5 42.1L1338.5 40.8L1339.7 40.8L1341 40.8L1341 39.8L1341 38.8L1342.2 38.8C1344 38.8 1344.2 39 1344.2 40.4L1344.2 41.7L1343.3 41.7L1342.4 41.7L1343.1 42C1344.1 42.5 1344.3 42.4 1345.2 41.5C1347.5 39.2 1349.9 38.4 1351.5 39.5C1354.9 41.7 1355.7 43.9 1353.9 45.7L1353.2 46.4L1349.6 46.5C1346.1 46.5 1346.1 46.5 1345.2 46ZM1227.3 45.2C1227.1 45 1227 44.8 1227 43.8C1227 42.3 1227.8 41.8 1230.1 41.8L1231.3 41.8L1231.3 43C1231.3 44.2 1231.1 45 1230.6 45.2C1230.1 45.4 1227.6 45.3 1227.3 45.2ZM1217.4 43.8C1217.1 40.7 1217.2 40.5 1219 40.4C1219.7 40.3 1220.5 40.2 1220.7 40.1C1220.9 39.9 1221.6 39.8 1222.2 39.8C1223.2 39.8 1223.5 39.6 1222.7 39.4C1222.5 39.4 1221.3 39.4 1220.2 39.5C1219 39.6 1217.7 39.7 1217.1 39.7C1216 39.7 1216.1 39.8 1215.8 35.9C1215.8 34.7 1215.6 33.5 1215.5 33.1C1215.4 32.6 1215.3 31.6 1215.4 29.6C1215.5 28 1215.5 26.1 1215.5 25.2C1215.5 24.2 1215.5 23.7 1215.7 23.7C1215.8 23.7 1216.1 23.4 1216.5 23C1217.4 22.1 1218.9 21.5 1220.5 21.5C1222.3 21.5 1222.3 21.5 1222.3 22.8C1222.3 24.8 1224.1 30.8 1225 31.8C1225.2 31.9 1225.6 32.5 1225.9 33.1C1226.2 33.6 1227 34.8 1227.6 35.6C1229.5 38 1229.7 38.4 1229.7 39.8C1229.7 41.1 1229.6 41.2 1227.4 41.8C1227 42 1226.5 42.2 1226.1 42.4C1225.8 42.5 1225.2 42.7 1224.7 42.7C1224.1 42.7 1223.8 42.7 1223.8 42.9C1223.8 43.1 1222.3 43.9 1220.6 44.6C1220.2 44.7 1219.5 44.8 1218.8 44.8L1217.5 44.8L1217.4 43.8ZM1241.4 40.6C1240.8 40.5 1240.8 40.5 1240.8 39.2C1240.8 38 1240.8 38 1242 37.4C1242.6 37.1 1243.4 36.7 1243.7 36.5C1244.2 36.3 1244.7 36.2 1245.6 36.2L1246.8 36.2L1246.8 37.4C1246.8 40.3 1244.5 41.6 1241.4 40.6ZM1236 37.1C1235.2 35.2 1235.5 34 1237 33.4C1238.5 32.8 1239.9 32 1239.5 31.9C1239.4 31.8 1238.7 32 1238.1 32.3C1237.2 32.7 1236.8 32.8 1235.9 32.8L1234.7 32.8L1234.6 31.7C1234.5 31.1 1234.5 29.6 1234.4 28.4L1234.3 26.2L1236.4 25.2C1237.5 24.6 1238.9 23.8 1239.6 23.4C1240.7 22.7 1240.7 22.7 1242 22.7L1243.3 22.7L1243.3 25.1C1243.4 30 1243.4 30.3 1244.9 32.4C1245.6 33.4 1245.3 35.2 1244.3 35.7C1241.2 37.4 1240 37.8 1237.7 37.9C1236.4 38 1236.4 38 1236 37.1ZM1357.6 35.2C1357 35.1 1356.4 35 1356.1 34.9C1355.9 34.8 1354.9 34.7 1354 34.7C1353.1 34.7 1352 34.6 1351.5 34.4C1351 34.3 1350 34 1349.4 33.8C1348.7 33.7 1347.9 33.4 1347.6 33.2C1347.3 33 1346.4 32.5 1345.5 32C1343.1 30.8 1341 27.7 1340.4 24.5C1340.3 23.7 1340.1 22.8 1340 22.5C1339.9 22.2 1339.8 21.2 1339.7 20.2L1339.6 18.6L1340.9 17.9C1341.5 17.5 1342.6 16.9 1343.3 16.6C1344 16.3 1344.5 15.9 1344.5 15.9C1344.5 15.8 1345.1 15.4 1345.8 15C1346.5 14.6 1347.6 14 1348.1 13.6C1349.8 12.4 1350 12.3 1351.4 12.3L1352.6 12.3L1353 13.6C1353.2 14.3 1353.4 15.2 1353.5 15.6C1354.2 18.7 1354.5 19 1356.7 19C1359.4 19 1361.6 20.4 1361.7 22.1C1361.7 23.8 1363.6 24.3 1370.1 24.3L1374 24.3L1374 29.5L1374 34.7L1369.1 34.7C1365.1 34.7 1364.1 34.7 1363.4 34.9C1362.5 35.2 1359.1 35.4 1357.6 35.2ZM1205.5 32.7C1203.6 30.8 1205.2 28.2 1208.5 28L1209.8 28L1209.8 29.9C1209.8 32.9 1209.6 33.3 1207.5 33.3C1206.3 33.3 1206.2 33.3 1205.5 32.7ZM1203.4 26.9C1203.1 25.5 1203.1 24 1203.3 21.7C1203.4 20.3 1203.4 20.3 1204.1 20.3C1204.4 20.3 1205.2 20.1 1205.6 19.9C1206.4 19.6 1206.8 19.5 1207.9 19.5L1209.3 19.5L1209.4 20.6C1209.7 23.9 1209.5 26.3 1209 26.5C1208.7 26.6 1207.9 27.1 1207.2 27.5C1206.1 28.1 1206 28.2 1204.9 28.2L1203.7 28.2L1203.4 26.9ZM1281.2 26.4C1281.2 26.2 1281.1 25.7 1280.9 25.2C1280.8 24.8 1280.7 23.8 1280.7 23.1C1280.7 22.3 1280.5 21.4 1280.4 21.1C1280.1 20.3 1280.1 18.1 1280.4 17.9C1281 17.2 1277.7 18.9 1276.5 19.9C1276 20.2 1274.9 20.9 1274.1 21.3C1273.3 21.7 1272.2 22.3 1271.7 22.6C1271.2 22.9 1270.2 23.4 1269.5 23.8C1268.8 24.2 1268 24.7 1267.8 24.9C1267.5 25.1 1266.6 25.6 1265.7 26.1C1264.3 26.8 1263.8 27.2 1264.4 27.2C1264.5 27.2 1265.2 26.8 1266 26.3C1266.8 25.9 1268.1 25.2 1268.8 24.8C1269.6 24.4 1270.4 23.9 1270.5 23.8C1271.1 23.1 1272.6 22.5 1273.9 22.5C1275.1 22.5 1275.1 22.5 1275.4 23.3C1275.7 24 1275.9 24.2 1277.1 24.8C1278.7 25.7 1280.2 26.7 1280.5 27.1C1280.8 27.4 1281.2 27 1281.2 26.4ZM1234.3 23.2C1233.8 17.7 1233.8 17.6 1235.9 17.3C1236.5 17.3 1237.2 17.1 1237.5 17C1239.8 16.3 1242.5 16.3 1242.5 17C1242.5 17.2 1242.6 17.8 1242.8 18.2C1243.3 20.2 1243.1 21.2 1242 21.8C1241.4 22.1 1240.1 22.8 1239 23.3C1237.1 24.3 1237.1 24.3 1235.7 24.3L1234.4 24.3L1234.3 23.2ZM1232.8 15.2C1232.8 13.9 1232.9 13.5 1233.2 13C1233.4 12.7 1233.6 12 1233.7 11.5C1233.8 10.6 1233.8 10.6 1234.7 10.3C1236 9.9 1238.2 9.9 1238.2 10.3C1238.2 10.5 1238.3 10.7 1238.6 10.7C1240.9 11.2 1242.2 15.2 1240.3 15.7C1239.8 15.9 1239.3 16 1239.1 16C1238.8 16 1238.2 16.1 1237.7 16.2C1235.6 16.8 1235.1 16.8 1234 16.8L1232.8 16.8L1232.8 15.2ZM1216.9 11.9L1216.9 10.3L1215.8 10.3L1214.7 10.3L1214.7 8.8C1214.7 7.1 1214.9 6.8 1216.8 6.2C1217.3 6.1 1218.4 5.6 1219.3 5.2C1221.3 4.3 1222.3 3.9 1224.1 3.5C1224.8 3.3 1225.8 3 1226.2 2.8C1226.8 2.6 1227.4 2.5 1228.6 2.5L1230.3 2.5L1230.4 3.3C1230.6 4.5 1230.5 5.6 1230.3 6.6L1230.1 7.5L1228.2 7.4C1226.1 7.3 1224.9 7.5 1222.6 8.3L1221.2 8.8L1222.5 8.8L1223.7 8.8L1223.6 10.6L1223.6 12.4L1222.6 12.6C1222 12.7 1221.1 12.9 1220.5 13.1C1219.8 13.4 1219.1 13.5 1218.2 13.5L1216.8 13.5L1216.9 11.9ZM1307.8 4.3C1306.8 3.9 1307.1 1.7 1308.2 0.7L1309.2 -0.1L1309.2 -4L1309.2 -8L1315 -8L1320.8 -8L1320.8 -3.5C1320.8 0.3 1320.8 1.1 1320.6 1.6C1320.2 2.4 1318.7 3.5 1317.7 3.6C1317.3 3.6 1316.5 3.8 1316.1 4C1315 4.4 1308.6 4.7 1307.8 4.3ZM1226.8 0.6C1226.7 0.1 1226.7 -2 1226.7 -4.1L1226.7 -8L1228.2 -8L1229.7 -8L1229.7 -3.5C1229.7 1.6 1229.8 1.3 1228.1 1.3C1226.9 1.3 1226.9 1.3 1226.8 0.6Z" fill="#DC89E4"/><path d="M1284 151C1283.8 150.9 1282.9 150.9 1282.1 150.8C1281.3 150.8 1280.5 150.7 1280.1 150.6C1279.8 150.5 1278.9 150.2 1278.1 150C1277.2 149.8 1276.2 149.6 1275.8 149.4C1275.4 149.3 1274.4 149 1273.7 148.9C1272.3 148.7 1270.7 148.1 1270.2 147.6C1269.8 147.2 1267.7 146.2 1266.7 145.8C1264.8 145.2 1263.2 144 1260.4 141.1C1259.9 140.7 1259.3 140.2 1258.9 140C1258.5 139.8 1258.1 139.6 1258 139.4C1257.9 139.3 1257.1 138.8 1256.3 138.3C1255.6 137.8 1254.5 137.1 1254 136.8C1253.5 136.4 1252.5 135.7 1251.8 135.2C1248.8 133.1 1245.3 130.4 1243.8 129.1C1243.3 128.6 1242.4 127.8 1241.8 127.3C1241.2 126.9 1239.9 125.6 1238.8 124.5C1237.8 123.4 1236.5 122.1 1235.9 121.7C1235.4 121.3 1233.3 119.4 1231.4 117.5C1229.4 115.6 1227.7 113.9 1227.6 113.9C1226.8 113.1 1226.2 112.2 1226.2 111.9C1226.2 111.6 1226 111.2 1225.7 110.9C1225.3 110.6 1225.2 110.3 1225.2 110C1225.2 109.6 1224.9 109.2 1224.2 108.4C1223.4 107.6 1223.2 107.3 1223.2 106.9C1223.2 106.5 1222.9 106.2 1222.2 105.4C1221.3 104.5 1221.2 104.4 1221.2 103.7C1221.2 103.1 1221.1 103 1220.8 102.8C1220.2 102.6 1219.3 101.6 1219.5 101.4C1219.8 100.9 1220.5 101.3 1220.9 102.2C1221.1 102.6 1221.4 103 1221.5 103.1C1221.7 103.1 1222.1 103.7 1222.6 104.4C1223 105 1223.7 105.9 1224.1 106.3C1224.5 106.7 1225.2 107.6 1225.7 108.3C1227 110 1238.9 121.9 1241.2 123.9C1246.5 128.4 1248.6 130.1 1252.4 132.8C1254.5 134.3 1255.5 135 1257.6 136.2C1259.1 137.2 1260.3 138 1262.2 139.4C1262.7 139.7 1263.6 140.3 1264.1 140.6C1264.7 141 1265.6 141.6 1266.2 142.1C1266.8 142.5 1267.5 143.1 1267.8 143.3C1268.2 143.6 1268.9 144.1 1269.4 144.4C1271.5 146.1 1278.4 148.5 1281.3 148.5C1281.8 148.5 1282.6 148.6 1283 148.8C1283.8 149 1289 149.1 1290.1 148.8C1290.5 148.7 1291.5 148.6 1292.5 148.5C1295.8 148.2 1296.8 148.1 1297.1 147.9C1297.3 147.8 1298.3 147.4 1299.4 147C1302.6 145.8 1308.5 143.2 1309.2 142.6C1309.3 142.5 1310.5 141.8 1311.9 141.1C1313.2 140.4 1314.6 139.7 1314.9 139.5C1315.2 139.2 1315.7 138.9 1316 138.8C1316.3 138.6 1317 138 1317.6 137.5C1318.1 137 1319.2 136.2 1319.8 135.8C1320.5 135.4 1321.3 134.9 1321.6 134.6C1321.9 134.4 1322.7 133.8 1323.4 133.3C1325.1 132.2 1326.7 130.7 1327.9 129C1328.5 128.2 1329.6 126.9 1330.5 125.9C1331.4 125 1332.2 124.1 1332.2 124C1332.2 123.9 1332.9 123 1333.9 122C1334.8 121.1 1335.7 120.1 1335.8 120C1336.1 119.3 1338.5 116.9 1339.2 116.5C1339.6 116.2 1340.3 115.5 1340.8 115C1341.8 113.6 1348.4 106.9 1349.3 106.3C1349.7 106 1350.5 105.4 1351 104.9C1351.5 104.4 1352.4 103.8 1352.9 103.4C1353.5 103 1354.3 102.4 1354.8 102C1355.2 101.6 1355.9 101.2 1356.3 100.9C1358.5 99.7 1359.4 99.1 1361.8 97.2C1362.2 96.8 1363.1 96.1 1363.7 95.7L1364.9 94.9L1369.4 94.9L1374 94.8L1374 96L1374 97.2L1369.7 97.2L1365.5 97.2L1364.7 98C1364.3 98.4 1363.5 99 1363.1 99.3C1362.6 99.6 1361.9 100.2 1361.5 100.5C1360.8 101.2 1360.2 101.5 1357.9 102.5C1356.5 103.1 1355.9 103.4 1354.2 104.6C1353.9 104.8 1353.5 105.1 1353.2 105.4C1352.8 105.7 1352.2 106.2 1351.7 106.6C1350.4 107.5 1346.6 111.2 1344.9 113.3C1344.1 114.3 1342.9 115.6 1342.2 116.3C1341.5 117 1340.6 118 1340.2 118.5C1339.8 119 1339.4 119.5 1339.3 119.6C1339.2 119.6 1338.4 120.6 1337.5 121.6C1336.5 122.7 1334.5 124.9 1333 126.5C1331.5 128.1 1329.6 130.1 1328.8 131C1328.1 131.9 1327.1 132.9 1326.6 133.3C1326.1 133.7 1325 134.8 1324.1 135.7C1323.1 136.8 1322.3 137.5 1321.8 137.8C1320.7 138.3 1319.7 139 1319.1 139.5C1318.8 139.8 1317.9 140.3 1317 140.8C1316.1 141.3 1315.2 141.9 1314.8 142.2C1314.5 142.4 1313.5 142.9 1312.7 143.4C1311.8 143.8 1311 144.3 1310.8 144.4C1310.5 144.8 1308.3 145.7 1307 146C1304.5 146.7 1303.1 147.1 1302.9 147.4C1302.7 147.5 1302.3 147.8 1301.9 147.9C1301.5 148 1300.9 148.3 1300.6 148.5C1300.2 148.7 1299.8 148.8 1299.7 148.8C1299.7 148.8 1299.3 149 1299 149.2C1298.3 149.7 1296.6 150.2 1295.6 150.2C1295.2 150.2 1294.5 150.3 1294.2 150.5C1293.3 150.8 1284.9 151.3 1284 151ZM1295.9 143.8C1295.8 143.6 1296 143.2 1296.4 143.1C1296.5 143 1297.1 142.6 1297.6 142.1C1298.6 141.3 1300.2 140.4 1301.6 140C1302 139.9 1302.8 139.4 1303.4 139C1304.1 138.5 1304.7 138.2 1304.8 138.2C1305.2 138.2 1312.3 133.2 1313.9 131.8C1314.3 131.5 1315 130.9 1315.4 130.7C1315.8 130.4 1317.9 128.4 1320.2 126.1C1322.4 123.8 1324.6 121.7 1325 121.5C1325.4 121.2 1326.6 120.1 1327.7 119.1C1330.4 116.5 1332 115.7 1332 117C1332 117.6 1327.4 122.2 1324.7 124.5C1323.8 125.1 1322.8 126.2 1322.3 126.7C1321.8 127.2 1321.2 127.8 1320.8 128C1320.5 128.2 1320.1 128.5 1319.8 128.7C1319.6 129 1319 129.5 1318.6 129.8C1318.1 130.1 1317.3 130.8 1316.7 131.3C1316.2 131.9 1315.5 132.4 1315.2 132.6C1314.8 132.7 1314.1 133.3 1313.6 133.8C1313 134.3 1312.1 135.1 1311.4 135.5C1310.8 135.9 1310 136.4 1309.6 136.7C1308.3 137.6 1304.6 140 1303.6 140.5C1303 140.8 1302.1 141.4 1301.5 141.8C1299.1 143.3 1296.3 144.4 1295.9 143.8ZM1283 142.6C1282 142.1 1282.8 141.2 1284.8 140.6C1285.6 140.3 1286.7 139.9 1287.2 139.6C1287.7 139.3 1288.7 138.8 1289.5 138.5C1291.7 137.7 1295.6 135.7 1298 134.1C1298.6 133.7 1299.6 133.1 1300.3 132.7C1301 132.3 1302.1 131.5 1302.7 130.9C1303.3 130.3 1303.9 129.8 1304 129.8C1304 129.8 1304.6 129.4 1305.3 129C1305.9 128.5 1306.7 128 1307.1 127.9C1307.5 127.7 1308.2 127.3 1308.6 126.9C1309.1 126.6 1309.7 126 1310.1 125.8C1310.5 125.6 1311.4 124.7 1312.1 123.9C1312.8 123.1 1313.7 122.1 1314.1 121.8C1314.6 121.4 1315.7 120.3 1316.7 119.3C1317.8 118.4 1319 117.2 1319.6 116.8C1320.1 116.4 1321 115.6 1321.6 115C1322.1 114.4 1323 113.6 1323.4 113.3C1323.9 113 1325 112 1326 111.1C1327 110.2 1328.1 109.2 1328.5 108.9C1328.9 108.6 1329.4 108.1 1329.7 107.7C1330.5 106.6 1331.1 106 1332 105.4C1332.4 105.1 1332.9 104.7 1332.9 104.6C1333 104.4 1333.5 104.1 1334.1 103.7C1334.6 103.4 1335.8 102.6 1336.7 102C1337.5 101.4 1338.7 100.6 1339.2 100.3C1339.8 100 1340.4 99.6 1340.7 99.3C1341.3 98.9 1344.3 97.1 1344.9 96.9C1345.1 96.8 1345.5 96.6 1345.8 96.3C1346 96.1 1347 95.5 1347.9 95C1348.9 94.4 1350 93.8 1350.4 93.5C1350.9 93.1 1351.7 92.6 1352.3 92.3C1353 92 1353.5 91.6 1353.7 91.4C1353.8 91.3 1354.7 90.6 1355.8 90C1356.9 89.3 1357.9 88.7 1358.2 88.5C1358.4 88.3 1360.1 87.4 1361.9 86.5L1365.3 84.8L1369.6 84.8L1374 84.8L1374 85.8L1374 86.8L1369.8 86.8L1365.6 86.8L1364.2 87.6C1363.5 88 1362.4 88.6 1361.8 89C1361.2 89.4 1360.4 89.9 1359.9 90.1C1359.5 90.3 1358.3 91.1 1357.4 91.7C1355 93.3 1351.1 95.8 1350.5 96C1350.3 96.2 1349.4 96.7 1348.6 97.2C1346.6 98.5 1346.1 98.8 1345 99.3C1344.5 99.4 1343.3 100.1 1342.3 100.7C1341.4 101.4 1340.1 102.2 1339.5 102.6C1337.3 104 1336.1 104.8 1335 105.7C1334.4 106.1 1333.6 106.7 1333.3 106.9C1332.9 107.2 1331.9 108 1331 108.9C1330 109.7 1328.8 110.8 1328.3 111.3C1327.7 111.7 1327.1 112.4 1326.9 112.8C1326.4 113.5 1320.9 118.9 1320.1 119.4C1319.8 119.6 1318.8 120.5 1317.8 121.4C1316.9 122.3 1315.8 123.3 1315.4 123.5C1315 123.7 1314.1 124.4 1313.4 125.1C1312.7 125.8 1311.6 126.7 1310.9 127.2C1310.3 127.7 1309.5 128.4 1309.3 128.7C1308.9 129.3 1307.3 130.4 1305.9 131.1C1304.8 131.7 1302.4 133.2 1301.1 134.1C1300.7 134.4 1300 134.8 1299.6 135C1299.2 135.2 1298.1 135.9 1297.1 136.6C1296.1 137.3 1295.1 137.8 1295 137.8C1294.6 137.8 1291.7 139.2 1291.2 139.7C1290.9 139.9 1290.2 140.3 1289.7 140.4C1287.6 141 1287.1 141.2 1286.3 141.8C1285.2 142.6 1283.7 143 1283 142.6ZM1274.9 136.6C1274.5 136 1275.3 135.2 1276.5 135.2C1276.7 135.2 1277.3 134.9 1278 134.6C1278.6 134.3 1279.1 134 1279.2 134C1279.8 134 1284.1 131.8 1285.2 131C1285.9 130.4 1286.9 129.8 1287.4 129.7C1287.9 129.5 1288.5 129.2 1288.8 129C1289 128.8 1289.9 128.3 1290.8 127.9C1291.6 127.5 1292.6 127 1293 126.7C1294.5 125.6 1295.9 124.7 1296.6 124.3C1297 124.1 1297.4 123.8 1297.7 123.6C1297.9 123.4 1298.7 122.8 1299.5 122.2C1300.3 121.7 1301.4 120.9 1302 120.3C1304.3 118.5 1304.8 118.1 1306.3 117C1307.1 116.4 1308.7 115 1310 113.8C1311.2 112.7 1312.5 111.5 1312.8 111.3C1313.2 111 1314.4 109.9 1315.5 108.8C1316.6 107.6 1317.9 106.5 1318.2 106.2C1318.6 106 1319.2 105.5 1319.5 105.3C1320.2 104.6 1323.7 102.3 1324.7 101.8C1325.1 101.6 1325.6 101.3 1325.8 101.2C1326.8 100.4 1329 100 1329.4 100.5C1329.8 101.3 1329.4 101.7 1326.1 103.7C1321.8 106.2 1317.9 109.4 1314.4 113.1C1314.1 113.5 1313.3 114.2 1312.8 114.6C1312.2 115 1311.4 115.7 1311 116.1C1310.6 116.5 1309.8 117.2 1309.3 117.5C1308.8 117.9 1308.2 118.3 1308.1 118.5C1308 118.7 1307.4 119.1 1306.8 119.4C1306.1 119.7 1304.9 120.4 1304.1 121C1301.9 122.7 1300.3 123.8 1299.2 124.5C1298.6 124.9 1297.9 125.4 1297.7 125.7C1297.2 126.3 1295.3 127.6 1292.7 128.9C1291.4 129.5 1289.8 130.4 1289.1 130.9C1288.3 131.4 1287.1 132.1 1286.3 132.4C1285.6 132.8 1284.2 133.4 1283.4 133.9C1282.1 134.6 1281.1 135 1276.8 136.6C1275.5 137.1 1275.3 137.1 1274.9 136.6ZM1270.9 132.6C1270.6 132.3 1270.6 132.3 1270.8 131.8C1270.9 131.5 1271.4 131.1 1272.4 130.7C1273.7 130 1275.7 128.6 1277 127.4C1278.5 126 1279.9 125.7 1280 126.6C1280 127.1 1279.3 128.2 1279 128.2C1278.7 128.2 1277.1 129.2 1276.2 130C1275.7 130.5 1275.2 130.8 1275.1 130.8C1275 130.8 1274.6 131.1 1274.2 131.4C1272.8 132.5 1271.4 133 1270.9 132.6ZM1258.8 129.4C1258.2 128.8 1258.9 128.1 1260.5 127.6C1261.1 127.4 1262.2 126.9 1262.8 126.6C1263.5 126.3 1264.2 126 1264.3 126C1264.5 126 1267.4 124.5 1268.5 123.9C1270 122.9 1271.2 122.4 1272.8 121.9C1274.2 121.6 1276.7 120.5 1279.6 119C1280 118.8 1280.5 118.5 1280.9 118.3C1282.3 117.6 1284.8 116 1285.6 115.2C1286.2 114.7 1286.9 114.2 1287.3 114.1C1288.5 113.7 1289.4 113.2 1290.2 112.5C1290.7 112.1 1291.4 111.6 1291.8 111.4C1292.1 111.1 1292.7 110.7 1293.1 110.4C1293.4 110.1 1293.8 109.8 1293.9 109.8C1294.1 109.8 1296.5 107.5 1296.8 107C1297 106.8 1297.4 106.2 1297.8 105.7C1298.2 105.3 1298.7 104.6 1298.9 104.3C1299.8 102.7 1301 101.4 1304.2 98.2C1306.1 96.3 1308.1 94.5 1308.5 94.1C1309 93.8 1309.7 93.2 1310.1 92.8C1310.5 92.5 1311 92.1 1311.2 91.9C1311.5 91.7 1312.2 91.2 1312.7 90.7C1313.2 90.3 1313.8 89.8 1314 89.7C1314.2 89.5 1314.9 89.1 1315.5 88.7C1316.1 88.2 1318 87 1319.7 85.9C1321.4 84.8 1323.4 83.4 1324.2 82.9C1325.1 82.4 1325.9 81.8 1326.2 81.7C1326.6 81.5 1327.8 80.8 1330 79.3C1330.8 78.8 1331.7 78.3 1332 78.1C1332.3 77.9 1332.7 77.7 1332.9 77.5C1333.1 77.3 1333.8 76.9 1334.5 76.5C1336 75.8 1339.1 74 1340.4 73.1C1341 72.7 1341.9 72.1 1342.4 71.8C1343 71.4 1343.9 70.8 1344.4 70.4C1345 70.1 1345.6 69.6 1345.9 69.5C1346.1 69.3 1347 68.8 1347.8 68.3C1348.6 67.8 1349.4 67.3 1349.7 67.1C1351 66.1 1353.1 64.9 1355.4 63.7C1356.2 63.3 1357.8 62.4 1358.9 61.7C1359.9 61.1 1361.2 60.3 1361.7 60.1C1362.2 59.9 1363.2 59.3 1363.9 58.8L1365.2 57.9L1369.6 57.9L1374 57.8L1374 58.4L1374 59L1370 59C1367.7 59 1365.8 59 1365.6 59C1365.5 59 1365.1 59.3 1364.7 59.6C1364.4 59.9 1363.6 60.4 1363 60.7C1362.4 61.1 1361.6 61.6 1361.2 61.9C1360.9 62.2 1360.1 62.7 1359.4 63.1C1358.3 63.8 1357.9 64 1356.1 65.5C1354.9 66.5 1352.8 68 1351.2 68.9C1350.4 69.3 1349.2 70.1 1348.6 70.5C1347.9 70.9 1347.1 71.4 1346.7 71.7C1346.3 71.9 1345.4 72.5 1344.7 72.9C1344 73.4 1342.8 74.1 1342.1 74.5C1341.3 74.9 1340.5 75.4 1340.2 75.7C1339.9 75.9 1338.9 76.5 1338.1 77C1337.2 77.5 1336.2 78.1 1335.9 78.3C1335.6 78.6 1334.7 79.2 1333.8 79.6C1332.9 80.1 1332.1 80.6 1332 80.7C1331.9 80.9 1331 81.5 1329.9 82.1C1328.9 82.7 1327.6 83.5 1327 83.9C1326.4 84.4 1325.5 84.9 1325 85.2C1324.5 85.4 1323.3 86.2 1322.4 86.8C1321.5 87.4 1320.5 88 1320.2 88.2C1319.8 88.4 1319.3 88.7 1318.9 89C1318.5 89.3 1317.6 90 1316.8 90.5C1315.9 91.1 1314.9 91.9 1314.5 92.2C1314.1 92.6 1313.4 93.2 1313.1 93.4C1312.7 93.6 1312 94.2 1311.5 94.7C1311 95.1 1310.4 95.6 1310.1 95.8C1309.5 96.1 1303.6 102 1302.9 102.9C1302.4 103.6 1302.2 103.9 1300.2 106.3C1299.6 106.9 1299 107.7 1298.9 108.1C1298.5 108.8 1295.9 111.3 1295 111.9C1294.7 112.1 1294.2 112.4 1293.9 112.7C1293.6 112.9 1293.3 113.2 1293.1 113.3C1292.9 113.5 1292.2 113.9 1291.6 114.3C1291.1 114.7 1289.8 115.4 1288.8 115.9C1287.9 116.4 1286.3 117.3 1285.4 117.8C1284.5 118.4 1283.7 118.8 1283.6 118.8C1283.3 118.8 1280 120.5 1280 120.7C1280 120.9 1278.3 121.9 1276.7 122.6C1275.9 122.9 1274.9 123.4 1274.5 123.6C1274.1 123.8 1272.8 124.3 1271.7 124.7C1270.5 125 1269 125.7 1268.2 126.1C1267.4 126.5 1265.9 127.2 1264.9 127.6C1263.8 128 1262.3 128.6 1261.5 128.9C1260.1 129.5 1259 129.7 1258.8 129.4ZM1291.6 121.1C1291.1 120.8 1291.3 120.3 1292.5 119.4C1293.1 118.9 1293.7 118.2 1294 117.8C1294.5 117 1295.5 116 1295.9 116C1296 116 1296.5 115.5 1297.1 114.9C1297.8 114.4 1298.5 113.7 1298.8 113.5C1299.2 113.3 1299.8 112.8 1300.2 112.4C1300.6 112 1301.3 111.4 1301.8 111.1C1302.6 110.6 1304.8 109 1307.3 107.1C1307.9 106.6 1308.7 106.1 1309 105.9C1309.4 105.7 1310.3 104.9 1311.1 104.3C1311.9 103.6 1312.8 102.9 1313.1 102.8C1313.4 102.6 1313.9 102.2 1314.3 101.7C1314.7 101.3 1315.4 100.8 1315.7 100.7C1316 100.5 1316.7 100 1317.2 99.6C1317.6 99.2 1318.1 98.8 1318.1 98.8C1318.2 98.8 1318.6 98.5 1319.1 98.1C1319.5 97.6 1320.2 97.1 1320.6 96.9C1321 96.6 1321.6 96.1 1322.1 95.6C1322.5 95.1 1323.3 94.4 1323.8 94C1324.4 93.7 1325.4 92.8 1326.2 92C1327 91.3 1328 90.4 1328.6 90C1329.1 89.5 1330 88.7 1330.6 88.2C1331.1 87.6 1332 86.9 1332.4 86.5C1332.9 86.2 1333.6 85.6 1334 85.2C1334.4 84.8 1335.1 84.2 1335.5 84C1336 83.7 1336.7 83.1 1337.1 82.7C1337.6 82.4 1338.6 81.7 1339.3 81.3C1340 80.9 1340.8 80.5 1341 80.3C1341.2 80.1 1342.1 79.6 1342.8 79.3C1343.6 78.9 1345 78.2 1345.9 77.7C1348.6 76.3 1350.3 75.7 1350.7 76.1C1351.3 76.7 1350.3 77.6 1347.4 79C1346.1 79.7 1345 80.3 1344.8 80.4C1344.5 80.7 1342.2 82 1342 82C1342 82 1341.5 82.4 1340.9 82.8C1340.2 83.3 1339.4 83.8 1339 84.1C1338.6 84.3 1337.8 84.9 1337.2 85.4C1336.7 85.9 1335.6 86.7 1334.8 87.2C1333.2 88.3 1328.4 92.8 1327.4 94C1327.1 94.4 1326.4 95.1 1325.9 95.4C1325.4 95.8 1324.4 96.6 1323.7 97.3C1322.9 98 1322.3 98.5 1322.2 98.5C1322.1 98.5 1321.6 98.9 1321 99.5C1320.4 100 1319.7 100.6 1319.3 100.8C1319 101 1318.4 101.5 1318.1 101.8C1317.7 102.1 1316.9 102.8 1316.3 103.2C1315.7 103.7 1314.6 104.5 1314 105C1313.4 105.5 1312.6 106.1 1312.2 106.4C1310.6 107.6 1306.9 110.2 1306.3 110.7C1306 110.9 1305.5 111.2 1305.2 111.4C1304.8 111.6 1304.2 112.1 1303.7 112.5C1303.3 112.9 1302.3 113.7 1301.6 114.2C1300.9 114.8 1299.7 115.8 1298.9 116.5C1298.1 117.1 1297.2 117.8 1296.8 117.9C1296.4 118.1 1295.7 118.6 1295 119.2C1293 121.1 1292.2 121.6 1291.6 121.1ZM1255.6 121C1255.3 120.8 1255.2 120.1 1255.5 119.8C1255.8 119.6 1257.5 118.7 1260.8 117.1C1264.8 115.1 1268.4 113 1270.6 111.6C1271.4 111.1 1272.1 110.7 1272.2 110.7C1272.3 110.7 1272.8 110.3 1273.4 109.9C1273.9 109.5 1274.8 109 1275.3 108.8C1275.8 108.5 1276.6 108 1277.1 107.5C1277.6 107.1 1278.4 106.5 1278.8 106.3C1279.2 106 1280 105.4 1280.5 104.9C1281 104.4 1281.8 103.8 1282.1 103.6C1282.5 103.4 1283 102.9 1283.3 102.5C1284.8 100.4 1291.1 94.7 1293.1 93.6C1293.6 93.4 1294.5 92.8 1295.2 92.2C1295.9 91.7 1297.1 91 1297.9 90.6C1298.7 90.1 1299.7 89.6 1300 89.4C1300.5 88.9 1301.9 88.9 1302.4 89.3C1302.8 89.6 1302.6 89.7 1301.4 90.3C1299.8 91.1 1298.2 92.1 1297.2 93.1C1296.3 93.9 1295.9 94.2 1293.5 96C1291.2 97.7 1290.7 98.2 1289.1 99.8C1288.2 100.7 1287 101.8 1286.4 102.2C1285.9 102.6 1285 103.3 1284.5 103.8C1284 104.3 1283.3 104.9 1282.9 105.1C1282.6 105.3 1281.8 105.9 1281.3 106.4C1280.5 107.3 1279.6 108 1278.1 108.9C1277.7 109.2 1277.1 109.7 1276.7 110C1275.7 110.9 1271.7 113.4 1269.6 114.5C1268.9 114.8 1268.2 115.2 1267.9 115.4C1267.6 115.6 1266.6 116.1 1265.7 116.6C1264.7 117 1263 117.8 1261.8 118.4C1260.7 119 1259.3 119.7 1258.8 119.9C1258.2 120.1 1257.5 120.5 1257.1 120.7C1256.4 121.2 1256.1 121.3 1255.6 121ZM1240 114.3C1239.6 113.5 1240.4 112.7 1242.4 111.8C1243 111.5 1243.9 111 1244.4 110.7C1245 110.3 1246.2 109.6 1247.2 109.1C1248.1 108.6 1249.1 108 1249.3 107.8C1249.6 107.6 1250.2 107.2 1250.8 106.9C1253.9 105 1257.3 102.6 1257.8 101.9C1258.1 101.5 1258.7 100.9 1259.1 100.6C1259.5 100.3 1260.2 99.8 1260.6 99.5C1261 99.1 1261.6 98.8 1261.9 98.7C1262.5 98.5 1264.3 97.3 1265.5 96.3C1265.9 96 1267 95.1 1267.9 94.4C1268.8 93.6 1270.1 92.6 1270.7 92.1C1271.3 91.5 1272.2 90.8 1272.7 90.4C1273.1 90.1 1273.9 89.2 1274.4 88.6C1274.9 87.9 1275.4 87.3 1275.5 87.3C1275.6 87.3 1276 87 1276.4 86.6C1276.8 86.3 1277.5 85.9 1277.9 85.7C1278.6 85.5 1279.2 85.2 1280.9 83.9C1281.3 83.6 1282.1 83 1282.8 82.7C1283.4 82.3 1284.7 81.4 1285.8 80.7C1286.8 80.1 1288 79.3 1288.5 79.1C1289 78.9 1289.8 78.4 1290.2 78C1291.2 77.2 1291.4 77.1 1292.8 77.2C1294.6 77.3 1294.1 78.5 1291.9 79.4C1289.9 80.2 1288 81.2 1286.3 82.3C1283.1 84.5 1282.5 84.9 1280.5 86.3C1279.4 87.1 1278.2 88 1277.8 88.3C1277.5 88.5 1276.9 89 1276.5 89.2C1276.1 89.5 1275.2 90.3 1274.5 90.9C1273.8 91.6 1273.1 92.2 1273 92.2C1272.9 92.2 1272.2 92.7 1271.5 93.4C1270.8 94.1 1270 94.8 1269.7 95C1269.3 95.2 1268.8 95.7 1268.4 96C1268 96.4 1267.4 96.9 1267.1 97.1C1265.8 97.8 1264.5 98.9 1263.4 100.2C1263.2 100.4 1262.6 101 1261.9 101.4C1261.3 101.9 1260.6 102.4 1260.3 102.7C1260 102.9 1259.5 103.2 1259.1 103.4C1258.8 103.5 1258.1 104 1257.6 104.3C1256.7 105.1 1252 108.1 1250.7 108.9C1250.3 109.1 1249.4 109.6 1248.8 110C1248.2 110.4 1247.1 111 1246.3 111.4C1245.6 111.7 1244.6 112.3 1244.1 112.6C1243.7 112.9 1242.9 113.4 1242.4 113.6C1241.9 113.8 1241.3 114.2 1241 114.3C1240.5 114.8 1240.2 114.8 1240 114.3ZM1233.8 105.9C1233.5 105.5 1233.8 105.2 1235.6 104.2C1236.5 103.7 1237.5 103.1 1237.9 102.8C1239.4 101.8 1240.2 101.6 1240.2 102.3C1240.2 103.8 1234.7 106.9 1233.8 105.9ZM1245.4 100C1244.9 99.4 1245.3 98.9 1247 98.3C1247.5 98 1248.7 97.4 1249.5 96.9C1250.4 96.4 1251.6 95.7 1252.2 95.4C1253.4 94.7 1255.5 93.3 1257.1 92C1257.5 91.7 1258.4 91.1 1259 90.7C1259.6 90.3 1260.5 89.6 1261.1 89.1C1261.6 88.7 1262.4 88.1 1262.8 87.9C1263.2 87.6 1264 86.8 1264.8 86.1C1265.5 85.4 1266.4 84.6 1266.9 84.3C1267.4 84 1267.9 83.6 1268 83.4C1268.1 83.3 1268.8 82.9 1269.5 82.6C1270.1 82.3 1271.4 81.5 1272.2 80.9C1276.1 78.3 1281.2 76.3 1281.2 77.5C1281.2 77.9 1281 78.1 1278.8 79.2C1275.4 80.9 1273.9 81.8 1273.2 82.4C1272.6 83 1272.2 83.2 1270.5 84.5C1269.9 84.9 1269.2 85.4 1268.9 85.6C1268.7 85.9 1268.3 86.1 1268 86.2C1267.4 86.4 1265.8 87.5 1265 88.3C1264.6 88.6 1264 89.1 1263.8 89.2C1263.4 89.4 1262.7 89.9 1260.5 91.8C1259.9 92.2 1259.2 92.7 1258.9 92.9C1258.6 93 1257.9 93.6 1257.3 94.2C1256.1 95.5 1255.4 95.9 1254.8 96.1C1254.5 96.1 1253.7 96.5 1253.1 96.9C1252.4 97.2 1251.3 97.9 1250.6 98.3C1249.8 98.6 1248.7 99.3 1248 99.6C1246.5 100.4 1245.9 100.5 1245.4 100ZM1217.8 99C1217.1 98.4 1217 98 1217.4 97.7C1217.6 97.5 1218.2 97.9 1218.2 98.2C1218.2 98.3 1218.4 98.6 1218.6 98.9C1219 99.3 1219 99.7 1218.6 99.7C1218.5 99.7 1218.1 99.4 1217.8 99ZM1227.9 98C1227.7 97.4 1228.8 96.4 1230.2 95.6C1230.6 95.5 1231.2 95 1231.7 94.6C1232.1 94.2 1232.8 93.7 1233.2 93.6C1234.1 93.2 1236.1 92.1 1236.8 91.4C1237.7 90.7 1238.3 90.2 1239 90C1239.4 89.9 1239.8 89.7 1240 89.5C1240.3 89.3 1240.8 89 1241.3 88.9C1241.7 88.7 1242.4 88.4 1242.7 88.1C1243 87.9 1243.8 87.6 1244.4 87.4C1245.1 87.3 1246.1 86.9 1246.7 86.5C1247.3 86.2 1248.6 85.5 1249.7 85C1250.8 84.4 1251.9 83.8 1252.1 83.7C1252.7 83.3 1254.4 82.7 1254.9 82.7C1255.9 82.7 1255.1 83.7 1253.7 84.5C1253.3 84.7 1252.2 85.3 1251.4 85.8C1250.6 86.2 1248 87.6 1245.6 88.8C1243.1 90.1 1241 91.3 1240.7 91.6C1240.3 91.9 1239.7 92.2 1239.2 92.4C1238 92.7 1235.3 94.2 1234.3 95C1233.9 95.4 1233.3 95.7 1233 95.9C1232.7 96 1231.6 96.6 1230.7 97.2C1228.8 98.4 1228.1 98.6 1227.9 98ZM1216.1 96.3C1215.8 96.1 1215.4 95.8 1215.1 95.8C1214.7 95.8 1214.5 95.6 1214 94.8C1213.7 94.3 1213.1 93.4 1212.7 92.8C1209.8 88.3 1209.4 87.6 1209.1 86.6C1208.8 85.8 1208.6 85.3 1206.3 81.2C1205.6 80.1 1204.7 78.5 1204.2 77.6C1203.3 75.9 1202.5 74.8 1201.3 73.3C1200.4 72.3 1199.3 70.1 1199.1 69.2C1199 68.8 1198.8 68.4 1198.7 68.1C1198.5 67.8 1198.3 67.3 1198.2 66.9C1198.1 66.5 1197.8 66 1197.6 65.6C1197.2 64.7 1196.4 61.9 1196 59.9C1195.9 59.4 1195.7 58.5 1195.5 58.1C1194.9 56.3 1194 52.7 1193.3 48.8C1193.2 48.3 1193 47.5 1192.9 47C1192.8 46.5 1192.7 46 1192.8 45.9C1192.8 45.8 1192.7 45.3 1192.5 44.8C1192.1 43.8 1191.9 42.2 1191.7 39.2C1191.6 38.1 1191.4 37 1191.3 36.7C1191.1 36.1 1191.2 31.7 1191.5 30.7C1191.9 29.1 1192.1 28.7 1192.6 27.8C1192.9 27.3 1193.2 26.7 1193.3 26.4C1193.4 25.7 1194 24.5 1194.6 23.8C1194.9 23.4 1195.2 23 1195.2 23C1195.2 22.9 1195.3 22.5 1195.6 22.3C1195.8 22 1196.1 21.5 1196.2 21.2C1196.6 20.4 1197.2 19.4 1197.6 19C1197.8 18.8 1198.1 18.3 1198.3 18C1199.1 16.2 1204.8 11.2 1207.8 9.4C1208.4 9.1 1209.1 8.7 1209.2 8.5C1209.7 8.1 1212.9 6.4 1213.5 6.3C1213.7 6.2 1214.2 6 1214.6 5.7C1214.9 5.5 1216.1 5 1217.2 4.6C1218.2 4.3 1219.8 3.6 1220.7 3.2C1221.6 2.7 1222.8 2.2 1223.4 2.1C1224 1.9 1225.1 1.6 1225.8 1.4C1226.4 1.2 1227.3 1 1227.8 0.9C1229.1 0.7 1229 0.9 1229 -3.8L1229 -8L1234.8 -8L1240.7 -8L1240.7 -3.9C1240.7 1 1240.8 0.6 1238.6 0.9C1235.2 1.4 1232.1 2 1230.2 2.7C1229.2 3 1228.2 3.3 1228 3.3C1227.8 3.3 1227.4 3.5 1227 3.6C1226.7 3.8 1226.2 4 1225.8 4.1C1224.7 4.3 1221.9 5.2 1221.1 5.6C1219.3 6.5 1218 7 1217.5 7.1C1217 7.2 1216.3 7.5 1213.7 8.7C1210.2 10.3 1205.8 13.1 1204.1 14.7C1202.3 16.4 1198 22 1198 22.7C1198 22.7 1197.7 23.1 1197.4 23.6C1194.9 26.8 1193.8 33.6 1194.5 41.3C1195.1 47.5 1196.3 53.6 1197.6 56.8C1197.8 57.2 1198.2 58.3 1198.4 59.1C1199.2 61.7 1200.3 64.8 1201.2 67.3C1201.8 68.7 1202.4 70.2 1202.6 70.8C1203.1 72.1 1204 74 1204.8 75.4C1207.4 80 1207.5 80.2 1208.5 81.7C1208.8 82.2 1209.3 83 1209.5 83.4C1209.8 83.9 1210.3 84.8 1210.8 85.4C1211.6 86.6 1212.3 88 1212.7 89.5C1213.1 90.4 1214 92.3 1214.5 93C1214.7 93.2 1214.8 93.6 1214.8 93.8C1214.8 94.6 1215 94.8 1215.9 95.4C1216.8 96 1217.1 96.4 1216.9 96.7C1216.8 96.9 1216.6 96.9 1216.1 96.3ZM1228.5 84.6C1228.5 84.5 1228.8 84.3 1229.2 84.1C1229.5 83.9 1230 83.6 1230.2 83.4C1230.4 83.2 1230.6 83 1230.8 83C1230.9 83 1231.3 82.8 1231.8 82.6C1232.2 82.3 1233 82 1233.4 81.9C1234.5 81.6 1236.2 80.9 1236.9 80.4C1237.3 80.2 1237.7 80 1237.8 80C1238.3 80 1240.9 79 1241.5 78.6C1242.2 78.1 1243.2 78.1 1243.3 78.5C1243.4 79 1241.3 80 1240.2 80C1239.5 80 1239.1 80.1 1238.9 80.3C1238.8 80.5 1238.3 80.7 1238 80.9C1237.6 81.1 1237 81.3 1236.7 81.5C1236.3 81.7 1235.7 81.9 1235.3 82C1234.9 82.1 1234.5 82.3 1234.3 82.4C1234.2 82.5 1233.7 82.7 1233.2 82.8C1232.8 82.9 1232.3 83.2 1232.1 83.3C1231.4 84 1228.5 85 1228.5 84.6ZM1218.3 82.1C1217.8 81.6 1218 80.6 1218.7 80.3C1218.9 80.1 1219.4 79.8 1219.8 79.4C1220.2 79.1 1220.7 78.8 1220.9 78.8C1221.1 78.8 1221.7 78.6 1222.2 78.3C1222.7 77.9 1223.5 77.5 1223.9 77.2C1224.4 77 1225.3 76.4 1226.1 75.9C1228.4 74.4 1228.9 74.1 1229.8 74.1C1231.4 74.1 1230.7 75.2 1228.1 76.8C1227.3 77.3 1226.2 78 1225.8 78.2C1225.4 78.5 1224.6 79 1224 79.4C1223.4 79.7 1222.8 80.1 1222.6 80.3C1222.1 80.9 1221 81.5 1220 81.8C1219.5 82 1219 82.2 1218.8 82.2C1218.7 82.3 1218.4 82.2 1218.3 82.1ZM1309.8 79.9C1308.9 79.1 1309.3 78.7 1313.8 75.7C1314.9 75 1315.9 74.3 1316.1 74.2C1316.3 74 1316.9 73.7 1317.4 73.5C1317.9 73.2 1318.7 72.8 1319.2 72.4C1319.7 72.1 1321.4 71 1323 69.9C1324.6 68.9 1326.4 67.6 1326.9 67.2C1327.4 66.7 1328.5 66 1329.3 65.6C1330.1 65.3 1331.1 64.7 1331.5 64.4C1332 64.1 1332.8 63.6 1333.4 63.3C1334.3 62.8 1335.6 62.1 1338.8 59.9C1340.9 58.5 1341.7 58 1342 58C1342.3 58 1343.1 57.5 1343.9 56.8C1344.4 56.4 1344.9 56.1 1345.1 56C1345.3 55.9 1346.3 55.2 1347.3 54.5C1348.4 53.7 1349.7 52.9 1350.2 52.5C1350.8 52.2 1351.4 51.8 1351.7 51.6C1351.9 51.4 1352.6 50.9 1353.2 50.5C1353.9 50.1 1354.9 49.4 1355.4 49C1356 48.6 1356.9 48 1357.5 47.6C1358.1 47.2 1359.1 46.5 1359.7 46C1360.3 45.6 1361.1 45 1361.5 44.8C1361.9 44.6 1362.5 44.3 1362.8 44.1C1364.8 42.6 1365.3 42.5 1369.8 42.5L1374 42.5L1374 43.2L1374 44L1369.8 44C1365.6 44 1365.5 44 1365 44.4C1364.7 44.6 1364.1 45 1363.7 45.3C1362.1 46.2 1356.9 49.7 1355.5 50.6C1354.8 51.1 1353.5 52 1352.8 52.5C1350.7 53.9 1346.9 56.5 1344.6 58.1C1343.5 58.9 1342.2 59.7 1341.8 59.9C1341.4 60.1 1340.7 60.6 1340.3 60.9C1339.2 61.7 1336.6 63.4 1336 63.8C1335.7 63.9 1335.2 64.3 1334.8 64.5C1334.3 64.9 1330.1 67.3 1328.2 68.2C1327.8 68.4 1326.6 69.1 1325.7 69.7C1324.8 70.3 1323.9 70.9 1323.6 71.1C1323.3 71.2 1322.7 71.6 1322.2 72C1321.8 72.3 1320.7 73.1 1319.9 73.7C1319 74.2 1318.2 75 1317.9 75.3C1317.7 75.6 1317.1 76 1316.7 76.3C1316.3 76.5 1315.4 77.1 1314.8 77.5C1311 80.2 1310.5 80.4 1309.8 79.9ZM1231 79.3C1230.5 78.5 1231.3 77.6 1233.4 76.7C1234.2 76.4 1235.1 75.9 1235.6 75.7C1238.4 74.1 1242.8 72 1243.6 71.8C1245.5 71.3 1245.4 72.6 1243.4 73.6C1243 73.8 1242.4 74.1 1242 74.4C1240.9 75.1 1231.9 79.7 1231.5 79.7C1231.3 79.7 1231.1 79.5 1231 79.3ZM1214.7 74.2C1213.7 73.8 1214.4 72.7 1216.2 71.9C1217 71.5 1218.3 70.9 1219.1 70.5C1222.7 68.6 1226.5 66.8 1228 66.2C1230.1 65.3 1231.6 64.7 1232 64.4C1232.2 64.3 1233.3 63.9 1234.3 63.6C1235.4 63.3 1236.6 62.8 1237 62.6C1240 61.1 1242.3 60.8 1241.7 62C1241.4 62.5 1235.5 65.3 1233.5 65.8C1233.1 65.9 1231.9 66.5 1230.8 67C1229.7 67.5 1228.2 68.2 1227.6 68.4C1226.6 68.8 1224.2 69.9 1217.5 73.3C1215.7 74.2 1215.2 74.4 1214.7 74.2ZM1265.6 63.5C1264.7 63.3 1265.7 61.9 1267.7 60.6C1268.4 60.2 1269.1 59.6 1269.4 59.3C1269.7 58.9 1270.5 58.3 1271.7 57.7C1272.8 57.1 1273.9 56.5 1274.2 56.3C1274.6 56 1275.2 55.8 1275.5 55.7C1275.8 55.6 1276.4 55.4 1276.8 55.4C1277.1 55.3 1278.1 54.7 1278.9 54.2C1279.8 53.6 1280.6 53.2 1280.8 53.1C1281.5 52.9 1283.1 52 1283.6 51.6C1284.9 50.5 1287.8 49.4 1288.3 49.9C1288.7 50.3 1287.8 51.2 1285.7 52.4C1285.3 52.7 1284.7 53.1 1284.4 53.3C1284.1 53.5 1282.9 54.1 1281.8 54.7C1280.6 55.4 1279.4 56 1279.1 56.2C1278.8 56.4 1277.7 57 1276.7 57.5C1275.6 58 1274.4 58.7 1274.1 59.1C1273.7 59.4 1272.8 59.9 1272 60.3C1271.3 60.6 1270 61.3 1269.2 61.8C1266.7 63.5 1266.2 63.7 1265.6 63.5ZM1217.2 55.5C1216.7 55 1216.8 54.6 1217.4 54C1218.1 53.5 1218.3 53.4 1220 52.7C1222 51.8 1224 50.9 1224.6 50.4C1225 50.2 1225.6 50 1226.2 49.9C1227.2 49.8 1229.7 49.3 1230.8 48.9C1231.2 48.8 1232.8 48.3 1234.3 47.8C1237 47 1238.1 46.6 1240.1 45.7C1242.5 44.5 1246 43 1246.4 43C1247.6 43 1247.4 43.6 1245.8 44.5C1245.2 44.9 1244.2 45.5 1243.6 45.9C1241.2 47.7 1240.9 47.8 1239.9 48C1239.3 48.1 1238.5 48.4 1238.1 48.6C1237.6 48.8 1237.2 49 1237 49C1236.9 49 1236.2 49.2 1235.5 49.4C1234.8 49.6 1234.1 49.8 1233.9 49.8C1233.7 49.8 1233.2 49.9 1232.8 50.1C1232.4 50.2 1231.6 50.4 1231 50.6C1230.4 50.7 1229.6 51 1229.2 51.1C1228.8 51.2 1227.2 51.8 1225.7 52.3C1224.2 52.8 1222.7 53.3 1222.4 53.5C1221.6 54 1217.9 55.8 1217.7 55.8C1217.6 55.8 1217.3 55.7 1217.2 55.5ZM1254.4 55.6C1254 55 1256.1 53 1257.1 53C1257.3 53 1259.8 51.7 1260.9 51C1261.4 50.7 1262.5 50.1 1263.4 49.7C1266 48.4 1267.4 47.5 1269.5 46.2C1270.6 45.5 1271.9 44.6 1272.4 44.3C1273 44 1273.6 43.6 1273.9 43.4C1274.1 43.2 1274.4 43 1274.6 43C1274.7 43 1275.4 42.7 1276.2 42.2C1278 41.4 1278.7 41.4 1278.7 42.2C1278.7 42.4 1277.5 43.7 1276.9 44C1276.6 44.1 1275.9 44.7 1275.2 45.4C1274.2 46.3 1273.4 46.9 1272.1 47.6C1271.1 48.1 1270.1 48.6 1270 48.8C1269.9 48.9 1269.3 49.1 1268.7 49.2C1267.3 49.6 1266.9 49.8 1264.7 51.1C1263.6 51.7 1262.3 52.4 1261.7 52.7C1261.1 53 1260.1 53.5 1259.5 53.9C1256.9 55.5 1254.7 56.2 1254.4 55.6ZM1203.9 52.7C1203.3 52.1 1204.2 51.1 1206.9 49.8C1208.2 49.2 1209.4 48.5 1209.7 48.4C1209.9 48.3 1210.8 47.9 1211.7 47.6C1212.5 47.2 1213.5 46.8 1213.8 46.7C1214.2 46.5 1215.3 46 1216.3 45.5C1217.3 45 1218.4 44.5 1218.6 44.3C1218.9 44.1 1219.1 44 1219.2 44C1219.3 44 1220.1 43.7 1221.1 43.3C1222 42.8 1223.1 42.4 1223.6 42.3C1224 42.2 1224.6 42 1225 41.7C1225.3 41.5 1226.1 41.2 1226.7 41C1227.3 40.8 1228.1 40.5 1228.5 40.4C1228.9 40.2 1229.4 40 1229.6 40C1230.2 40 1234.1 39.1 1234.8 38.7C1235.1 38.6 1235.8 38.4 1236.2 38.2C1236.7 38.1 1237.3 37.8 1237.5 37.6C1238 37.1 1239 36.7 1239.5 36.7C1240 36.7 1242.1 35.8 1243.2 35.1C1243.8 34.8 1244.6 34.4 1245.1 34.3C1245.7 34.2 1246.5 34 1247 33.8C1248.6 33.2 1249.4 33.8 1248.3 34.7C1247.1 35.7 1245.7 36.7 1245.1 37C1244.7 37.2 1243.7 37.7 1242.9 38.2C1241.6 38.8 1241.2 39 1240.5 39C1239.6 39 1236.7 39.9 1235.4 40.5C1235 40.8 1234.2 41 1233.7 41.2C1232.2 41.5 1230.7 42 1230 42.4C1229.1 42.9 1227.7 43.4 1226.5 43.7C1225.9 43.8 1225.3 44 1225 44.3C1224.3 44.7 1224.2 44.8 1222 45.6C1221 46 1220 46.3 1219.9 46.3C1219.7 46.3 1218.9 46.6 1218.1 46.8C1217.4 47.1 1216.3 47.5 1215.7 47.8C1215.1 48 1214.5 48.3 1214.4 48.4C1214.1 48.7 1211.1 50 1210.9 50C1210.8 50 1210.1 50.3 1209.3 50.7C1204.9 52.9 1204.3 53.1 1203.9 52.7ZM1355.4 44.8C1355.1 44.6 1355.1 44 1355.3 43.7C1355.5 43.4 1359.9 39.9 1361.1 39.1C1361.4 38.9 1362.1 38.4 1362.7 38C1364.9 36.2 1365.1 36.2 1369.8 36.2L1374 36.2L1374 37.1L1374 38L1369.8 38L1365.5 38L1364.7 38.7C1362.4 40.5 1361.5 41.2 1360.8 41.6C1359.9 42.2 1358.1 43.5 1357.2 44.4C1356.5 45 1355.8 45.2 1355.4 44.8ZM1211.1 42.4C1210.3 41.7 1211.7 40.7 1214.6 39.9C1215.4 39.7 1216.6 39.3 1217.2 39.1C1217.8 38.8 1218.6 38.7 1219.1 38.7C1219.6 38.7 1220.3 38.6 1220.7 38.5C1221.4 38.3 1223.9 38.5 1224.5 38.8C1225.3 39.3 1224.8 39.9 1223.4 40.2C1222.8 40.4 1222.1 40.6 1221.7 40.8C1221.2 41.1 1220.6 41.2 1218.8 41.2C1216.6 41.4 1216.2 41.4 1213.5 42.2C1211.8 42.7 1211.5 42.8 1211.1 42.4ZM1235.7 34.7C1233.7 33.9 1237 30.9 1239.9 30.8C1242.4 30.8 1241.1 33 1237.7 34.3C1236.4 34.8 1236.1 34.8 1235.7 34.7ZM1200 32.7C1199.1 32.3 1199.8 31.3 1202.5 29.6C1203.5 28.8 1204.7 28 1205 27.7C1205.9 26.9 1208 25.7 1208.9 25.4C1209.4 25.3 1210 25 1210.2 24.8C1210.8 24.4 1212.3 23.5 1214.4 22.4C1215.4 21.9 1216.5 21.4 1216.7 21.2C1217.1 21 1219.2 20.2 1222.1 19.2C1222.9 18.9 1223.8 18.6 1224.3 18.5C1225.4 18.3 1227.9 17.8 1228.9 17.7C1229.4 17.6 1229.9 17.5 1230 17.4C1230.1 17.3 1230.8 17.2 1231.4 17.2C1232.3 17.1 1232.8 16.9 1233.1 16.7C1233.7 16.3 1235.4 15.7 1235.9 15.7C1236.1 15.7 1236.7 15.5 1237.2 15.3C1238.1 15 1239.4 14.8 1241.1 14.8C1242.2 14.7 1243.7 14.3 1245.2 13.6C1245.7 13.4 1246.2 13.2 1246.4 13.2C1247.3 13.2 1252.6 10.7 1254.7 9.4C1256.8 8 1256.9 7.9 1257.3 7.4C1258.3 5.7 1262.4 3.9 1262.9 4.9C1263.2 5.7 1260.7 8.3 1258.7 9.2C1258.2 9.4 1257 10.1 1256.1 10.7C1255.2 11.3 1254.4 11.8 1254.4 11.8C1254.4 11.8 1253.8 12.1 1253.1 12.4C1252.4 12.7 1251.8 13 1251.7 13C1251.7 13 1251.4 13.2 1251.1 13.4C1250.9 13.5 1250.3 13.8 1249.9 13.9C1249.6 14 1248.9 14.3 1248.5 14.5C1248.1 14.7 1246.9 15.1 1245.8 15.4C1243.2 16.3 1242.7 16.4 1241.9 16.8C1240.7 17.4 1237.7 18.2 1236.7 18.2C1236.3 18.2 1235.7 18.3 1235.2 18.5C1234.7 18.7 1233.8 18.9 1233.2 19C1231.2 19.4 1228.9 19.9 1228 20.2C1227.4 20.4 1226.8 20.5 1226.6 20.5C1226.4 20.5 1225.9 20.8 1225.4 21.1C1224.8 21.6 1224.5 21.7 1223.5 21.8C1222.9 21.8 1222.3 21.9 1222.1 22C1221.9 22.1 1221.3 22.2 1220.8 22.2C1219.7 22.3 1217.9 23 1217.2 23.7C1217 23.9 1216.3 24.3 1215.8 24.4C1213.8 25 1210.2 27 1208.8 28.3C1208.4 28.7 1207.9 29 1207.8 29C1207.6 29 1207.3 29.2 1207.1 29.4C1206.5 29.9 1205.7 30.3 1204.5 30.7C1204 30.9 1203.4 31.2 1203.1 31.4C1201.7 32.4 1200.6 32.9 1200 32.7ZM1227.2 28.8C1226.1 28.4 1226.9 27.8 1229.9 26.7C1232.7 25.8 1234.4 25 1235.2 24.2C1235.5 23.9 1236.3 23.4 1237 23.1C1237.7 22.8 1239 22.2 1239.9 21.7C1241.1 21 1241.8 20.8 1242.6 20.7C1243.1 20.6 1243.8 20.5 1244 20.4C1245.3 20.1 1244.9 21.1 1243.4 22.1C1243 22.4 1242.5 22.7 1242.3 22.9C1242.2 23.1 1241.7 23.4 1241.3 23.6C1240.8 23.9 1240.1 24.3 1239.8 24.5C1239 25.2 1235.6 26.8 1234.7 26.9C1234.4 27 1233.7 27.3 1233.2 27.5C1231.2 28.5 1228.1 29.2 1227.2 28.8ZM1263.2 28C1263 27.8 1262.9 26.9 1263.1 26.4C1263.2 26.3 1263.9 25.8 1264.7 25.4C1265.5 25 1266.8 24.3 1267.6 23.8C1268.3 23.3 1269 22.8 1269.1 22.8C1269.2 22.8 1270.9 21.8 1271.7 21.3C1271.9 21.2 1272.8 20.8 1273.5 20.5C1274.5 20.1 1275.2 19.7 1275.8 19.1C1277.5 17.6 1280.6 16.4 1281.5 16.8C1282.2 17.2 1281.5 18.6 1280.4 19C1280 19.1 1279.3 19.5 1278.7 19.8C1276.6 21 1276.2 21.3 1275.4 21.7C1274.9 21.9 1274.3 22.4 1274 22.8C1273.7 23.1 1273 23.6 1272.5 23.8C1272 24 1271.4 24.4 1271.2 24.6C1269.3 26.2 1263.8 28.6 1263.2 28ZM1333.1 22.5C1332.5 21.9 1332.8 21.3 1334.1 20.6C1334.8 20.2 1335.5 19.7 1335.9 19.5C1336.2 19.3 1337.4 18.5 1338.5 17.8C1339.6 17 1340.7 16.4 1340.8 16.2C1340.8 16.1 1341.9 15.5 1343.2 14.8C1344.4 14.2 1345.6 13.4 1345.9 13.2C1346.2 13 1347.1 12.4 1348 11.9C1348.9 11.4 1349.8 10.8 1350 10.6C1350.2 10.4 1350.8 10 1351.3 9.8C1351.7 9.5 1352.5 9.1 1352.9 8.7C1353.4 8.4 1354.4 7.6 1355.3 7.1C1357.3 5.8 1358.2 5 1359.6 3.8C1363.5 0.4 1365.8 0.7 1362.3 4.1C1360.3 6.1 1359 7.1 1355.5 9.4C1354.7 9.9 1353.5 10.9 1352.7 11.6C1351.9 12.2 1351.1 12.9 1350.9 13C1349.9 13.8 1347.1 15.5 1346.2 16C1345.7 16.3 1345.2 16.6 1345.1 16.7C1345.1 16.9 1341.7 18.8 1340.4 19.3C1338.9 19.9 1336.9 21 1336 21.6C1334.3 22.8 1333.6 23 1333.1 22.5ZM1204.4 20.8C1203.6 19.6 1204.6 18.7 1208 17.7C1209.2 17.3 1210.6 16.8 1210.9 16.6C1211.3 16.4 1212.4 15.9 1213.4 15.5C1215.6 14.7 1217 14 1217.9 13.3C1219 12.4 1221 11.8 1223.7 11.5C1224.7 11.4 1225.7 11.3 1225.9 11.2C1226.2 11.1 1226.8 11 1227.3 11C1227.8 11 1228.5 10.9 1229 10.7C1229.4 10.5 1230.3 10.3 1231 10.2C1232.4 9.9 1235.2 9.1 1238.3 7.9C1244.1 5.8 1245.1 5.6 1245.5 6.1C1245.6 6.2 1245.6 6.4 1245.4 6.6C1245.1 7 1241.3 9 1240.9 9C1240.8 9 1240.4 9.1 1240 9.3C1239.7 9.5 1239 9.7 1238.4 9.8C1237.9 9.9 1237.1 10.2 1236.7 10.4C1235.3 11.1 1230 12.4 1227.7 12.7C1226.4 12.8 1225.2 13 1224.2 13.4C1224 13.5 1223.5 13.6 1223.1 13.7C1222.7 13.8 1222 14 1221.5 14.2C1221 14.4 1220.1 14.7 1219.5 14.8C1219 15 1217.9 15.5 1217.2 15.8C1215 17 1213.3 17.8 1213 17.8C1212.9 17.8 1212.3 18.1 1211.7 18.3C1211.2 18.6 1210.5 18.8 1210.2 18.9C1209.9 19 1209.3 19.3 1208.9 19.6C1208.4 19.9 1207.9 20.2 1207.7 20.2C1207.4 20.3 1206.8 20.6 1206.3 20.8C1205.1 21.3 1204.7 21.3 1204.4 20.8ZM1215.8 11C1215 10.4 1216.1 9.4 1218.4 8.8C1219.1 8.7 1219.8 8.4 1219.9 8.3C1220.3 8 1223.1 7 1224 6.8C1225.7 6.5 1228.4 6.4 1228.5 6.7C1229 7.4 1228.6 7.7 1226.6 8.1C1225.1 8.3 1223.9 8.7 1222.1 9.6C1221.6 9.8 1220.8 10.1 1220.2 10.3C1219.6 10.4 1218.7 10.7 1218.3 10.9C1217.4 11.4 1216.4 11.5 1215.8 11ZM1305.7 3.3C1304.8 2.8 1304.8 2.2 1305.8 1.3L1306.7 0.5L1306.7 -3.7L1306.7 -8L1308.4 -8L1310.2 -8L1310.2 -3.7L1310.2 0.5L1309.4 1.3C1307.7 2.8 1306.3 3.6 1305.7 3.3ZM1293.6 1.4C1293.1 0.8 1293.1 0.8 1293 -3.6L1293 -8L1294.6 -8L1296.1 -8L1296.2 -4C1296.3 0.6 1296.2 1 1295.5 1.6C1294.7 2.2 1294.1 2.1 1293.6 1.4Z" fill="#74357A"/><path d="M1213.5 89.5Q1220 102 1231 117.5" fill="none" stroke="#74357A" stroke-width="2.4" stroke-linecap="round"/></g>
+    </svg></h1></section>
+  <p class="hm-tag"><span>Neurole turns neuroscience into a game - with games created by players, for players.</span></p>
 
-  <!-- What is Neurole -->
-  <div class="wrap" style="padding-top:36px;padding-bottom:28px;border-bottom:1px solid var(--rule);">
-    <p style="font-family:var(--serif-body),sans-serif;font-size:19px;line-height:1.7;color:var(--ink);margin:0;max-width:760px;">
-      Neurole is a free educational platform aimed at teaching others about the human brain through games. Neurole makes neuroscience understandable to everyone through interactive learning, real-world cases, and community-driven education.
-
-    </p>
-  </div>
-
-  <!-- Fun Fact -->
-  <div class="fact-fullwidth" style="margin-top:36px;">
-    <div class="factbox" id="fun-fact-box">
-      <span class="section-eyebrow" style="text-transform: lowercase;">Weekly Neuroscience Fact</span>
-        <p class="fact-text"></p>
-      <span class="cite">Source: <a class="fact-link" href="#" target="_blank" rel="noopener"></a></span>
-    </div>
-  </div>
-
-  <!-- Games spotlight -->
-  <section class="games-spotlight">
-    <div class="wrap" style="text-align:center;">
-      <h2 style="font-weight:700;font-family:'Crete Round',serif !important;">Games</h2>
-
-      <div class="home-games-grid">
-
-        <div class="home-game-card" style="--game-accent:#D14A3D;--game-accent-deep:#8B2620;--game-accent-tint:#F5D4CF;">
-          <a class="home-game-card-top" href="diagnosely.html">
-            <div class="game-card-icon-wrap">
-              <img src="daily-case-icon.png" alt="Diagnosely" width="42" height="46" style="object-fit:contain;">
-            </div>
-            <span class="game-card-badge"></span>
-            <h3>Diagnosely</h3>
-          </a>
-          <div class="home-game-card-bottom">
-            <p>Guess the diagnosis in 5 tries.</p>
-            <div id="home-streak-display" style="display:none;font-family:var(--serif-body),sans-serif;font-size:12px;font-weight:700;color:var(--neuro-blue-deep);background:rgba(107,79,148,.08);padding:5px 12px;border-radius:5px;"></div>
-            <div class="card-btn-group">
-              <a class="play-cta" href="diagnosely.html">Play</a>
-              <a class="play-cta secondary" href="archive.html">Archive</a>
-            </div>
-          </div>
+  <section class="hm-games" id="games">
+    <h2>Games</h2>
+    <div class="hm-grid">
+      <article class="hm-card hm-tall" data-demo="diagnosely">
+        <div class="hm-stage" aria-hidden="true"></div>
+        <div class="hm-info">
+          <h3>Diagnosely</h3>
+          <div class="hm-links"><a href="diagnosely.html" aria-label="Play Diagnosely">Play</a><a href="diagnosely.html#how-to-play" aria-label="How to play Diagnosely">How to Play</a></div>
         </div>
-
-        <div class="home-game-card" style="--game-accent:#2B72B8;--game-accent-deep:#153F66;--game-accent-tint:#CFE0F2;">
-          <a class="home-game-card-top" href="neuroanatomy.html">
-            <div class="game-card-icon-wrap">
-              <img src="map-brain-icon.png" alt="The Brainer" width="42" height="42" style="object-fit:contain;">
-            </div>
-            <span class="game-card-badge"></span>
-            <h3>The Brainer</h3>
-          </a>
-          <div class="home-game-card-bottom">
-            <p>Name regions and their function.</p>
-            <div class="card-btn-group">
-              <a class="play-cta" href="neuroanatomy.html">Play</a>
-            </div>
-          </div>
+      </article>
+      <article class="hm-card hm-wide" data-demo="synapse">
+        <div class="hm-stage" aria-hidden="true"></div>
+        <div class="hm-info">
+          <h3>The Synapse</h3>
+          <div class="hm-links"><a href="synapse.html" aria-label="Play The Synapse">Play</a><a href="synapse.html#how-to-play" aria-label="How to play The Synapse">How to Play</a></div>
         </div>
-
-        <div class="home-game-card" style="--game-accent:#7C4FB8;--game-accent-deep:#4A2570;--game-accent-tint:#DCC9F0;">
-          <a class="home-game-card-top" href="synapse.html">
-            <div class="game-card-icon-wrap">
-              <img src="synapse-icon.png" alt="The Synapse" width="42" height="42" style="object-fit:contain;">
-            </div>
-            <span class="game-card-badge"></span>
-            <h3>The Synapse</h3>
-          </a>
-          <div class="home-game-card-bottom">
-            <p>Connect Neuroscience Terms</p>
-            <div class="card-btn-group">
-              <a class="play-cta" href="synapse.html">Play</a>
-            </div>
-          </div>
+      </article>
+      <article class="hm-card hm-wide" data-demo="brainer">
+        <div class="hm-stage" aria-hidden="true"></div>
+        <div class="hm-info">
+          <h3>The Brainer</h3>
+          <div class="hm-links"><a href="neuroanatomy.html" aria-label="Play The Brainer">Play</a><a href="neuroanatomy.html#how-to-play" aria-label="How to play The Brainer">How to Play</a></div>
         </div>
-
-      </div>
+      </article>
     </div>
   </section>
-
-
-
-
-
-
- <!-- Join Us -->
-<div class="wrap" style="margin-top:48px;">
-  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--rule);border-radius:3px;padding:26px 28px;">
-    <div>
-      <h3 style="font-family:'Crete Round',serif !important;font-weight:700;font-size:22px;margin:0 0 6px;color:var(--ink);">Help build Neurole</h3>
-      <p style="color:var(--ink-soft);font-size:14px;margin:0;max-width:460px;line-height:1.6;">Neurole is supported by our volunteers. Help create cases, design, or build the game.</p>
-    </div>
-    <a class="btn" href="volunteer.html" style="border-radius:4px;flex-shrink:0;padding:12px 26px;">Join Us</a>
-  </div>
-</div>
-
-
 </main>
 
-<footer id="footer-contact">
-  <div class="wrap">
-    <!-- About + columns -->
-    <div class="footer-grid">
-      <div class="footer-about">
-        <p style="font-family:var(--serif-body),sans-serif;font-size:20px;font-weight:700;margin:0 0 10px;color:var(--ink);">Neurole</p>
-        <p style="color:var(--ink-soft);font-size:14px;line-height:1.7;margin:0 0 14px;max-width:320px;">A free daily neuroscience game for students, clinicians, and anyone curious how the brain works.</p>
+<footer class="hm-foot" id="footer-contact">
+  <div class="hm-dots" aria-hidden="true"></div>
+  <div class="hm-foot-in">
+    <div class="hm-cols">
+      <div>
+        <p class="hm-brand"><img src="/neurole-logo-black.png" alt="">Neurole</p>
+        <p class="d">Neurole makes medical science understandable to everyone through interactive learning, real-world cases, and games built by fellow players.</p>
+        <div class="hm-soc">
+          <a id="social-instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFC94D"/><stop offset=".4" stop-color="#F1495B"/><stop offset=".7" stop-color="#B934B0"/><stop offset="1" stop-color="#5B51D8"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ig)"/><g fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="4.2"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg></a>
+          <a id="social-youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x=".5" y="4" width="23" height="16" rx="4.5" fill="#F00"/><path d="M9.8 8.6l6 3.4-6 3.4z" fill="#fff"/></svg></a>
+          <a id="social-email" href="#" aria-label="Email us"><svg viewBox="0 0 24 24"><path d="M2 6.5V19h4V10z" fill="#4285F4"/><path d="M22 6.5V19h-4V10z" fill="#34A853"/><path d="M18 5.6V10.4l4-3V6.6C22 4.6 19.8 3.9 18 5.6z" fill="#FBBC04"/><path d="M6 5.6V10.4L2 7.4V6.6C2 4.6 4.2 3.9 6 5.6z" fill="#C5221F"/><path d="M6 5.6l6 4.6 6-4.6v4.8l-6 4.6-6-4.6z" fill="#EA4335"/></svg></a>
+        </div>
       </div>
-
-      <div class="footer-col">
-        <p class="footer-col-title">Games</p>
-        <a href="diagnosely.html" style="display:flex;align-items:center;gap:6px;"><img src="daily-case-icon.png" alt="" width="14" height="15" style="object-fit:contain;">Diagnosely</a>
-        <a href="neuroanatomy.html" style="display:flex;align-items:center;gap:6px;"><img src="map-brain-icon.png" alt="" width="14" height="14" style="object-fit:contain;">The Brainer</a>
-        <a href="synapse.html" style="display:flex;align-items:center;gap:6px;"><img src="synapse-icon.png" alt="" width="14" height="14" style="object-fit:contain;">The Synapse</a>
-        <a href="archive.html">Case Archive</a>
-      </div>
-
-      <div class="footer-col">
-        <p class="footer-col-title">Get Involved</p>
-        <a href="volunteer.html">Join Us</a>
-        <a href="volunteer.html#create-a-case">Create a Case</a>
-        <a href="mailto:neurolegames@gmail.com">Contact Us</a>
-      </div>
-
-      <div class="footer-col">
-        <p class="footer-col-title">Learn More</p>
-        <a href="about.html">About Neurole</a>
-        <a href="volunteer.html">Volunteer</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-      </div>
+      <div><h2>Games</h2><ul>
+        <li><a href="diagnosely.html"><img src="/menu/menu-diagnosely.png" alt="">Diagnosely</a></li>
+        <li><a href="neuroanatomy.html"><img src="/menu/menu-brainer.png" alt="">The Brainer</a></li>
+        <li><a href="synapse.html"><img src="/menu/menu-synapse.png" alt="">The Synapse</a></li>
+        <li><a href="archive.html">Case Archive</a></li></ul></div>
+      <div><h2>Get Involved</h2><ul>
+        <li><a href="volunteer.html">Join Us</a></li>
+        <li><a href="volunteer.html#create-a-case">Create a Case</a></li>
+        <li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div><h2>More</h2><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li></ul></div>
     </div>
-
-    <!-- Footer nav links -->
-    <div class="social-row">
-      <a href="#" id="social-instagram" aria-label="Instagram" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="#" id="social-email" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      </a>
-      <a href="#" id="social-youtube" aria-label="YouTube" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
-      </a>
-    </div>
-    <p class="footer-fine">© 2026 Neurole. Games about your brain. · <a href="privacy.html" style="color:inherit;">Privacy</a> · <a href="terms.html" style="color:inherit;">Terms</a></p>
+    <p class="hm-fine">© 2026 Neurole. Games about your brain. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
   </div>
 </footer>
 
@@ -556,140 +383,215 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="games-data.js?v=125"></script>
 <script src="script.js?v=148"></script>
 <script>
-  // Neurotransmitters move constantly, driven by elapsed time (not scroll).
-  // A fixed set of dots/icons is created once; each has a "phase" offset that
-  // continuously advances, wrapping around, for an always-flowing effect.
-  (function(){
-    const gap = document.getElementById('synapse-gap');
-    if(!gap) return;
-    const colors = ['#F2707D','#9B7FD4','#5FC79E','#F5B94C','#5FA8E8','#F088B6'];
-    const icons = ['daily-case-icon.png','map-brain-icon.png','synapse-icon.png'];
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const particles = [];
-    const COUNT = 9;
-    const gameLinks = ['diagnosely.html', 'neuroanatomy.html', 'synapse.html'];
-    for(let i = 0; i < COUNT; i++){
-      const isIcon = i % 3 === 2; // every third particle is a game icon
-      const el = document.createElement('span');
-      el.className = 'neurotransmitter' + (isIcon ? ' is-icon' : '');
-      el.style.top = (34 + (i * 41) % 34) + '%';
-      el.style.cursor = 'pointer';
-      let targetLink;
-      if(isIcon){
-        const iconIdx = Math.floor(i / 3) % icons.length;
-        const img = document.createElement('img');
-        img.src = icons[iconIdx];
-        img.alt = '';
-        el.appendChild(img);
-        targetLink = gameLinks[iconIdx];
-      } else {
-        el.style.background = colors[i % colors.length];
-        const size = 9 + (i % 4) * 3;
-        el.style.width = size + 'px';
-        el.style.height = size + 'px';
-        targetLink = gameLinks[i % gameLinks.length];
-      }
-      el.addEventListener('click', function(){ window.location.href = targetLink; });
-      gap.appendChild(el);
-      particles.push({ el: el, phase: i / COUNT });
-    }
-
-    function render(timeFrac){
-      particles.forEach(function(p){
-        let pos = (p.phase + timeFrac) % 1;
-        if(pos < 0) pos += 1;
-        p.el.style.left = (pos * 100) + '%';
-        // Fade in/out near the two ends so particles don't pop abruptly
-        let opacity = 1;
-        if(pos < 0.08) opacity = pos / 0.08;
-        else if(pos > 0.92) opacity = (1 - pos) / 0.08;
-        p.el.style.opacity = String(Math.max(0, Math.min(1, opacity)));
-      });
-    }
-
-    if(reduceMotion){
-      render(0);
-    } else {
-      // Only animate while the hero is actually visible, to avoid wasted work
-      let visible = true;
-      if('IntersectionObserver' in window){
-        const io = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; });
-        io.observe(gap);
-      }
-      const CYCLE_MS = 9000; // time for a particle to cross the full gap
-      let startTime = null;
-      function loop(ts){
-        if(startTime === null) startTime = ts;
-        if(visible){
-          const timeFrac = ((ts - startTime) % CYCLE_MS) / CYCLE_MS;
-          render(timeFrac);
-        }
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
-    }
-  })();
-</script>
-<script>
-  document.getElementById('social-instagram').href = window.NEUROLE_CONFIG.SOCIAL.instagram;
-  document.getElementById('social-email').href = window.NEUROLE_CONFIG.SOCIAL.email;
-  document.getElementById('social-youtube').href = window.NEUROLE_CONFIG.SOCIAL.youtube;
-
-  // Show streak on homepage game card
-  try{
-    const keys = Object.keys(localStorage).filter(k => k.startsWith('neurole_daily_'));
-    if(keys.length > 0){
-      // Count consecutive days up to yesterday
-      let streak = 0;
-      const et = d => new Date(new Date(d).toLocaleString('en-US',{timeZone:'America/New_York'}));
-      const today = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
-      for(let i=0;i<60;i++){
-        const d = new Date(today); d.setDate(d.getDate()-i);
-        const key = 'neurole_daily_' + d.toLocaleDateString('en-CA',{timeZone:'America/New_York'});
-        const saved = localStorage.getItem(key);
-        if(saved && JSON.parse(saved).won){ streak++; } else if(i>0){ break; }
-      }
-      if(streak > 0){
-        const el = document.getElementById('home-streak-display');
-        if(el){ el.style.display='flex'; el.textContent = streak + '-day streak'; }
-      }
-    }
-  }catch(e){}
-
-  // Email reminder form
-  const rf = document.getElementById('reminder-form');
-  if(rf){
-    rf.addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = rf.querySelector('button');
-      btn.textContent = 'Saving…'; btn.disabled = true;
-      try{
-        const res = await fetch(rf.action, {method:'POST',body:new FormData(rf),headers:{Accept:'application/json'}});
-        if(res.ok){
-          rf.style.display = 'none';
-          document.getElementById('reminder-success').style.display = 'block';
-        } else { btn.textContent = 'Remind me →'; btn.disabled = false; }
-      }catch(e){ btn.textContent = 'Remind me →'; btn.disabled = false; }
-    });
-  }
-</script>
-
-<script>
+/* ---- Pinned header height, and pink overscroll below the footer ---- */
 (function(){
-  var f=document.getElementById('sub-form');
-  if(!f)return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var btn=f.querySelector('.sub-submit');
-    btn.textContent='Subscribing…';btn.disabled=true;
-    fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
-    .then(function(r){
-      if(r.ok){f.style.display='none';document.getElementById('sub-success-msg').style.display='block';}
-      else{btn.textContent='Continue';btn.disabled=false;}
-    }).catch(function(){btn.textContent='Continue';btn.disabled=false;});
+  const top = document.querySelector('.hm-top'), root = document.documentElement;
+  const size = () => root.style.setProperty('--hm-top', top.offsetHeight + 'px');
+  const end = () => root.classList.toggle('hm-at-end', scrollY > 50 && scrollY + innerHeight >= document.body.scrollHeight - 40);
+  size(); addEventListener('resize', size); addEventListener('scroll', end, {passive:true});
+})();
+
+/* ---- Neurotransmitters flowing through the word "neurole" ----
+   PATH holds evenly timed points along the pen strokes: x, y, radius, ...
+   INSIDE marks which of those points lie inside a letter.
+   Outside a letter a point is a loose dot; inside, it hides within the stroke. */
+(function(){
+  const PATH = [144.2,293.7,2.5,144.7,293.6,2.9,145.3,293.5,3.5,146.0,293.3,4.0,146.8,293.2,4.4,147.7,293.0,4.6,148.6,292.8,4.8,149.5,292.6,4.9,150.4,292.5,5.0,151.3,292.3,5.0,152.2,292.1,5.0,153.2,292.0,5.0,154.1,291.8,5.0,155.0,291.7,5.0,156.0,291.5,5.1,156.9,291.4,5.2,157.8,291.2,5.5,158.9,291.1,6.0,160.1,290.9,6.9,161.4,290.7,8.2,163.0,290.4,9.6,164.8,290.1,10.6,166.6,289.8,10.9,168.5,289.5,11.0,170.4,289.2,11.0,172.2,288.8,11.0,174.1,288.5,11.0,176.0,288.1,11.0,177.8,287.7,11.0,179.7,287.3,11.0,181.5,286.8,11.0,183.4,286.4,11.0,185.2,286.0,11.0,187.1,285.5,11.0,188.9,285.1,11.1,190.8,284.6,11.3,192.8,284.0,12.0,194.9,283.5,12.8,197.1,282.9,13.3,199.4,282.2,13.5,201.6,281.6,13.5,203.9,280.9,13.5,206.1,280.3,13.5,208.3,279.6,13.5,210.6,278.9,13.5,212.8,278.2,13.5,215.0,277.5,13.5,217.2,276.7,13.5,219.4,276.0,13.5,221.6,275.1,13.5,223.7,274.3,13.5,225.9,273.4,13.5,228.1,272.6,13.5,230.2,271.7,13.6,232.4,270.7,13.8,234.7,269.8,14.2,237.0,268.8,14.6,239.3,267.8,14.7,241.7,266.8,14.7,244.0,265.8,14.7,246.4,264.9,14.7,248.7,263.9,14.7,251.1,263.0,14.7,253.5,262.1,14.7,255.9,261.2,14.7,258.3,260.4,14.7,260.7,259.6,14.7,263.1,258.8,14.7,265.5,258.0,14.7,268.0,257.3,14.7,270.4,256.5,14.7,272.9,255.8,14.7,275.3,255.1,14.7,277.8,254.3,14.7,280.2,253.6,14.7,282.7,252.8,14.7,285.1,252.1,14.7,287.5,251.3,14.7,289.9,250.5,14.7,292.3,249.6,14.7,294.6,248.7,14.7,297.0,247.8,14.7,299.3,246.8,14.7,301.6,245.7,14.7,303.8,244.6,14.7,306.0,243.3,14.7,308.2,242.0,14.7,310.4,240.6,14.7,312.5,239.1,14.7,314.7,237.7,14.6,316.8,236.3,14.3,318.9,234.9,14.1,320.9,233.5,14.0,323.0,232.2,14.0,325.1,231.0,14.0,327.2,229.8,14.0,329.4,228.8,14.0,331.7,227.8,14.0,334.1,227.0,14.0,336.7,226.3,14.0,339.7,225.7,13.9,342.8,225.3,13.0,345.8,224.8,11.1,348.3,224.3,9.1,350.1,223.2,8.1,351.1,221.4,7.9,351.4,218.8,8.1,351.4,215.7,8.3,351.3,212.5,8.4,351.1,209.2,8.4,350.9,206.0,8.5,350.8,202.7,8.6,350.6,199.4,8.8,350.5,196.2,9.0,350.4,192.9,9.2,350.3,189.6,9.3,350.2,186.4,9.4,350.1,183.1,9.5,350.0,179.8,9.6,350.0,176.6,9.7,350.0,173.3,9.7,350.0,170.0,9.7,350.0,166.8,9.8,350.0,163.5,9.8,350.1,160.2,9.9,350.3,157.0,10.0,350.5,153.7,10.2,350.7,150.4,10.5,351.0,147.2,10.7,351.2,143.9,10.8,351.3,140.6,10.8,351.1,137.4,10.7,350.8,134.1,10.3,350.3,130.9,9.7,349.9,127.7,9.3,349.7,124.8,9.0,349.6,123.4,8.9,349.8,124.6,9.0,350.4,127.3,8.9,351.7,130.1,8.3,354.0,132.2,7.5,356.8,133.1,6.4,359.7,132.7,5.3,362.4,131.2,4.4,364.6,128.8,4.0,366.5,126.2,3.9,368.3,123.5,3.8,370.3,120.9,3.6,372.3,118.3,3.5,374.5,115.9,3.3,376.9,113.7,3.0,379.6,111.8,2.8,382.4,110.3,2.5,385.5,109.5,2.5,388.6,109.5,2.7,391.6,110.4,3.1,394.2,112.2,3.7,396.4,114.5,4.5,398.2,117.2,5.2,399.5,120.2,5.8,400.5,123.3,6.2,401.3,126.5,6.5,401.9,129.7,6.7,402.4,132.9,6.8,402.8,136.2,6.9,403.1,139.4,7.1,403.3,142.7,7.2,403.4,145.9,7.2,403.5,149.2,7.3,403.5,152.5,7.3,403.4,155.8,7.4,403.4,159.0,7.5,403.3,162.3,7.4,403.3,165.6,7.4,403.3,168.8,7.5,403.2,172.1,7.5,403.2,175.4,7.5,403.2,178.6,7.5,403.2,181.9,7.5,403.3,185.2,7.5,403.4,188.4,7.4,403.4,191.7,7.4,403.6,195.0,7.3,403.7,198.2,7.2,404.0,201.5,7.1,404.4,204.7,7.0,405.0,207.9,6.9,405.9,211.1,6.8,406.9,214.2,6.6,408.2,217.2,6.2,409.8,220.0,5.9,411.7,222.6,5.4,414.0,224.9,4.7,416.6,226.8,3.9,419.6,228.0,3.1,422.7,228.5,2.5,425.9,228.3,2.3,429.0,227.4,2.3,431.8,225.9,2.4,434.5,224.0,2.5,436.8,221.8,2.6,439.0,219.3,2.6,440.9,216.7,2.6,442.6,213.9,2.6,444.1,211.0,2.7,445.5,208.1,2.7,446.7,205.0,2.7,447.8,202.0,2.7,448.8,198.9,2.8,449.7,195.7,2.9,450.6,192.7,2.9,451.4,189.7,2.9,452.1,186.8,2.9,452.8,184.1,3.0,453.4,181.7,3.4,453.9,179.4,4.1,454.4,177.4,4.8,454.9,175.6,5.1,455.5,174.1,5.3,456.0,172.6,5.3,456.6,171.3,5.3,457.3,170.0,5.3,457.9,168.8,5.3,458.6,167.7,5.3,459.3,166.7,5.3,460.0,165.8,5.3,460.8,165.0,5.3,461.5,164.4,5.3,462.3,163.8,5.3,463.0,163.4,5.3,463.8,163.1,5.3,464.6,162.9,5.3,465.4,162.7,5.3,466.3,162.6,5.3,467.2,162.6,5.3,468.1,162.5,5.3,469.1,162.5,5.3,470.1,162.5,5.3,471.2,162.5,5.3,472.3,162.5,5.3,473.4,162.5,5.3,474.6,162.5,5.3,475.8,162.5,5.3,477.1,162.6,5.3,478.4,162.6,5.3,479.8,162.8,5.3,481.2,163.0,5.3,482.7,163.3,5.3,484.3,163.9,5.3,486.1,164.6,5.4,488.0,165.6,5.5,490.2,166.6,5.8,492.5,167.7,6.1,495.2,168.7,6.9,498.0,169.5,8.0,501.0,170.3,8.1,504.1,170.7,6.5,507.3,170.7,4.5,510.4,170.0,3.2,513.3,168.7,2.9,515.9,166.8,3.1,518.2,164.5,3.4,520.3,162.0,3.8,522.0,159.3,4.3,523.4,156.3,4.6,524.4,153.2,4.9,525.0,150.1,5.1,525.2,146.8,5.3,525.0,143.6,5.3,524.2,140.5,5.1,522.7,137.7,4.8,520.5,135.5,4.4,517.8,134.1,4.3,514.7,133.9,4.4,511.8,134.8,4.8,509.3,136.7,5.5,507.2,139.1,6.4,505.4,141.9,7.1,504.0,144.8,7.7,502.8,147.9,8.1,501.9,151.0,8.5,501.1,154.2,8.8,500.5,157.4,9.1,500.2,160.6,9.2,500.0,163.9,9.2,499.9,167.1,9.4,499.8,170.4,9.8,499.9,173.7,10.0,500.0,176.9,9.9,500.4,180.2,9.8,501.1,183.4,9.7,501.8,186.5,9.5,502.8,189.7,9.3,503.9,192.7,9.1,505.2,195.7,8.7,506.6,198.7,8.3,508.3,201.5,7.7,510.2,204.1,6.9,512.4,206.5,5.9,514.9,208.5,5.0,517.7,210.0,4.0,520.8,210.9,3.3,523.9,210.9,2.9,527.0,209.9,2.8,529.7,208.3,3.1,532.1,206.2,3.4,534.2,203.7,3.6,536.2,201.1,3.7,538.0,198.4,3.7,539.8,195.6,3.6,541.6,192.9,3.6,543.3,190.1,3.5,545.1,187.4,3.5,546.8,184.6,3.4,548.4,181.8,3.4,550.1,179.0,3.4,551.8,176.3,3.3,553.4,173.6,3.2,555.0,171.2,3.2,556.7,168.9,3.3,558.3,166.9,3.6,560.0,165.1,4.2,561.5,163.5,4.9,562.9,162.1,5.4,564.1,160.7,5.7,565.2,159.5,5.8,566.1,158.2,5.8,566.9,157.1,5.8,567.6,155.9,5.8,568.2,154.8,5.8,568.8,153.7,5.8,569.2,152.6,5.8,569.7,151.5,5.8,570.1,150.4,5.8,570.4,149.4,5.8,570.8,148.3,5.7,571.1,147.3,5.7,571.5,146.3,5.6,571.8,145.3,5.5,572.1,144.4,5.4,572.4,143.4,5.3,572.8,142.5,5.3,573.1,141.6,5.2,573.4,140.8,5.2,573.8,139.9,5.2,574.2,139.1,5.2,574.6,138.2,5.2,575.0,137.4,5.2,575.5,136.7,5.2,575.9,135.9,5.2,576.4,135.2,5.2,577.0,134.5,5.2,577.6,133.7,5.2,578.2,133.0,5.2,578.8,132.3,5.2,579.5,131.6,5.2,580.2,131.0,5.2,581.0,130.3,5.2,581.7,129.6,5.2,582.5,129.0,5.2,583.3,128.4,5.2,584.1,127.9,5.2,585.0,127.4,5.2,585.8,126.9,5.2,586.7,126.5,5.2,587.5,126.2,5.2,588.4,125.8,5.2,589.4,125.6,5.2,590.3,125.3,5.2,591.3,125.1,5.2,592.4,124.9,5.2,593.5,124.8,5.2,594.6,124.6,5.2,595.8,124.5,5.2,597.1,124.4,5.2,598.4,124.3,5.2,599.7,124.3,5.2,601.1,124.3,5.2,602.5,124.6,5.2,603.8,125.3,5.1,605.1,126.6,4.9,606.1,128.5,4.9,606.7,131.0,5.7,606.8,133.8,7.2,606.7,136.8,8.0,606.7,139.9,8.2,606.7,143.2,8.3,606.7,146.4,8.3,606.7,149.7,8.3,606.8,152.9,8.3,606.9,156.2,8.2,607.0,159.5,8.1,607.2,162.7,8.0,607.4,166.0,7.9,607.6,169.3,7.9,607.9,172.5,7.9,608.2,175.8,7.8,608.6,179.0,7.8,609.2,182.2,7.7,609.9,185.4,7.6,610.9,188.5,7.4,612.2,191.5,7.0,614.0,194.1,6.3,616.4,196.2,5.3,619.2,197.4,4.3,622.2,197.4,3.5,625.1,196.3,3.3,627.6,194.3,3.5,629.6,191.8,3.9,631.3,189.0,4.1,632.7,186.1,4.2,634.0,183.1,4.2,635.2,180.0,4.2,636.3,176.9,4.2,637.3,173.9,4.2,638.4,170.8,4.2,639.5,167.7,4.2,640.7,164.7,4.3,642.3,161.8,4.7,644.0,159.1,5.7,645.6,156.3,6.6,646.6,153.3,6.6,647.4,150.3,6.3,648.8,147.7,7.0,650.7,145.1,8.1,652.1,142.3,8.7,653.0,139.2,8.5,653.6,136.2,7.5,654.0,134.5,6.4,653.8,135.3,7.0,653.3,137.9,8.2,652.8,141.1,8.9,652.4,144.3,9.4,652.1,147.6,9.8,651.9,150.8,10.0,652.1,154.1,10.0,652.5,157.3,9.6,653.1,160.5,8.7,653.6,163.7,8.1,653.9,167.0,7.9,654.0,170.3,7.8,654.1,173.5,7.8,654.3,176.8,7.8,654.5,180.0,7.8,654.6,183.3,7.8,654.8,186.6,7.8,655.0,189.8,7.7,655.2,193.1,7.6,655.5,196.4,7.5,655.9,199.6,7.4,656.3,202.8,7.3,656.8,206.1,7.2,657.4,209.3,6.9,658.3,212.4,6.6,659.7,215.3,6.0,661.8,217.5,5.5,664.5,218.7,4.9,667.3,218.3,4.4,669.7,216.5,4.2,671.4,213.9,4.2,672.6,210.9,4.3,673.5,207.7,4.4,674.3,204.6,4.4,675.1,201.4,4.4,675.9,198.2,4.5,676.6,195.0,4.5,677.3,191.9,4.4,678.1,188.7,4.4,678.8,185.5,4.3,679.5,182.3,4.3,680.2,179.2,4.2,681.0,176.1,4.2,681.7,173.1,4.0,682.4,170.2,3.7,683.0,167.4,3.5,683.5,164.6,3.8,684.0,162.0,4.5,684.3,160.0,5.1,684.7,158.6,5.4,685.1,157.7,5.5,685.6,157.3,5.5,686.1,157.2,5.5,686.7,157.3,5.5,687.3,157.6,5.5,687.9,158.0,5.5,688.6,158.5,5.5,689.3,159.1,5.5,690.1,159.7,5.5,690.8,160.4,5.5,691.6,161.1,5.5,692.4,161.8,5.5,693.2,162.5,5.5,694.0,163.3,5.5,694.9,164.1,5.6,695.7,164.9,5.6,696.6,165.8,5.7,697.5,166.7,5.7,698.3,167.5,5.7,699.2,168.4,5.8,700.1,169.3,5.8,700.9,170.2,5.8,701.7,171.0,5.8,702.5,171.9,5.8,703.3,172.7,5.8,704.1,173.5,5.8,704.8,174.3,5.8,705.5,175.1,5.8,706.2,175.9,5.8,706.9,176.7,5.8,707.5,177.5,5.8,708.1,178.4,5.8,708.8,179.2,5.8,709.4,180.1,5.8,710.0,180.9,5.8,710.6,181.8,5.8,711.2,182.7,5.7,711.8,183.5,5.7,712.4,184.4,5.7,713.0,185.3,5.7,713.7,186.2,5.6,714.4,187.1,5.6,715.1,188.0,5.6,715.8,188.9,5.6,716.7,189.8,5.6,717.6,190.8,5.6,718.7,191.7,5.6,719.9,192.6,5.6,721.4,193.6,5.5,723.2,194.6,5.3,725.2,195.4,4.8,726.9,195.6,4.3,728.0,194.7,4.3,728.6,192.6,4.5,728.9,189.7,4.6,729.2,186.6,4.6,729.5,183.4,4.7,729.8,180.1,4.8,730.0,176.9,4.9,730.3,173.6,5.0,730.6,170.4,5.1,730.8,167.1,5.1,731.0,163.8,5.1,731.1,160.6,5.2,731.2,157.3,5.3,731.3,154.0,5.4,731.4,150.8,5.5,731.5,147.5,5.5,731.5,144.2,5.5,731.5,141.0,5.6,731.5,137.7,5.7,731.5,134.4,5.7,731.5,131.2,5.7,731.5,127.9,5.8,731.5,124.6,5.7,731.5,121.4,5.7,731.9,118.3,5.5,733.2,116.0,4.8,735.8,115.0,3.9,738.9,114.9,3.1,742.2,115.1,2.6,745.4,115.5,2.4,748.7,115.8,2.3,751.9,116.3,2.5,755.1,116.9,3.3,758.2,117.7,4.4,760.7,119.0,5.7,762.0,121.3,7.7,762.2,124.3,9.1,762.0,127.5,9.5,761.7,130.8,9.5,761.4,134.1,9.6,761.2,137.3,9.6,761.0,140.6,9.7,760.8,143.8,9.6,760.6,147.1,9.6,760.5,150.4,9.6,760.5,153.6,9.5,760.6,156.9,9.5,760.6,160.2,9.4,760.7,163.4,9.4,760.7,166.7,9.3,760.8,170.0,9.3,760.9,173.3,9.3,761.1,176.5,9.2,761.5,179.8,9.1,761.9,183.0,9.0,762.4,186.2,8.8,763.1,189.4,8.6,763.9,192.6,8.3,764.9,195.7,7.9,766.1,198.7,7.5,767.6,201.6,6.9,769.5,204.2,6.0,771.8,206.4,4.9,774.6,207.8,3.7,777.6,208.1,3.0,780.6,207.2,2.9,783.3,205.6,3.2,785.6,203.3,3.5,787.6,200.7,3.7,789.4,198.0,3.8,791.0,195.2,3.9,792.5,192.2,4.0,793.8,189.3,4.0,795.1,186.2,4.1,796.3,183.2,4.1,797.4,180.1,4.1,798.4,177.0,4.2,799.3,173.9,4.3,800.2,170.7,4.3,801.1,167.6,4.3,802.0,164.4,4.3,802.8,161.3,4.3,803.6,158.1,4.3,804.4,155.0,4.2,805.2,151.9,4.2,805.9,148.9,4.1,806.7,146.0,4.0,807.5,143.3,4.0,808.4,140.9,4.1,809.4,138.7,4.3,810.5,136.8,4.6,811.5,135.1,4.9,812.5,133.6,5.0,813.4,132.2,5.0,814.3,131.0,5.0,815.1,129.9,5.0,815.9,128.8,5.0,816.7,127.8,5.0,817.5,126.8,5.0,818.2,125.8,5.0,819.0,124.9,5.1,819.7,124.0,5.2,820.5,123.1,5.4,821.2,122.3,5.7,822.1,121.4,6.1,822.9,120.5,6.5,823.9,119.5,6.9,824.9,118.6,7.2,825.9,117.8,7.3,826.9,117.1,7.4,828.0,116.4,7.4,829.1,115.8,7.4,830.1,115.4,7.4,831.2,115.1,7.4,832.4,114.8,7.4,833.5,114.7,7.4,834.7,114.7,7.4,835.9,114.7,7.4,837.2,114.7,7.4,838.5,114.8,7.4,839.9,114.9,7.3,841.2,115.0,7.2,842.6,115.2,7.0,843.9,115.3,6.8,845.2,115.5,6.7,846.5,115.7,6.6,847.8,115.9,6.5,849.2,116.2,6.5,850.5,116.5,6.5,851.8,116.9,6.5,853.2,117.4,6.5,854.7,118.2,6.4,856.2,119.3,6.2,857.7,120.8,5.7,859.1,122.7,5.0,860.1,125.0,4.4,860.4,127.6,4.7,859.8,130.3,5.6,858.7,133.1,6.3,857.5,136.0,6.8,856.4,139.0,7.2,855.4,142.1,7.5,854.7,145.3,7.7,854.1,148.5,7.9,853.6,151.7,8.0,853.2,155.0,8.1,853.1,158.3,8.2,853.0,161.5,8.2,853.1,164.8,8.2,853.4,168.0,8.2,854.1,171.2,8.0,855.0,174.3,7.7,856.4,177.2,7.1,858.2,179.9,6.4,860.4,182.3,5.4,863.0,184.1,4.3,866.0,185.3,3.3,869.1,185.6,2.7,872.1,184.8,2.6,874.7,183.1,3.0,877.0,180.8,3.5,878.8,178.1,3.8,880.1,175.2,4.1,881.2,172.1,4.3,882.0,168.9,4.4,882.5,165.7,4.5,882.9,162.5,4.5,883.0,159.2,4.6,882.8,155.9,4.7,882.4,152.7,4.7,881.8,149.5,4.7,881.1,146.3,4.9,880.5,143.1,5.4,879.8,139.9,6.1,878.8,137.1,6.4,878.0,135.3,6.4,878.7,135.4,6.3,880.9,136.6,6.1,883.9,137.6,5.3,887.0,138.3,4.4,890.3,138.9,3.7,893.5,139.4,3.3,896.7,139.6,2.9,900.0,139.6,2.7,903.2,139.3,2.6,906.4,138.7,2.5,909.4,138.0,2.4,912.3,137.2,2.5,915.1,136.3,2.8,917.7,135.4,3.5,920.1,134.6,4.6,922.3,133.8,6.1,924.5,133.0,7.7,926.6,132.2,8.7,928.7,131.5,9.0,930.7,130.9,9.0,932.7,130.3,9.0,934.7,129.8,9.0,936.8,129.2,9.0,939.0,128.7,9.0,941.3,128.1,9.0,943.7,127.5,8.9,946.2,126.9,8.7,948.8,126.3,8.5,951.3,125.8,8.3,953.8,125.4,8.2,956.2,125.4,8.1,958.2,126.2,8.4,959.8,128.2,8.7,961.5,130.7,8.5,963.7,132.9,7.9,966.4,134.1,6.9,969.2,134.0,5.6,971.7,132.4,4.3,973.7,129.9,3.6,975.4,127.1,3.5,976.8,124.2,3.6,978.1,121.2,3.6,979.4,118.2,3.7,980.7,115.2,3.8,981.9,112.2,3.9,983.1,109.1,4.0,984.2,106.0,4.1,985.2,102.9,4.1,986.2,99.8,4.1,987.2,96.7,4.2,988.2,93.6,4.3,989.1,90.4,4.5,989.8,87.2,4.6,990.5,84.0,4.8,991.1,80.8,4.9,991.5,77.6,5.1,991.8,74.3,5.2,992.0,71.1,5.3,992.0,67.8,5.3,992.0,64.5,5.4,991.6,61.3,5.4,991.0,58.1,5.4,990.1,55.0,5.4,988.7,52.1,5.3,986.9,49.4,5.0,984.5,47.3,4.5,981.7,45.9,4.1,978.7,45.6,4.0,975.7,46.4,4.2,973.0,48.1,4.8,970.7,50.3,5.5,968.7,52.9,6.1,967.1,55.7,6.7,965.7,58.7,7.1,964.5,61.7,7.5,963.5,64.8,7.8,962.5,67.9,8.0,961.7,71.1,8.2,960.9,74.3,8.4,960.3,77.5,8.5,959.8,80.7,8.6,959.3,83.9,8.8,958.9,87.2,8.9,958.7,90.4,9.0,958.5,93.7,9.0,958.4,97.0,9.2,958.3,100.2,9.2,958.2,103.5,9.2,958.2,106.8,9.2,958.3,110.0,9.2,958.4,113.3,9.3,958.7,116.6,9.4,959.0,119.8,9.3,959.3,123.1,9.3,959.8,126.3,9.2,960.4,129.5,9.3,961.2,132.7,9.5,962.0,135.8,9.7,962.6,139.0,9.6,963.0,142.3,9.2,963.5,145.5,8.7,964.2,148.7,8.5,965.0,151.9,8.3,965.9,155.0,8.0,967.0,158.1,7.8,968.1,161.2,7.5,969.3,164.2,7.3,970.7,167.2,7.0,972.2,170.1,6.6,973.8,172.9,6.2,975.8,175.5,5.6,978.0,177.8,4.9,980.6,179.7,4.1,983.6,180.8,3.4,986.7,181.2,2.9,989.8,180.6,2.8,992.6,179.2,2.9,995.2,177.2,3.1,997.4,174.8,3.3,999.2,172.1,3.5,1000.9,169.3,3.6,1002.3,166.4,3.8,1003.7,163.4,3.9,1004.9,160.4,3.9,1006.1,157.3,3.9,1007.2,154.2,3.9,1008.2,151.2,3.8,1009.2,148.1,3.8,1010.2,145.0,3.7,1011.2,142.0,3.5,1012.1,139.0,3.4,1013.0,136.2,3.2,1014.0,133.7,3.1,1015.0,131.4,3.4,1016.0,129.4,4.2,1017.1,127.5,5.0,1018.1,125.9,5.5,1019.0,124.4,5.7,1019.8,122.9,5.8,1020.5,121.6,5.8,1021.2,120.2,5.8,1021.8,118.9,5.8,1022.4,117.6,5.8,1022.9,116.4,5.8,1023.5,115.1,5.9,1024.0,113.8,6.1,1024.5,112.4,6.4,1025.0,111.0,6.8,1025.6,109.6,7.3,1026.2,108.2,7.7,1026.9,106.7,8.0,1027.6,105.4,8.1,1028.3,104.2,8.2,1029.0,103.1,8.2,1029.7,102.3,8.2,1030.5,101.6,8.2,1031.4,101.1,8.2,1032.3,100.8,8.2,1033.4,100.7,8.2,1034.5,100.7,8.2,1035.7,100.9,8.2,1037.0,101.1,8.1,1038.4,101.5,8.0,1039.7,101.9,7.6,1041.1,102.3,7.2,1042.4,102.8,6.7,1043.6,103.2,6.3,1044.7,103.7,5.9,1045.9,104.2,5.8,1046.9,104.7,5.7,1048.0,105.3,5.6,1049.0,106.0,5.6,1050.0,106.7,5.6,1051.0,107.5,5.6,1051.9,108.5,5.6,1052.7,109.7,5.6,1053.6,111.3,5.6,1054.4,113.1,5.6,1055.3,115.2,5.7,1056.2,117.5,5.8,1057.5,119.8,6.1,1059.1,121.8,6.6,1061.3,123.5,7.8,1064.0,124.8,8.3,1067.0,125.6,7.0,1070.1,125.8,4.9,1073.3,125.3,3.4,1076.2,124.1,2.8,1078.9,122.3,2.9,1081.3,120.1,3.3,1083.4,117.7,3.8,1085.2,115.0,4.2,1086.7,112.1,4.6,1087.7,109.0,4.9,1088.5,105.8,5.0,1088.8,102.6,5.2,1088.6,99.4,5.3,1087.9,96.2,5.2,1086.5,93.4,4.8,1084.5,91.0,4.5,1081.8,89.4,4.3,1078.8,89.0,4.4,1075.9,89.7,4.7,1073.2,91.5,5.4,1071.0,93.8,6.2,1069.2,96.5,7.0,1067.7,99.4,7.6,1066.5,102.4,8.1,1065.5,105.5,8.5,1064.6,108.7,8.9,1064.0,111.9,9.2,1063.6,115.1,9.3,1063.4,118.4,9.3,1063.4,121.7,9.5,1063.4,124.9,9.8,1063.5,128.2,10.0,1063.6,131.5,9.8,1063.9,134.7,9.8,1064.4,137.9,9.7,1065.2,141.1,9.5,1066.1,144.2,9.3,1067.2,147.3,9.1,1068.4,150.3,8.8,1069.8,153.3,8.5,1071.4,156.1,7.9,1073.3,158.8,7.0,1075.4,161.2,6.1,1077.9,163.3,5.2,1080.6,164.9,4.2,1083.7,165.9,3.3,1086.8,166.0,2.8,1089.9,165.3,2.8,1092.7,163.8,3.0,1095.2,161.7,3.3,1097.4,159.3,3.6,1099.3,156.7,3.7,1101.2,154.0,3.7,1103.0,151.3,3.6,1104.7,148.5,3.5,1106.5,145.8,3.5,1108.2,143.0,3.5,1109.9,140.2,3.4,1111.6,137.4,3.4,1113.3,134.7,3.4,1115.0,132.0,3.3,1116.6,129.3,3.2,1118.1,126.8,3.1,1119.6,124.6,3.2,1121.2,122.6,3.6,1122.7,120.9,4.4,1124.1,119.4,5.3,1125.4,118.0,5.8,1126.6,116.7,6.1,1127.7,115.4,6.2,1128.7,114.2,6.2,1129.6,113.0,6.2,1130.4,111.9,6.2,1131.2,110.7,6.2,1132.0,109.5,6.2,1132.7,108.4,6.2,1133.4,107.2,6.3,1134.1,106.1,6.3,1134.8,105.0,6.5,1135.4,103.8,6.6,1136.2,102.7,6.9,1136.9,101.5,7.0,1137.6,100.4,7.2,1138.4,99.3,7.3,1139.2,98.3,7.3,1140.0,97.3,7.3,1140.8,96.5,7.3,1141.6,95.7,7.3,1142.4,95.0,7.3,1143.3,94.4,7.3,1144.2,93.9,7.3,1145.1,93.5,7.3,1146.1,93.2,7.3,1147.1,93.0,7.3,1148.1,92.8,7.3,1149.2,92.6,7.3,1150.3,92.5,7.3,1151.4,92.4,7.3,1152.6,92.3,7.3,1153.8,92.1,7.3,1155.0,92.0,7.3,1156.3,91.9,7.3,1157.5,91.8,7.3,1158.8,91.8,7.4,1160.2,91.7,7.5,1161.6,91.6,7.8,1163.1,91.5,8.2,1164.7,91.4,8.7,1166.3,91.3,9.1,1168.0,91.3,9.3,1169.8,91.2,9.4,1171.5,91.2,9.4,1173.2,91.1,9.4,1174.9,91.1,9.4,1176.6,91.0,9.4,1178.3,91.0,9.4,1179.9,91.1,9.4,1181.5,91.1,9.4,1183.1,91.2,9.4,1184.7,91.4,9.4,1186.3,91.7,9.4,1187.8,92.0,9.4,1189.4,92.4,9.4,1191.0,92.8,9.5,1192.6,93.3,9.6,1194.2,93.8,10.0,1195.9,94.5,10.5,1197.7,95.2,11.1,1199.6,95.9,11.4,1201.5,96.7,11.5,1203.3,97.4,11.5,1205.2,98.2,11.5,1207.1,98.9,11.5,1209.0,99.6,11.5,1210.8,100.3,11.5,1212.7,101.0,11.5,1214.6,101.6,11.5,1216.4,102.3,11.5,1218.3,103.0,11.5,1220.2,103.7,11.5,1222.0,104.5,11.6,1223.9,105.2,11.7,1225.8,105.9,11.8,1227.7,106.7,11.9,1229.6,107.5,12.0,1231.5,108.3,12.0,1233.4,109.1,12.0,1235.3,109.9,12.0,1236.9,110.6,12.0,1238.1,111.1,12.0];
+  const INSIDE = '000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
+  const ENDS = [[351.2,224.0,7.0],[453.2,182.7,2.6],[495.0,169.0,5.7],[556.2,169.0,2.2],[607.0,129.0,3.4],[683.2,167.7,2.0],[728.2,197.7,2.8],[807.5,142.0,2.3],[861.2,126.0,3.4],[915.5,136.2,2.1],[957.5,124.0,7.5],[1013.5,134.0,2.0],[1058.7,122.7,5.5],[1119.7,124.0,2.0]];            // where each letter's stroke starts and stops: x, y, radius
+  const DOTS = 65, STEP = 16, MS_PER_DOT = 950;
+  const flow = document.getElementById('nt-flow'), melt = document.getElementById('nt-melt');
+  const SIZE = [1, .92, 1.06, .95, 1.03, .9, 1.08];   // slight extra variety on top of the sizes in PATH
+  const f = v => v.toFixed(1);
+  const circle = (x,y,r) => (r = Math.round(r*10)/10) < .3 ? '' : `M${f(x-r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2*r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2*r)} 0Z`;
+
+  // liquid bridge between a dot and the tip of a letter, so it melts in rather than overlapping
+  function bridge(x1,y1,r1,x2,y2,r2){
+    const dx = x2-x1, dy = y2-y1, d = Math.hypot(dx,dy), reach = 7 + Math.min(r1,r2)*.7;
+    if(d < 1 || d > r1+r2+reach) return '';
+    const s = Math.min(1, 1 - (d-r1-r2)/reach), a = Math.atan2(dy,dx), w = .35 + .75*s;
+    const p = (x,y,r,t) => [x+r*Math.cos(t), y+r*Math.sin(t)];
+    const A = p(x1,y1,r1,a-w), B = p(x2,y2,r2,a+Math.PI+w), C = p(x2,y2,r2,a+Math.PI-w), D = p(x1,y1,r1,a+w);
+    const mx = (x1+r1*Math.cos(a) + x2-r2*Math.cos(a))/2, my = (y1+r1*Math.sin(a) + y2-r2*Math.sin(a))/2;
+    const h = Math.min(r1,r2)*.75*Math.max(.12,s), nx = Math.sin(a)*h, ny = -Math.cos(a)*h;
+    return `M${f(A[0])} ${f(A[1])}Q${f(mx+nx)} ${f(my+ny)} ${f(B[0])} ${f(B[1])}L${f(C[0])} ${f(C[1])}Q${f(mx-nx)} ${f(my-ny)} ${f(D[0])} ${f(D[1])}Z`;
+  }
+  function draw(phase, lap){
+    let a = '', m = '';
+    for(let i = 0; i < DOTS; i++){
+      const t = (i+phase)*STEP, j = t|0, u = t-j, o = j*3;
+      const mix = k => PATH[o+k] + (PATH[o+k+3]-PATH[o+k])*u;
+      const x = mix(0), y = mix(1), k = +INSIDE[j] + (INSIDE[j+1]-INSIDE[j])*u;
+      const size = SIZE[(i + SIZE.length - lap % SIZE.length) % SIZE.length], r = mix(2)*(k ? Math.min(size, .95) : size);
+      a += circle(x, y, r);
+      if(k < 1) for(const e of ENDS) m += bridge(x, y, r, e[0], e[1], e[2]);
+    }
+    flow.setAttribute('d', a); melt.setAttribute('d', m);
+  }
+  draw(.5, 0);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let visible = true, clock = MS_PER_DOT/2, last = 0;
+  if('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[e.length-1].isIntersecting; }).observe(flow.ownerSVGElement);
+  requestAnimationFrame(function tick(now){
+    if(visible){ clock += Math.min(50, now-last); draw((clock % MS_PER_DOT)/MS_PER_DOT, Math.floor(clock/MS_PER_DOT)); }
+    last = now; requestAnimationFrame(tick);
   });
 })();
+
+/* ---- Game previews: rest on a card for 1.5 seconds and it plays a short demo ---- */
+(function(){
+  const HOVER_DELAY = 1500;
+  const CURSOR = '<div class="pv-cursor"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 2l14 9.2-6.3 1.2 3.4 6.3-2.7 1.4-3.3-6.4L3.6 18z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>';
+
+  /* tools handed to each demo; every wait stops the demo if the pointer has left */
+  function kit(stage, signal){
+    const $ = s => stage.querySelector(s), cur = $('.pv-cursor');
+    const wait = ms => new Promise((ok, no) => {
+      if(signal.aborted) return no(signal);
+      const t = setTimeout(ok, ms); signal.addEventListener('abort', () => { clearTimeout(t); no(signal); }, {once:true});
+    });
+    const tap = async el => {
+      const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+      cur.style.setProperty('--x', r.left-s.left+r.width*.62+'px'); cur.style.setProperty('--y', r.top-s.top+r.height*.55+'px');
+      cur.classList.add('on'); await wait(470);
+      cur.classList.add('tap'); await wait(110); cur.classList.remove('tap');
+    };
+    return {$, wait, tap, cur};
+  }
+
+  const demos = {
+    synapse: {
+      // blank tiles; each number is the group that tile belongs to
+      tiles: [2,0,1,3, 0,2,3,1, 1,3,0,2, 3,1,2,0],
+      html(){
+        return '<div class="pv syn"><div class="syn-board">' + this.tiles.map((g,i) => `<div class="syn-w" data-g="${g}" style="--c:${i%4};--r:${i>>2}"></div>`).join('') + '</div></div>' + CURSOR;
+      },
+      async play({$, wait, tap, cur}){
+        const colors = ['#A7D8A0','#F0E17E','#E8A499','#C9B3E8'], all = [...$('.syn-board').children];
+        const at = el => [+el.style.getPropertyValue('--r'), +el.style.getPropertyValue('--c')];
+        const put = (el, [a,b]) => { el.style.setProperty('--r',a); el.style.setProperty('--c',b); };
+        for(let r = 0; r < 4; r++){
+          const els = all.filter(e => +e.dataset.g === r).sort((a,b) => at(a)[0]-at(b)[0] || at(a)[1]-at(b)[1]);
+          if(r < 3) for(const el of els){ await tap(el); el.classList.add('on'); }
+          await wait(200); cur.classList.remove('on');
+          for(const el of els){ el.classList.add('hop'); await wait(80); }
+          await wait(220);
+          // slide the group up into its own row, swapping with whatever was there
+          const free = [0,1,2,3].filter(c => !els.some(e => at(e)[0] === r && at(e)[1] === c));
+          els.filter(e => at(e)[0] !== r).forEach((e,i) => { const to = [r,free[i]], old = at(e); put(all.find(x => at(x).join() === to.join()), old); put(e, to); });
+          els.forEach(e => { e.style.background = colors[r]; });
+          await wait(600);
+        }
+        await wait(1400);
+      }
+    },
+
+    brainer: {
+      rounds: [{part:'cerebellum', ok:1}, {part:'occipital', ok:3}, {part:'frontal', ok:0}],
+      html(){
+        return `<div class="pv br"><div class="br-pic"><svg viewBox="14 8 212 186">
+            <path d="M112 148C122 146 132 144 140 144C140 152 143 158 147 163C148 172 150 181 152 189L132 189C130 174 124 160 112 148Z"/>
+            <path class="hot" data-p="cerebellum" d="M138 146C156 137 176 129 197 126C216 130 217 150 203 162C187 174 160 173 146 162C140 156 137 151 138 146Z"/>
+            <path class="ln" d="M146 152C166 147 188 143 210 142M148 160C168 157 190 154 207 152M160 168C174 167 188 165 196 163"/>
+            <path d="M106 100C132 90 156 84 176 90C176 102 180 114 187 125C164 132 140 142 112 148C88 152 66 142 64 128C64 121 72 118 80 114C90 110 98 104 106 100Z"/>
+            <path data-p="frontal" d="M126 17C84 12 36 36 25 76C18 102 32 118 54 119C74 119 88 108 106 100C108 84 122 70 118 54C116 40 126 30 126 17Z"/>
+            <path d="M126 17C152 16 176 26 192 46C186 62 182 76 176 90C156 84 132 90 106 100C108 84 122 70 118 54C116 40 126 30 126 17Z"/>
+            <path data-p="occipital" d="M192 46C212 62 222 86 218 108C214 122 201 127 187 125C180 114 176 102 176 90C182 76 186 62 192 46Z"/>
+            <path class="ln" d="M44 62C56 56 62 66 74 58C84 52 88 40 100 38M36 90C50 82 58 94 72 86C84 80 86 70 98 68M58 108C70 106 78 98 90 94M136 34C134 48 142 54 136 72M156 32C150 46 164 52 156 70M172 46C168 56 174 62 168 76M80 128C98 128 112 120 128 114C142 108 154 106 166 108M98 140C116 138 134 128 150 124M200 70C196 80 206 86 200 98M190 104C196 110 204 108 208 112"/>
+          </svg></div><div class="br-ch"><i></i><i></i><i></i><i></i></div></div>` + CURSOR;
+      },
+      async play({$, wait, tap, cur}){
+        const boxes = $('.br-ch').children;
+        for(const [i,q] of this.rounds.entries()){
+          const old = $('.hot'), part = $(`[data-p="${q.part}"]`);
+          if(i){
+            old.classList.remove('hot','ok'); boxes[this.rounds[i-1].ok].classList.remove('ok');
+            await wait(250); part.classList.add('hot'); await wait(550);
+          }
+          await tap(boxes[q.ok]); boxes[q.ok].classList.add('ok'); part.classList.add('ok');
+          await wait(1100);
+        }
+        cur.classList.remove('on'); await wait(500);
+      }
+    },
+
+    diagnosely: {
+      html: () => '<div class="pv dg"><div class="dg-q"></div><div class="dg-s"><i></i><i></i><i></i><i></i><i></i></div></div>' + CURSOR,
+      async play({$, wait, tap, cur}){
+        const box = $('.dg-q'), slots = $('.dg-s').children;
+        const type = async (el, text) => {
+          el.classList.add('type');
+          for(const ch of text){ el.textContent += ch; await wait(60); }
+          await wait(280); el.classList.remove('type');
+        };
+        const ask = async (q, a) => {
+          const row = document.createElement('div'), b = document.createElement('b');
+          row.append(b); box.append(row);
+          await type(b, q); await wait(250);
+          row.insertAdjacentHTML('beforeend', `<span>${a}</span>`); await wait(600);
+        };
+        const guess = async (el, word, right) => {
+          await tap(el); cur.classList.remove('on');
+          await type(el, word);
+          el.classList.add('flip'); await wait(300);                 // edge-on: change colour while it can't be seen
+          el.classList.add(right ? 'yes' : 'no'); await wait(right ? 500 : 700);
+        };
+        await ask('Any headache?', 'Yes, severe');
+        await guess(slots[0], 'Migraine', false);
+        await ask('Any fever?', '39.4°C');
+        await ask('Stiff neck?', 'Yes');
+        await guess(slots[1], 'Meningitis', true);
+        await wait(2000);
+      }
+    }
+  };
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = [...document.querySelectorAll('.hm-card')].map(card => {
+    const stage = card.querySelector('.hm-stage'), demo = demos[card.dataset.demo];
+    let timer = 0, ctl = null;
+    stage.innerHTML = demo.html();                      // resting state: the game, ready to start
+    const start = () => {
+      if(timer || ctl || reduce) return;
+      timer = setTimeout(async () => {
+        timer = 0; const c = ctl = new AbortController();
+        try{
+          for(;;){
+            const k = kit(stage, c.signal);
+            await demo.play(k);
+            k.$('.pv').classList.add('fade'); k.cur.classList.remove('on'); await k.wait(260);
+            stage.innerHTML = demo.html(); await kit(stage, c.signal).wait(500);
+          }
+        }catch(e){ if(e !== c.signal) console.error(e); }
+      }, HOVER_DELAY);
+    };
+    const stop = () => {
+      clearTimeout(timer); timer = 0;
+      if(ctl){ ctl.abort(); ctl = null; stage.innerHTML = demo.html(); }
+    };
+    return {card, start, stop, ratio:0};
+  });
+
+  if(matchMedia('(hover: hover)').matches){
+    cards.forEach(c => {
+      c.card.addEventListener('pointerenter', c.start);
+      c.card.addEventListener('pointerleave', c.stop);
+      c.card.addEventListener('focusin', e => { if(e.target.matches(':focus-visible')) c.start(); });
+      c.card.addEventListener('focusout', () => { if(!c.card.matches(':hover')) c.stop(); });
+    });
+  }else if('IntersectionObserver' in window){
+    // Phones and tablets have no hover: the card nearest full view plays instead
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { cards.find(c => c.card === e.target).ratio = e.intersectionRatio; });
+      const best = cards.reduce((a,b) => b.ratio > a.ratio ? b : a);
+      cards.forEach(c => c === best && c.ratio > .7 ? c.start() : c.stop());
+    }, {threshold:[0,.3,.5,.7,.8,.9,1]});
+    cards.forEach(c => io.observe(c.card));
+  }
+})();
+
+/* ---- Social links come from config.js ---- */
+['instagram','youtube','email'].forEach(k => { document.getElementById('social-'+k).href = window.NEUROLE_CONFIG.SOCIAL[k]; });
 </script>
 </body>
 </html>

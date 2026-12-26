@@ -1072,7 +1072,7 @@ body{animation:none;}
   // First visit: open the instructions automatically, once. The key deliberately does not
   // start with "neurole_synapse_", because getSynapseStats() counts every key with that prefix.
   try{
-    if(!localStorage.getItem('neurole_syn_htp_seen')){
+    if(location.hash === '#how-to-play' || !localStorage.getItem('neurole_syn_htp_seen')){
       localStorage.setItem('neurole_syn_htp_seen', '1');
       setTimeout(function(){ document.getElementById('htp-backdrop').classList.add('open'); }, 400);
     }

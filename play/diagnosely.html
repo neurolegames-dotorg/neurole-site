@@ -3168,7 +3168,7 @@ Keep your answer to 1-2 short sentences (under 40 words), plain language, encour
 
   // Show the instructions on every load (including refreshes), unless today's case is already done
   const doneToday = (() => { try{ return !!localStorage.getItem(dailyStorageKey()); }catch(e){ return false; } })();
-  if(doneToday) restartIdle(); else openIntro();
+  if(doneToday && location.hash !== '#how-to-play') restartIdle(); else { if(doneToday) intro.style.zIndex = '99999'; openIntro(); }
 })();
 </script>
 

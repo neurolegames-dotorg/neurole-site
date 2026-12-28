@@ -21,7 +21,7 @@ const VIEWS = {
   lat:{on:BRAIN, dir:[1,.12,.22]}, latx:{on:BRAIN, dir:[1,.3,.1], through:true, side:'left'},
   med:{on:BRAIN, dir:[-1,.12,.18], half:true}, medx:{on:BRAIN, dir:[-1,.12,.02], half:true, through:true},
   inf:{on:[...CEREBRUM,...DEEP], dir:[0,-1,.12]}, sup:{on:BRAIN, dir:[0,1,-.3]}, post:{on:BRAIN, dir:[.75,.45,-1]},
-  deep:{on:[], ghost:BRAIN, dir:[.85,.28,.75], fit:[...DEEP,...STEM]}, near:{on:STEM, ghost:BRAIN, dir:[.9,.12,.7], fit:STEM, through:true},
+  deep:{on:[], ghost:BRAIN, dir:[.85,.28,.75], fit:[...DEEP,...STEM], wide:1.22}, near:{on:STEM, ghost:BRAIN, dir:[.9,.12,.7], fit:STEM, through:true},
   stem:{on:STEM, ghost:CB, dir:[.35,-.05,1], fit:STEM}, stemx:{on:STEM, ghost:CB, dir:[.5,-.05,1], fit:STEM, through:true}, back:{on:STEM, ghost:DEEP, dir:[.35,.5,-1], fit:STEM, through:true},
   cbt:{on:[...STEM,...CB], dir:[.5,.35,-1], fit:CB}, cbb:{on:[...STEM,...CB], dir:[.3,-.85,.1], fit:CB}, cbx:{on:[...STEM,...CB], dir:[.7,-.35,.7], fit:CB},
   cn:{on:['Brainstem','Eyes'], ghost:[...BRAIN,'Cranial nerves'], dir:[.8,-.12,.85], fit:['Brainstem','Eyes'], wide:1.15, through:true, fat:.006}, cnlong:{on:['Brainstem','Eyes'], ghost:[...BRAIN,'Cranial nerves','Spinal cord'], dir:[.5,.05,1], fit:'part', wide:1.08, through:true, fat:.02},
@@ -29,13 +29,17 @@ const VIEWS = {
   body:{on:[...BODY,...CEREBRUM,...CB,...STEM], dir:[.2,0,1], fit:'part', wide:1.25, through:true, fat:.02}, arm:{on:['Brachial plexus (arm)','Spinal cord'], dir:[.15,0,1], fit:'part', wide:1.2, side:'left', through:true, fat:.018},
   leg:{on:['Lumbosacral plexus (leg)','Spinal cord'], dir:[.45,0,-1], fit:'part', wide:1.2, side:'left', through:true, fat:.018}, legf:{on:['Lumbosacral plexus (leg)','Spinal cord'], dir:[.3,0,1], fit:'part', wide:1.2, side:'left', through:true, fat:.018}
 };
+/* The view control steps through these sides */
+const ANGLES = {Left:[1,.06,.02], Front:[0,.04,1], Right:[-1,.06,.02], Back:[0,.08,-1], Top:[0,1,-.02], Under:[0,-1,.02]};
+/* colors of the cut face */
+const CUT = {cortex:'vec3(.52,.27,.23)', wm:'vec3(.80,.68,.57)', cerebellum:'vec3(.47,.22,.18)', brainstem:'vec3(.70,.52,.40)', tract:'vec3(.84,.74,.62)', nuclei:'vec3(.44,.20,.18)', vent:'vec3(.13,.24,.31)', choroid:'vec3(.40,.07,.09)'};
 const NOISE = `varying vec3 vP; uniform vec3 uDeep; uniform float uVein;
   float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
   float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
   float vessel(vec3 p,float w){vec3 q=p+1.1*vec3(n3(p*.7),n3(p*.7+9.),n3(p*.7+23.));return 1.-smoothstep(0.,w,abs(n3(q)-.5));}`;
 
-export async function createBrain(stage, onProgress){
+export async function createBrain(stage, onProgress, onTurn = () => {}){
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .86;
@@ -46,15 +50,16 @@ export async function createBrain(stage, onProgress){
   key.position.set(-1.2,1.8,1.2); rim.position.set(2.2,.8,-1.6); low.position.set(1.5,-1,1); camera.add(key, rim, low); scene.add(camera);
   const orbit = new OrbitControls(camera, renderer.domElement);
   orbit.enableDamping = true; orbit.dampingFactor = .1; orbit.minDistance = .2; orbit.maxDistance = 40; orbit.enablePan = false;
-  let dirty = true, fly = null, state = null; orbit.addEventListener('change', () => dirty = true); renderer.domElement.addEventListener('pointerdown', () => fly = null);
+  let dirty = true, fly = null, state = null; orbit.addEventListener('change', () => dirty = true); renderer.domElement.addEventListener('pointerdown', () => fly = null); orbit.addEventListener('start', () => state && !matchMedia('(pointer:none)').matches && (state.held = true)); orbit.addEventListener('change', () => { if(state && state.held && !fly && state.angle){ state.angle = null; onTurn(); } }); orbit.addEventListener('end', () => state && (state.held = false));
 
-  const mats = {};
+  const mats = {}, plane = new THREE.Plane(); renderer.localClippingEnabled = true;
   function material(cls, mode, v3 = {}){
-    const lit = mode === 'pick' || mode === 'right', thru = lit && v3.through, fat = lit ? v3.fat || 0 : cls === 'spinal' || cls === 'autonomic' ? .006 : 0, pale = mode === '' && cls === 'artery';
+    const lit = mode === 'pick' || mode === 'right', thru = lit && v3.through, fat = lit ? v3.fat || 0 : cls === 'spinal' || cls === 'autonomic' ? .006 : 0, pale = mode === '' && cls === 'artery', cut = mode === 'cut';
     const k = [cls, mode, thru, fat].join(); if(mats[k]) return mats[k];
     const [c, d, v] = TISSUE[cls];
     if(mode === 'ghost') return mats[k] = new THREE.MeshBasicMaterial({color:'#7a5a66', transparent:true, opacity:cls === 'cortex' ? .035 : cls === 'cranial' || cls === 'spinal' ? .3 : .045, depthWrite:false});
     const m = new THREE.MeshPhysicalMaterial({color:mode === 'pick' ? '#2457e6' : mode === 'right' ? '#1f9d57' : pale ? '#d98c88' : c, roughness:.43, clearcoat:v > .3 ? .8 : .35, clearcoatRoughness:.22, side:THREE.DoubleSide, vertexColors:true});
+    if(cut) m.clippingPlanes = [plane];
     if(lit){ m.emissive.set(m.color); m.emissiveIntensity = .35; }
     m.onBeforeCompile = s => {
       s.uniforms.uDeep = {value:new THREE.Color(lit ? (mode === 'pick' ? '#0d2a80' : '#0d5a30') : d)}; s.uniforms.uVein = {value:lit ? 0 : v};
@@ -64,12 +69,13 @@ export async function createBrain(stage, onProgress){
         .replace('#include <color_fragment>', `float ao = vColor.r; diffuseColor.rgb *= .88 + .24*(n3(vP*16.)*.6 + n3(vP*47.)*.4);
           diffuseColor.rgb = mix(uDeep, diffuseColor.rgb, smoothstep(.02,.8,ao));
           if(uVein > .05) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42,.035,.05), clamp(vessel(vP*5.5,.022)*.75 + vessel(vP*17.+4.,.035)*.38, 0., .8)*uVein*smoothstep(.15,.6,ao));`)
+        .replace('#include <opaque_fragment>', '#include <opaque_fragment>' + (cut ? `\nif(!gl_FrontFacing) gl_FragColor = vec4(${CUT[cls] || CUT.nuclei}*(.93+.1*n3(vP*30.)), 1.);` : ''))
         .replace('#include <aomap_fragment>', `float occ = mix(.28,1.,vColor.r); reflectedLight.indirectDiffuse *= occ; reflectedLight.directDiffuse *= mix(.55,1.,vColor.r); reflectedLight.indirectSpecular *= occ; reflectedLight.directSpecular *= occ;
           #ifdef USE_CLEARCOAT
             clearcoatSpecularIndirect *= occ; clearcoatSpecularDirect *= occ;
           #endif`);
     };
-    m.customProgramCacheKey = () => 'n' + thru + fat;
+    m.customProgramCacheKey = () => 'n' + thru + fat + cut;
     return mats[k] = m;
   }
 
@@ -85,26 +91,42 @@ export async function createBrain(stage, onProgress){
 
   const isPick = (p, q, v) => q.parts.includes(p.name) && (!v.side || !p.side || p.side === v.side);
   function frame(now){
-    const {q, v} = state, box = new THREE.Box3(), fit = v.fit || (v.ghost || v.on).filter(r => BRAIN.includes(r));
-    for(const p of parts) if(fit === 'part' ? isPick(p, q, v) : fit.includes(p.region) && !(v.half && p.side === 'right')) box.union(p.box);
+    orbit.enableDamping = false; orbit.update(); orbit.enableDamping = true;      // stop any leftover spin first
+    const {q, v, half} = state, box = new THREE.Box3(), whole = state.angle && v.fit && v.fit !== 'part' && (state.cut || (v.ghost || []).includes('Frontal lobe')), fit = whole ? BRAIN : v.fit || (v.ghost || v.on).filter(r => BRAIN.includes(r));
+    for(const p of parts) if(fit === 'part' ? isPick(p, q, v) : fit.includes(p.region) && !(half && p.side === 'right')) box.union(p.box);
     if(v.fit && fit !== 'part') for(const p of parts) if(isPick(p, q, v) && q.area !== 'Cranial nerves') box.union(p.box);
-    const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), d = new THREE.Vector3(...v.dir).normalize();
+    const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), d = new THREE.Vector3(...(ANGLES[state.angle] || v.dir)).normalize();
     const right = new THREE.Vector3(0,1,0).cross(d).normalize(), up = d.clone().cross(right), span = a => Math.abs(a.x)*s.x + Math.abs(a.y)*s.y + Math.abs(a.z)*s.z;
     const t = Math.tan(camera.fov*Math.PI/360), r = Math.max(span(up), span(right)/camera.aspect, fit === 'part' ? 1.9 : .5)/2/t*(v.wide || 1.04) + span(d)*.25;
     const to = c.clone().addScaledVector(d, r); dirty = true;
     if(now || matchMedia('(prefers-reduced-motion:reduce)').matches){ camera.position.copy(to); orbit.target.copy(c); fly = null; }
     else fly = {t:0, a:camera.position.clone(), b:to, c:orbit.target.clone(), d:c};
   }
-  function show(q, now){
-    const v = VIEWS[q.view]; state = {q, v};
-    for(const p of parts){
-      const hit = isPick(p, q, v), on = v.on.includes(p.region), gh = (v.ghost || []).includes(p.region);
-      p.mesh.visible = (hit || on || gh) && !(v.half && p.side === 'right');
-      p.mesh.material = material(p.cls, hit ? 'pick' : on ? '' : 'ghost', v); p.mesh.renderOrder = !hit && gh ? 1 : 0;
+  /* Depth: a flat cut moves in from the side you are looking at, like scrolling through a scan. The highlighted part is never cut. */
+  const whole = new THREE.Box3(); for(const p of parts) if(BRAIN.includes(p.region)) whole.union(p.box);
+  function slice(t){
+    if(t > 0 && !state.axis){
+      const d = state.angle ? new THREE.Vector3(...ANGLES[state.angle]) : camera.position.clone().sub(orbit.target), a = [d.x, d.y, d.z].map(Math.abs), k = a.indexOf(Math.max(...a));
+      state.axis = new THREE.Vector3().setComponent(k, Math.sign(d.getComponent(k)));
     }
-    frame(now);
+    const was = state.cut; state.cut = t; if(!t) state.axis = null;
+    else { const x = state.axis, hi = Math.max(whole.min.dot(x), whole.max.dot(x)), lo = Math.min(whole.min.dot(x), whole.max.dot(x)); plane.normal.copy(x).negate(); plane.constant = hi - t*.96*(hi-lo); }
+    !was !== !t ? paint() : dirty = true;
   }
-  function confirm(){ for(const p of parts) if(isPick(p, state.q, state.v)) p.mesh.material = material(p.cls, 'right', state.v); dirty = true; }
+  function paint(){
+    const {q, v, half, right, cut} = state;
+    for(const p of parts){
+      const hit = isPick(p, q, v), solid = cut && BRAIN.includes(p.region), on = solid || v.on.includes(p.region), gh = !solid && (v.ghost || []).includes(p.region);
+      p.mesh.visible = (hit || on || gh) && !(half && !cut && p.side === 'right');
+      p.mesh.material = material(p.cls, hit ? right ? 'right' : 'pick' : solid ? 'cut' : on ? '' : 'ghost', v); p.mesh.renderOrder = !hit && gh ? 1 : 0;
+    }
+    dirty = true;
+  }
+  function show(q, now){ const v = VIEWS[q.view]; state = {q, v, half:v.half, angle:null, axis:null, cut:0, right:false}; paint(); frame(now); }
+  function confirm(){ state.right = true; paint(); }
+  function look(angle){ const t = state.cut; state.angle = angle; state.half = false; state.axis = null; state.cut = 0; if(t) slice(t); paint(); frame(); }
+  const now = () => ({body:state.q.area === 'Body nerves', angle:state.angle, cut:state.cut});
+  function reset(){ const {q, right} = state; show(q); state.right = right; paint(); }
   function size(){ const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); if(state) frame(true); dirty = true; }
   new ResizeObserver(size).observe(stage); size();
   (function loop(){
@@ -112,5 +134,5 @@ export async function createBrain(stage, onProgress){
     if(fly){ fly.t = Math.min(1, fly.t + .03); const k = 1-(1-fly.t)**3; camera.position.lerpVectors(fly.a, fly.b, k); orbit.target.lerpVectors(fly.c, fly.d, k); if(fly.t === 1) fly = null; dirty = true; }
     orbit.update(); if(dirty){ dirty = false; renderer.render(scene, camera); }
   })();
-  return {show, confirm, recenter:() => state && frame(), names:new Set(parts.map(p => p.name))};
+  return {show, confirm, look, slice, now, reset, angles:Object.keys(ANGLES), names:new Set(parts.map(p => p.name))};
 }

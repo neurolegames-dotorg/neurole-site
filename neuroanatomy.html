@@ -109,6 +109,20 @@ body.g{background:var(--g-bg);color:var(--g-ink);font-family:Arial,'Helvetica Ne
 :root[data-theme="dark"] .g-note.ok b{color:#6fd39a;} :root[data-theme="dark"] .g-note.no b{color:#ff9a90;}
 .g-hints{margin:0;padding:0 0 0 14px;border-left:4px solid #F5B301;list-style:none;font-size:15.5px;line-height:1.5;}
 .g-end{gap:0;}
+/* game modes */
+.g-modes{position:relative;z-index:2;flex:none;display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--g-rule);overflow-x:auto;scrollbar-width:none;} .g-modes::-webkit-scrollbar{display:none;}
+.g-modes button{flex:none;height:46px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;font-size:15.5px;color:var(--g-soft);cursor:pointer;}
+.g-modes button:hover{color:var(--g-ink);} .g-modes [aria-current=true]{color:var(--g-ink);font-weight:700;border-bottom-color:var(--g-pink);}
+.g-modes .daily{margin-left:auto;}
+.g-clue{margin:0;font:600 clamp(18px,1.7vw,21px)/1.45 'Lora',Georgia,serif;}
+.g-tip{display:flex;align-items:center;justify-content:space-between;gap:14px;} .g-tip button{flex:none;white-space:nowrap;} .g-tip p{margin:0;font-size:16px;line-height:1.5;}
+.g-aim{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border:2.5px solid #2457e6;border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none;}
+body[data-game=find] .g-stage canvas{cursor:crosshair;}
+/* daily section */
+.g-day{display:flex;align-items:center;gap:6px;margin-bottom:4px;} .g-day h2{margin:0 !important;} .g-day button{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:30px;line-height:1;padding:0 0 5px;cursor:pointer;} .g-day button:hover:not(:disabled){background:var(--g-choice);} .g-day button:disabled{opacity:.3;cursor:default;}
+.g-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px;}
+.g-card{display:flex;flex-direction:column;gap:3px;min-height:92px;border:0;border-radius:8px;background:var(--g-choice);padding:14px 16px;text-align:left;font-size:17px;cursor:pointer;} .g-card:hover{background:var(--g-choice-h);}
+.g-card b{font-weight:700;} .g-card span{font-size:14.5px;} .g-card .g-marks{margin:auto 0 0;gap:4px;} .g-card .g-marks i{width:16px;height:16px;} .g-card .g-marks i.n{background:none;border:1.5px solid var(--g-soft);}
 .g-row{display:flex;flex-wrap:wrap;gap:10px;}
 .g-end h2,.g-pop h2{font:700 26px/1.25 'Lora',Georgia,serif !important;margin:0 0 6px;}
 .g-end p{margin:0 0 16px;font-size:16px;line-height:1.5;}
@@ -127,11 +141,12 @@ body.g{background:var(--g-bg);color:var(--g-ink);font-family:Arial,'Helvetica Ne
 .g-chat{display:flex;gap:8px;}
 .g [hidden]{display:none !important;}
 .g :focus-visible{outline:2.5px solid #2457e6;outline-offset:2px;}
-@media(min-width:1000px){.g-body{width:min(1180px,100%);} body:not([data-look=scan]) #g-choices{grid-template-columns:repeat(4,1fr);} .g-body.done #g-choices{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} .g-canvas{top:14px;}}
+@media(min-width:1000px){.g-body{width:min(1180px,100%);} body:not([data-look=scan]) #g-choices{grid-template-columns:repeat(4,1fr);} .g-body.done #g-choices{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} .g-canvas{top:58px;}}
 @media(max-width:820px){
   .g-wrap{min-height:480px;} .g-top{padding:10px 6px 0 16px;} .g-top p{font-size:14px;} .g-canvas{top:52px;bottom:54px;}
   .g-ctl{height:54px;gap:10px;padding:0 10px;} .g-turn output{width:48px;} .g-depth{gap:9px;}
   .g-body{padding:14px 12px 0;gap:10px;} #g-choices{gap:8px;} .g-choice{min-height:56px;padding:6px 10px;font-size:15.5px;}
+  .g-modes{padding:0 4px;gap:0;} .g-modes button{height:44px;padding:0 7px;font-size:13.5px;} .g-canvas{top:98px;} .g-cards{grid-template-columns:1fr 1fr;} .g-card{min-height:84px;padding:12px;font-size:16px;}
   .g-credit{font-size:11px;padding:4px 0 8px;} .g-main,.g-second{height:50px;}
 }
 /* Two other looks to compare: add ?look=scan or ?look=color to the address */
@@ -141,7 +156,7 @@ body[data-look=color]{--g-stage:#FFFDC0;--g-panel:#CD5B98;--g-choice:#FFFDC0;--g
 body[data-look=color] .g-panel{color:#fff;} body[data-look=color] .g-panel .g-credit,body[data-look=color] .g-panel .g-swap{color:#fff;} body[data-look=color] .g-choice{color:#17121A;font-family:'Lora',Georgia,serif;font-weight:700;}
 body[data-look=color] .g-note b{color:#fff !important;} body[data-look=color] .g-depth input::-webkit-slider-runnable-track{background-color:#EFE7A0;} body[data-look=color] .g-tools button:hover,body[data-look=color] .g-turn button:hover{background:#F3EC9A;}
 @media(min-width:821px){
-  body[data-look=scan] .g-wrap{flex-direction:row;} body[data-look=scan] .g-panel{width:360px;max-height:none;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--g-rule);} body[data-look=scan] #g-choices{grid-template-columns:1fr;} body[data-look=scan] .g-choice{text-align:left;}
+  body[data-look=scan] .g-wrap{flex-direction:row;} body[data-look=scan] .g-panel{width:360px;max-height:none;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--g-rule);} body[data-look=scan] #g-choices,body[data-look=scan] .g-cards{grid-template-columns:1fr;} body[data-look=scan] .g-choice{text-align:left;}
 }
 @media(prefers-reduced-motion:reduce){.g *{transition:none !important;}}
 </style>
@@ -179,6 +194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main class="g-wrap">
   <section class="g-stage" aria-label="3D model of the nervous system">
+    <nav class="g-modes" id="g-modes" aria-label="Game modes"></nav>
     <div class="g-top">
       <div><p id="g-count">Loading</p><h1 class="g-ask">Which part is highlighted?</h1></div>
       <div class="g-tools">
@@ -195,6 +211,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   <section class="g-panel">
     <div class="g-body" id="g-play">
+      <p class="g-clue" id="g-clue" hidden></p>
+      <div class="g-tip" id="g-tip" hidden><p>Click or tap the part on the model. Drag to turn it.</p><button type="button" class="g-second" id="g-show">Show me</button></div>
       <div id="g-choices"><button class="g-choice" disabled></button><button class="g-choice" disabled></button><button class="g-choice" disabled></button><button class="g-choice" disabled></button></div>
       <div id="g-typebox" hidden><form class="g-type" id="g-typeform"><input id="g-in" placeholder="Name this part" aria-label="Name this part" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="g-main" id="g-guess">Guess</button></form><ul class="g-sug" id="g-sug" hidden></ul></div>
       <ul class="g-hints" id="g-hints" aria-live="polite" hidden></ul>
@@ -232,32 +250,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="script.js?v=151"></script>
 <script src="neurole-questions.js?v=1"></script>
 <script type="module">
-import {createBrain} from '/neurole-3d.js?v=3';
+import {createBrain} from '/neurole-3d.js?v=4';
 const $ = s => document.querySelector(s), QS = window.NEUROLE_QUESTIONS;
 const store = (k, v) => { try{ if(v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } };
-const url = new URLSearchParams(location.search), daily = url.get('mode') === 'daily';
+const url = new URLSearchParams(location.search);
 const today = new Date().toLocaleDateString('en-CA', {timeZone:'America/New_York'});     // new daily at midnight Eastern, same as Diagnosely
 const dayNo = Math.round((Date.parse(today) - Date.parse('2026-12-26'))/864e5) + 1;
 const AREAS = [...new Set(QS.map(q => q.area))], HINTS = 4;
+
+/* ---- game modes ---- */
+const GAMES = {
+  name:{tab:'Name it', about:'Name the highlighted part'},
+  find:{tab:'Find it', about:'Click the named part'},
+  clue:{tab:'What it does', about:'Match the clue to a part'},
+  slice:{tab:'Cross-sections', about:'Name a part on a scan slice'}
+};
+/* Parts that can't be played fairly in a mode: covered by something else, or too small to see on a slice */
+const SKIP = {
+  find:['Central sulcus','Calcarine sulcus','Parieto-occipital sulcus','Fornix','Mammillary bodies','Anterior commissure','Septum pellucidum','Third ventricle','Cerebral aqueduct','Olive','Pyramids','Superior cerebellar peduncles'],
+  slice:['Mammillary bodies','Anterior commissure','Cerebral aqueduct']
+};
+const CUTS = ['Cortex','Deep brain','Brainstem and cerebellum'];                // the areas a slice through the brain can show
+const plays = (g, q) => !(SKIP[g] || []).includes(q.name) && (g !== 'slice' || CUTS.includes(q.area));
+const poolOf = g => QS.filter(q => plays(g, q));
+let game = GAMES[url.get('game')] ? url.get('game') : 'name', daily = url.get('mode') === 'daily';
+let day = Math.min(Math.max(1, dayNo), Math.max(1, parseInt(url.get('day'), 10) || dayNo));     // which daily is open: today's, or an earlier one
+const dateOf = n => new Date(Date.parse('2026-12-26') + (n-1)*864e5).toISOString().slice(0, 10);
+const past = () => day !== dayNo;
 
 /* ---- picking questions ---- */
 function rng(seed){ return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0)/4294967296; }; }
 function shuffle(a, r = Math.random){ a = [...a]; for(let i = a.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 /* Daily: five parts, easy to hard, the same for everyone. Each level runs through its whole list before repeating. */
 function dailySet(){
-  const out = [], n = Math.max(0, dayNo - 1);
+  const out = [], n = Math.max(0, day - 1), salt = Object.keys(GAMES).indexOf(game)*1e6, all = poolOf(game);
   for(const [level, per] of [[1,2],[2,2],[3,1]]){
-    const pool = QS.filter(q => q.level === level);
-    for(let i = 0, k = n*per; i < per; k++){ const q = shuffle(pool, rng(level*1000 + Math.floor(k/pool.length)))[k % pool.length]; if(!out.includes(q)){ out.push(q); i++; } }
+    const pool = all.filter(q => q.level === level);
+    for(let i = 0, k = n*per; i < per; k++){ const q = shuffle(pool, rng(salt + level*1000 + Math.floor(k/pool.length)))[k % pool.length]; if(!out.includes(q)){ out.push(q); i++; } }
   }
   return out;
 }
 let area = url.get('area') && AREAS.includes(url.get('area')) ? url.get('area') : 'Everything';
-const practiceSet = () => shuffle(QS.filter(q => area === 'Everything' || q.area === area)).slice(0, 10).sort((a,b) => a.level-b.level);
+const practiceSet = () => shuffle(poolOf(game).filter(q => area === 'Everything' || q.area === area)).slice(0, 10).sort((a,b) => a.level-b.level);
 /* wrong answers come from the same area, nearest view first, so they are believable */
 function options(q, r){
   const clash = w => w !== q && !w.parts.some(p => q.parts.includes(p));
-  const near = shuffle(QS.filter(w => w.area === q.area && clash(w)), r).sort((a,b) => (b.view === q.view) - (a.view === q.view));
+  const near = shuffle((game === 'slice' ? poolOf(game) : QS).filter(w => w.area === q.area && clash(w)), r).sort((a,b) => (b.view === q.view) - (a.view === q.view));
   return shuffle([q, ...near.slice(0, 3)], r);
 }
 
@@ -268,25 +306,47 @@ const q = () => set[i], norm = s => s.toLowerCase().normalize('NFD').replace(/[\
 const matches = (w, s) => [w.name, ...w.also].some(n => norm(n) === norm(s) || norm(n).replace(/s$/, '') === norm(s).replace(/s$/, ''));
 const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; };
 
+/* every daily round played, kept by date and mode */
+const days = store('neurole_3d_days') || {};
+{ const old = store('neurole_3d_daily'); if(old && old.date && !(days[old.date] || {}).name) (days[old.date] ||= {}).name = {marks:old.marks, hints:old.hints}; }   // rounds played before the other modes existed
+const savedRound = (n = day, g = game) => (days[dateOf(n)] || {})[g];
+function saveRound(){ if(!daily) return; (days[dateOf(day)] ||= {})[game] = {marks, hints:hintsLeft}; store('neurole_3d_days', days); }
+
 function start(){
+  if(!daily && area !== 'Everything' && !poolOf(game).some(q => q.area === area)) area = 'Everything';
   set = daily ? dailySet() : practiceSet(); marks = []; hintsLeft = HINTS;
-  const saved = daily && store('neurole_3d_daily');
-  if(saved && saved.date === today){ marks = saved.marks; hintsLeft = saved.hints; }
-  i = marks.length; i >= set.length ? finish(true) : ask(true);
+  const saved = daily && savedRound(); if(saved){ marks = [...saved.marks]; hintsLeft = saved.hints; }
+  i = marks.length; address(); tabs(); i >= set.length ? finish(true) : ask(true);
 }
+function address(){
+  const u = new URLSearchParams(); if(daily) u.set('mode', 'daily'); if(game !== 'name') u.set('game', game); if(daily && past()) u.set('day', day); if(!daily && area !== 'Everything') u.set('area', area);
+  if(url.get('look')) u.set('look', url.get('look')); history.replaceState(null, '', location.pathname + (u.size ? '?' + u : ''));
+}
+function tabs(open){
+  document.body.dataset.game = open ? '' : game;
+  const tab = (text, on, f, c) => { const b = el('button', c || '', text); b.type = 'button'; b.setAttribute('aria-current', on); b.onclick = f; return b; };
+  $('#g-modes').replaceChildren(...Object.entries(GAMES).map(([k, g]) => tab(g.tab, !open && !daily && k === game, () => play(k, false))), tab('Daily', !!open || daily, () => { day = dayNo; section(); }, 'daily'));
+  const at = $('#g-modes [aria-current=true]'), M = $('#g-modes'); if(at) M.scrollLeft = at.offsetLeft - (M.clientWidth-at.offsetWidth)/2;
+}
+function play(g, isDaily){ if(!brain) return; game = g; daily = isDaily; start(); }
 function ask(now){
-  step = 0; done = false; $('#g-play').classList.remove('done'); $('.g-ask').textContent = 'Which part is highlighted?'; tries = 3; chat = [];
-  opts = options(q(), daily ? rng(dayNo*31 + i) : Math.random);
+  step = 0; done = false; $('#g-play').classList.remove('done'); tries = 3; chat = [];
+  $('.g-ask').textContent = game === 'find' ? 'Find the ' + bare(q().name) : game === 'clue' ? 'Which part is this?' : 'Which part is highlighted?';
+  opts = options(q(), daily ? rng(day*31 + i) : Math.random); if(game === 'clue') step = 1;      // the clue is already on screen
   $('#g-end').hidden = true; $('#g-play').hidden = false;
-  $('#g-count').innerHTML = daily ? `<b>Daily ${dayNo}</b>, part ${i+1} of ${set.length}` : `Part ${i+1} of ${set.length}`;
+  $('#g-count').innerHTML = daily ? `<b>Daily ${day}</b>, ${GAMES[game].tab}, part ${i+1} of ${set.length}` : `Part ${i+1} of ${set.length}`;
   $('#g-hints').replaceChildren(); $('#g-hints').hidden = true; $('#g-note').hidden = $('#g-next').hidden = true; $('#g-in').value = ''; suggest(); badge();
   $('#g-choices').replaceChildren(...opts.map(o => { const b = el('button', 'g-choice', o.name); b.onclick = () => answer(o, b); return b; }));
-  $('#g-in').disabled = $('#g-guess').disabled = false; setTab(tab); brain.show(q(), now); lights();
+  $('#g-in').disabled = $('#g-guess').disabled = false; $('#g-clue').textContent = clue(q()); $('#g-clue').hidden = game !== 'clue'; $('#g-tip').hidden = game !== 'find'; aim(null);
+  setTab(tab); brain.show(q(), now, game === 'clue' ? 'rest' : game); lights();
 }
+/* the description without the words that give the name away */
+const PLAIN = /^(gyrus|gyri|nerves?|artery|arteries|lobule|sulcus|nucleus|bodies|brain|third|fourth|anterior|posterior|superior|inferior|middle|lateral|central|common|internal)$/;
+const clue = w => w.about.replace(new RegExp('\\b(' + (norm(w.name).split(' ').filter(x => x.length > 4 && !PLAIN.test(x)).join('|') || '$^') + ')\\w*', 'gi'), '…');
 function setTab(t){
-  tab = t; $('#g-swap').textContent = t === 'type' ? 'Show me choices instead' : 'Type the answer instead'; $('#g-swap').hidden = done;
-  $('#g-choices').hidden = t !== 'choice'; $('#g-typebox').hidden = t !== 'type';
-  if(t === 'type' && !done && matchMedia('(hover:hover)').matches) $('#g-in').focus();
+  tab = t; $('#g-swap').textContent = t === 'type' ? 'Show me choices instead' : 'Type the answer instead'; $('#g-swap').hidden = done || game === 'find';
+  $('#g-choices').hidden = t !== 'choice' || game === 'find'; $('#g-typebox').hidden = t !== 'type' || game === 'find';
+  if(t === 'type' && game !== 'find' && !done && matchMedia('(hover:hover)').matches) $('#g-in').focus();
 }
 function note(cls, head, text){ const n = $('#g-note'); n.className = 'g-note ' + cls; n.replaceChildren(el('b', '', head), document.createTextNode(text)); n.hidden = false; }
 function answer(o, btn){
@@ -295,11 +355,11 @@ function answer(o, btn){
   settle(ok, ok ? '' : o && o.name);
 }
 function settle(ok){
-  done = true; $('#g-play').classList.add('done'); $('#g-hints').hidden = $('#g-swap').hidden = true; marks.push(ok); stats.seen++; if(ok) stats.right++; store('neurole_3d_stats', stats);
-  if(daily) store('neurole_3d_daily', {date:today, marks, hints:hintsLeft});
+  done = true; $('#g-play').classList.add('done'); $('#g-hints').hidden = $('#g-swap').hidden = $('#g-clue').hidden = $('#g-tip').hidden = true; aim(null); marks.push(ok); stats.seen++; if(ok) stats.right++; store('neurole_3d_stats', stats);
+  saveRound();
   [...$('#g-choices').children].forEach((b, k) => { b.disabled = true; if(opts[k] === q()) b.classList.add('right'); });
   $('#g-in').disabled = $('#g-guess').disabled = true; $('#g-sug').hidden = true;
-  brain.confirm(); note(ok ? 'ok' : 'no', ok ? 'Correct: ' + q().name : 'Answer: ' + q().name, q().about);
+  if(game === 'clue') brain.show(q()); brain.confirm(); lights(); note(ok ? 'ok' : 'no', ok ? 'Correct: ' + q().name : 'Answer: ' + q().name, q().about);
   $('#g-next').hidden = false; $('#g-go').textContent = i+1 < set.length ? 'Next' : 'See results'; $('#g-go').focus({preventScroll:true});
   if(innerWidth <= 820) $('#g-next').scrollIntoView({block:'end', behavior:'smooth'});
 }
@@ -311,6 +371,26 @@ function guess(){
   if(!tries) return settle(false);
   note('no', 'Not ' + v.trim(), tries === 1 ? 'One guess left.' : tries + ' guesses left.');
 }
+/* ---- find it: a click on the model is the answer ---- */
+const nameOf = p => { const w = QS.filter(w => w.parts.includes(p.name)).sort((a,b) => a.parts.length-b.parts.length)[0]; return w ? w.name : p.name.replace(/ \([^)]*\)/g, ''); };
+function tap(x, y){
+  if(game !== 'find' || done || !set || $('#g-play').hidden) return;
+  const p = brain.pickAt(x, y); if(!p) return;
+  if(q().parts.includes(p.name)) return settle(true);
+  tries--; if(!tries) return settle(false);
+  brain.missed(p.name); note('no', 'That’s the ' + bare(nameOf(p)), tries === 1 ? 'One try left.' : tries + ' tries left.');
+}
+/* the same with the keyboard: arrows move a ring over the model, Enter picks what is under it */
+let ring = null;
+function aim(at){
+  ring = at; let e = $('.g-aim'); if(!at){ if(e) e.remove(); return; }
+  if(!e){ e = el('div', 'g-aim'); $('.g-canvas').append(e); } e.style.left = at[0]+'px'; e.style.top = at[1]+'px';
+}
+function aimKey(e){
+  if(game !== 'find' || done) return; const c = brain.canvas, r = c.getBoundingClientRect(), d = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[e.key], by = e.shiftKey ? 4 : 16;
+  if(d){ e.preventDefault(); const [x, y] = ring || [r.width/2, r.height/2]; aim([Math.min(r.width, Math.max(0, x+d[0]*by)), Math.min(r.height, Math.max(0, y+d[1]*by))]); }
+  else if(e.key === 'Enter' && ring){ e.preventDefault(); tap(r.left+ring[0], r.top+ring[1]); }
+}
 /* type-ahead over every answer in the game */
 function suggest(){
   const v = norm($('#g-in').value), box = $('#g-sug');
@@ -321,66 +401,94 @@ function suggest(){
 /* ---- hints: four for the whole round, up to three on one part ---- */
 function badge(){ $('#g-left').textContent = hintsLeft; }
 function hint(){
-  if(!q() || done) return; const H = $('#g-hints'); H.hidden = false;
-  if(!hintsLeft || step > 2){ if(!H.querySelector('.end')) H.append(el('li', 'end', hintsLeft ? 'That was the last hint for this part.' : 'No hints left this round.')); return; }
+  if(!set || !q() || done) return; const H = $('#g-hints'); H.hidden = false;
+  if(!hintsLeft || step > (game === 'find' ? 1 : 2)){ if(!H.querySelector('.end')) H.append(el('li', 'end', hintsLeft ? 'That was the last hint for this part.' : 'No hints left this round.')); return; }
   let t;
-  if(step === 0) t = q().about.replace(new RegExp(norm(q().name).split(' ').filter(w => w.length > 4).join('|') || '$^', 'gi'), '…');
+  if(step === 0) t = clue(q());
+  else if(game === 'find'){ brain.narrow(opts.flatMap(o => o.parts)); t = 'It’s one of the four parts that are still solid.'; }
   else if(step === 1){ const w = shuffle(opts.map((o, k) => k).filter(k => opts[k] !== q())).slice(0, 2); w.forEach(k => { const b = $('#g-choices').children[k]; b.classList.add('gone'); b.disabled = true; }); t = 'It isn’t the ' + w.map(k => bare(opts[k].name)).join(' or the ') + '.'; }
   else t = 'It starts with “' + q().name.slice(0, 3) + '”.';
   H.append(el('li', '', t)); step++; hintsLeft--; badge();
-  if(daily) store('neurole_3d_daily', {date:today, marks, hints:hintsLeft});
+  saveRound();
 }
 
 /* ---- results ---- */
 function finish(again){
   const n = marks.filter(Boolean).length, E = $('#g-end');
-  if(daily && stats.last !== today){
+  if(daily && !past() && stats.last !== today){
     const y = new Date(Date.parse(today) - 864e5).toISOString().slice(0, 10);
     stats.streak = stats.last === y ? stats.streak+1 : 1; stats.best = Math.max(stats.best, stats.streak); stats.days++; stats.last = today; store('neurole_3d_stats', stats);
   }
-  $('#g-play').hidden = true; E.hidden = false; $('#g-count').innerHTML = daily ? `<b>Daily ${dayNo}</b>` : 'Round complete';
+  $('#g-play').hidden = true; E.hidden = false; $('#g-count').innerHTML = daily ? `<b>Daily ${day}</b>, ${GAMES[game].tab}` : 'Round complete';
   const row = el('div', 'g-marks'); marks.forEach(m => row.append(el('i', m ? 'y' : '')));  row.setAttribute('role', 'img'); row.setAttribute('aria-label', `${n} of ${set.length} correct`);
   const miss = el('ul', 'g-miss'); set.forEach((w, k) => { if(!marks[k]){ const l = el('li'); l.append(el('b', '', w.name), document.createTextNode(w.about)); miss.append(l); } });
   const acts = el('div', 'g-row'), btn = (c, t, f) => { const b = el('button', c, t); b.onclick = () => f(b); acts.append(b); };
   if(daily){
-    btn('g-main', 'Share', async b => { const text = `Neurole Daily ${dayNo}: ${n}/${set.length}\n${marks.map(m => m ? '🟩' : '🟥').join('')}\nneurole.org/neuroanatomy.html?mode=daily`;
+    btn('g-main', 'Share', async b => { const text = `Neurole Daily ${day}${game === 'name' ? '' : ', ' + GAMES[game].tab}: ${n}/${set.length}\n${marks.map(m => m ? '🟩' : '🟥').join('')}\nneurole.org/neuroanatomy.html${location.search}`;
       try{ navigator.share && matchMedia('(hover:none)').matches ? await navigator.share({text}) : (await navigator.clipboard.writeText(text), b.textContent = 'Copied'); }catch(e){} });
-    btn('g-second', 'Keep practicing', () => location.href = 'neuroanatomy.html');
-  }else{ btn('g-main', 'Play again', start); btn('g-second', 'Play daily', () => location.href = 'neuroanatomy.html?mode=daily'); }
-  E.replaceChildren(el('h2', '', `${n} of ${set.length}`), row, el('p', '', daily ? `Your streak is ${stats.streak} ${stats.streak === 1 ? 'day' : 'days'}. A new set arrives at midnight Eastern.` : n === set.length ? 'Every part named. Try a harder topic from the menu.' : miss.children.length === 1 ? 'One to review:' : 'Ones to review:'), miss, acts);
-  const w = set[Math.max(0, marks.indexOf(false))]; $('.g-ask').textContent = w.name; brain.show(w, again); brain.confirm(); lights();
+    btn('g-second', 'More dailies', section);
+  }else{ btn('g-main', 'Play again', start); btn('g-second', 'Daily rounds', () => { day = dayNo; section(); }); }
+  E.replaceChildren(el('h2', '', `${n} of ${set.length}`), row, el('p', '', daily && past() ? 'Earlier days don’t change your streak.' : daily ? `Your streak is ${stats.streak} ${stats.streak === 1 ? 'day' : 'days'}. A new set arrives at midnight Eastern.` : n === set.length ? 'Every part named. Try a harder topic from the menu.' : miss.children.length === 1 ? 'One to review:' : 'Ones to review:'), miss, acts);
+  const w = set[Math.max(0, marks.indexOf(false))]; $('.g-ask').textContent = w.name; brain.show(w, again, game === 'slice' ? 'slice' : 'name'); brain.confirm(); lights();
+}
+
+/* ---- the daily section: four rounds a day, and the days before ---- */
+const streak = () => stats.last && Date.parse(today)-Date.parse(stats.last) <= 864e5 ? stats.streak : 0;
+function section(){
+  if(!brain) return; daily = true; done = true; set = null; const E = $('#g-end'), date = new Date(dateOf(day)+'T12:00:00Z').toLocaleDateString('en-US', {timeZone:'UTC', weekday:'long', month:'long', day:'numeric'});
+  const head = el('div', 'g-day'), arrow = (t, label, by, off) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-label', label); b.disabled = off; b.onclick = () => { day += by; section(); const again = $(`.g-day [aria-label="${label}"]`); (again.disabled ? $('.g-card') : again).focus(); }; return b; };
+  head.append(arrow('‹', 'Earlier day', -1, day <= 1), el('h2', '', past() ? date : 'Today'), arrow('›', 'Later day', 1, !past()));
+  const cards = el('div', 'g-cards'); let finished = 0;
+  for(const [k, g] of Object.entries(GAMES)){
+    const m = (savedRound(day, k) || {marks:[]}).marks, over = m.length >= 5, b = el('button', 'g-card'), row = el('div', 'g-marks'); finished += over; b.type = 'button';
+    for(let n = 0; n < 5; n++) row.append(el('i', n < m.length ? m[n] ? 'y' : '' : 'n')); row.setAttribute('aria-hidden', 'true');
+    b.append(el('b', '', g.tab), el('span', '', over ? m.filter(Boolean).length + ' of 5 correct' : m.length ? 'Continue from part ' + (m.length+1) : g.about), row); b.onclick = () => play(k, true); cards.append(b);
+  }
+  const s = streak(), say = past() ? 'Play any round you missed. Earlier days don’t change your streak.' : `${s ? `Your streak is ${s} ${s === 1 ? 'day' : 'days'}. ` : ''}${finished === 4 ? 'All four done. New rounds arrive at midnight Eastern.' : 'Four rounds of five parts, the same for everyone. Finish any one to keep your streak.'}`;
+  E.replaceChildren(head, el('p', '', say), cards); $('#g-play').hidden = true; E.hidden = false;
+  $('.g-ask').textContent = 'Neurole Daily'; $('#g-count').innerHTML = `<b>Daily ${day}</b>`; aim(null); tabs(true); brain.show(QS[0], false, 'rest'); lights();
 }
 
 /* ---- view and depth under the model ---- */
 function lights(){
-  const n = brain.now(); $('#g-side').textContent = n.angle || 'Turn'; $('#g-cut').value = n.cut*100; $('#g-cut').style.setProperty('--v', n.cut*100+'%'); $('#g-depth').hidden = n.body;
+  const n = brain.now(); $('#g-side').textContent = game === 'slice' && n.plane || n.angle || 'Turn'; $('#g-cut').value = n.cut*100; $('#g-cut').style.setProperty('--v', n.cut*100+'%'); $('#g-depth').hidden = n.body;
 }
-function turn(by){ if(!brain) return; const A = brain.angles, at = A.indexOf(brain.now().angle); brain.look(at < 0 ? A[by > 0 ? 0 : A.length-1] : A[(at+by+A.length) % A.length]); lights(); }
+function turn(by){
+  if(!brain) return; const n = brain.now();
+  if(n.plane){ const P = brain.planes; brain.cutAlong(P[(P.indexOf(n.plane)+by+P.length) % P.length]); return lights(); }
+  const A = brain.angles, at = A.indexOf(brain.now().angle); brain.look(at < 0 ? A[by > 0 ? 0 : A.length-1] : A[(at+by+A.length) % A.length]); lights();
+}
 
 /* ---- toolbar windows ---- */
 const pop = $('#g-pop');
 function openPop(title, ...body){ const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Close'); x.onclick = () => pop.close(); pop.replaceChildren(x, el('h2', '', title), ...body); if(!pop.open) pop.showModal(); }
 pop.addEventListener('click', e => { if(e.target === pop) pop.close(); });
+const HOW = {
+  name:'One part of the nervous system lights up in blue. Pick its name, or type it yourself. Typing gives you three guesses.',
+  find:'You get a name. Click or tap that part on the model. You have three tries, and a wrong one turns red. With a keyboard, tab to the model, move the ring with the arrow keys and press Enter.',
+  clue:'You get a clue about a part. Pick the part it describes, and the model shows you where it is.',
+  slice:'The brain is cut through the blue part, like a scan. The arrows switch between side, front and top cuts, and Depth moves the cut.'
+};
 function help(){
-  const o = el('ol'); ['One part of the nervous system lights up in blue. Pick its name, or type it yourself. Typing gives you three guesses.','Drag the brain to turn it, and pinch or scroll to zoom. The arrows jump from side to side.','Slide Depth to cut into the brain from the side you’re looking at, like scrolling through a scan.','Stuck? The light bulb gives a hint. You have four per round.','Play Daily is five parts, the same for everyone, with a new set at midnight Eastern.'].forEach(t => o.append(el('li', '', t)));
+  const o = el('ol'); [HOW[game],'Drag the brain to turn it, and pinch or scroll to zoom. The arrows jump from side to side.','Slide Depth to cut into the brain from the side you’re looking at, like scrolling through a scan.','Stuck? The light bulb gives a hint. You have four per round.','Daily has a round of five parts for each mode, the same for everyone, with new ones at midnight Eastern.'].forEach(t => o.append(el('li', '', t)));
   openPop('How to play', o);
 }
 function menu(){
-  const g = el('div', 'g-areas'); for(const [t, f] of [['Choose a topic', areas], ['Your statistics', statistics], ['How to play', help], [daily ? 'Practice instead' : 'Play the daily', () => location.href = daily ? 'neuroanatomy.html' : 'neuroanatomy.html?mode=daily']]){ const b = el('button', '', t); b.onclick = f; g.append(b); }
+  const g = el('div', 'g-areas'); for(const [t, f] of [['Choose a topic', areas], ['Your statistics', statistics], ['How to play', help], [daily ? 'Practice instead' : 'Daily rounds', () => { pop.close(); if(daily) play(game, false); else { day = dayNo; section(); } }]]){ const b = el('button', '', t); b.onclick = f; g.append(b); }
   openPop('Menu', g);
 }
 function areas(){
   const g = el('div', 'g-areas');
-  ['Everything', ...AREAS].forEach(a => { const b = el('button', '', a); b.append(el('small', '', (a === 'Everything' ? QS.length : QS.filter(w => w.area === a).length) + ' parts')); b.setAttribute('aria-current', !daily && a === area);
-    b.onclick = () => { if(daily) return location.href = 'neuroanatomy.html?area=' + encodeURIComponent(a); area = a; pop.close(); start(); }; g.append(b); });
+  const all = poolOf(game); ['Everything', ...AREAS.filter(a => all.some(w => w.area === a))].forEach(a => { const b = el('button', '', a); b.append(el('small', '', (a === 'Everything' ? all.length : all.filter(w => w.area === a).length) + ' parts')); b.setAttribute('aria-current', !daily && a === area);
+    b.onclick = () => { area = a; pop.close(); play(game, false); }; g.append(b); });
   openPop('Choose what to practice', g);
 }
 function statistics(){
-  const g = el('div', 'g-stats'); [[stats.seen, 'parts answered'], [stats.seen ? Math.round(stats.right/stats.seen*100)+'%' : '0%', 'correct'], [stats.last && Date.parse(today)-Date.parse(stats.last) <= 864e5 ? stats.streak : 0, 'day streak'], [stats.best, 'best streak']].forEach(([n, t]) => { const d = el('div'); d.append(el('b', '', n), el('span', '', t)); g.append(d); });
+  const g = el('div', 'g-stats'); [[stats.seen, 'parts answered'], [stats.seen ? Math.round(stats.right/stats.seen*100)+'%' : '0%', 'correct'], [streak(), 'day streak'], [stats.best, 'best streak']].forEach(([n, t]) => { const d = el('div'); d.append(el('b', '', n), el('span', '', t)); g.append(d); });
   openPop('Your statistics', g);
 }
 function tutor(){
-  if(!done || i >= set.length) return openPop('Ask the tutor', el('p', '', 'Answer this one first. Then you can ask the tutor anything about it.'));
+  if(!done || !set || i >= set.length) return openPop('Ask the tutor', el('p', '', 'Answer this one first. Then you can ask the tutor anything about it.'));
   const w = q(), log = el('div', 'g-log'), f = el('form', 'g-chat'), inp = el('input'), b = el('button', 'g-main', 'Ask');
   inp.placeholder = 'What happens if it is damaged?'; inp.setAttribute('aria-label', 'Your question'); f.append(inp, b);
   const draw = () => log.replaceChildren(...chat.map(m => el('p', m.me ? 'me' : '', m.t))); draw();
@@ -393,13 +501,14 @@ $('#g-swap').onclick = () => setTab(tab === 'type' ? 'choice' : 'type');
 $('#g-go').onclick = () => { i++; i < set.length ? ask() : finish(); if(innerWidth <= 820) scrollTo({top:0, behavior:'smooth'}); };
 $('#g-typeform').onsubmit = e => { e.preventDefault(); guess(); }; $('#g-in').oninput = suggest; $('#g-view').onclick = () => { brain.reset(); lights(); };
 $('#g-prev').onclick = () => turn(-1); $('#g-fwd').onclick = () => turn(1); $('#g-cut').oninput = e => { if(!brain) return; brain.slice(e.target.value/100); e.target.style.setProperty('--v', e.target.value+'%'); };
-$('#g-more').onclick = tutor;
-addEventListener('keydown', e => { if(pop.open || document.activeElement.id === 'g-cut' || /INPUT|TEXTAREA/.test(document.activeElement.tagName) || tab !== 'choice' || done || !brain) return; const b = $('#g-choices').children[+e.key-1]; if(b && !b.disabled) b.click(); });
+$('#g-more').onclick = tutor; $('#g-show').onclick = () => settle(false);
+addEventListener('keydown', e => { if(pop.open || document.activeElement.id === 'g-cut' || /INPUT|TEXTAREA/.test(document.activeElement.tagName) || tab !== 'choice' || game === 'find' || done || !brain) return; const b = $('#g-choices').children[+e.key-1]; if(b && !b.disabled) b.click(); });
 if(/^(scan|color)$/.test(url.get('look'))) document.body.dataset.look = url.get('look');
 if(location.hash === '#how-to-play') help();
 
 try{
-  brain = await createBrain($('.g-canvas'), v => { $('.g-load i').style.width = v*100 + '%'; }, lights);
+  brain = await createBrain($('.g-canvas'), v => { $('.g-load i').style.width = v*100 + '%'; }, lights, tap);
+  brain.know(QS.flatMap(q => q.parts)); brain.canvas.tabIndex = 0; brain.canvas.setAttribute('aria-label', '3D model'); brain.canvas.addEventListener('keydown', aimKey);
   start(); $('.g-load').remove();
 }catch(e){ console.error(e); $('.g-load').textContent = 'The 3D model could not load. Check your connection and reload the page.'; }
 </script>

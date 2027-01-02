@@ -20,7 +20,7 @@ photo yet; Matt asked her for one in DM.
 | Arnesh Mohanty | `arnesh-mohanty.jpg` | ✅ | ✅ |
 | Bhavya | `bhavya.jpg` | ✅ | ✅ |
 | Daiana Salcedo Rioja | `daiana-salcedo-rioja.jpg` | ✅ | ✅ |
-| Matt Gresham | `matt-gresham.jpg` | ✅ | ✅ |
+| Matt | — *(declined)* | n/a | ✅ |
 | Nima Gholipour | `nima-gholipour.jpg` | — | — |
 | Shritha Repala | `shritha-repala.jpg` | ✅ | ✅ |
 | Suleyman Akkaya | `suleyman-akkaya.jpg` | — | — |
